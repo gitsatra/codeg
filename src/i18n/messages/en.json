@@ -272,16 +272,16 @@
     "autostartSaveFailed": "Failed to save the launch-at-login setting: {message}",
     "autostartUnavailable": "Could not read the startup entry on this computer: {message}",
     "cliAccessTitle": "Command-line access",
-    "cliAccessDescription": "Lets the codeg-cli command on this computer run prompts through Codeg — from scripts, CI jobs, or Codeg's own terminals. Only this computer can connect, with a key kept in a private file.",
+    "cliAccessDescription": "Lets the codeg-cli command on this computer run prompts through SCode — from scripts, CI jobs, or SCode's own terminals. Only this computer can connect, with a key kept in a private file.",
     "cliAccessEndpointFile": "Endpoint file:",
     "cliAccessExample": "Try:",
-    "cliAccessOff": "Off: codeg-cli on this computer cannot reach Codeg.",
+    "cliAccessOff": "Off: codeg-cli on this computer cannot reach SCode.",
     "cliAccessUnavailable": "Command-line access could not start: {message}",
     "cliAccessSaveFailed": "Could not change command-line access: {message}",
     "cliToolInstall": "Install command-line tool",
     "cliToolInstalled": "{command} is on your PATH:",
     "cliToolPackage": "{command} came with the package, on your PATH:",
-    "cliToolNotInstalled": "Put {command} on your PATH, so a terminal outside Codeg finds it.",
+    "cliToolNotInstalled": "Put {command} on your PATH, so a terminal outside SCode finds it.",
     "cliToolConflict": "Left as it is: {message}",
     "cliToolNote": "Note: {message}",
     "cliToolInstalledToast": "{command} is on your PATH. Open a new terminal to use it.",
@@ -855,7 +855,7 @@
     "hostTools": {
       "label": "Let the agent handle files and commands",
       "description": "File and terminal operations use the agent's own permissions. codeg adds no sandbox and disables delegation. Enable only with an agent sandbox configured.",
-      "nativeDescription": "{agent} always handles its own files and commands. When this is on, Codeg also gives it no delegation or extension tools, which would run outside its sandbox."
+      "nativeDescription": "{agent} always handles its own files and commands. When this is on, SCode also gives it no delegation or extension tools, which would run outside its sandbox."
     },
     "nativeJsonConfig": "Native JSON Config",
     "multiAgent": {
@@ -1151,7 +1151,7 @@
       "autoCompactHint": "Codex compacts a conversation once it holds this many tokens, and at 90% of the context window at the latest. Leave empty to let Codex decide.",
       "autoCompactError": "Enter a whole number above zero.",
       "configTomlNative": "config.toml (native)",
-      "managedKeysHint": "While Codeg publishes the model list, it writes model_catalog_json and the root model itself. Edit them in the model list under Defaults."
+      "managedKeysHint": "While SCode publishes the model list, it writes model_catalog_json and the root model itself. Edit them in the model list under Defaults."
     },
     "gemini": {
       "viewAuthDoc": "View auth docs",
@@ -1204,7 +1204,7 @@
         "noKeyMethod": "This provider uses no API key. Sign in from a terminal: opencode auth login",
         "getKey": "Get API key",
         "apiKey": "API Key",
-        "apiKeyHint": "Kept in OpenCode's credential store, not its config. Codeg won't show it again.",
+        "apiKeyHint": "Kept in OpenCode's credential store, not its config. SCode won't show it again.",
         "apiKeyEditHint": "Leave empty to keep the stored key; a new key replaces it.",
         "baseUrlOptional": "Base URL override (optional)",
         "providerId": "Provider ID",
@@ -1287,7 +1287,7 @@
         "defaultAgent": "Default agent",
         "defaultAgentHint": "Which primary agent a new session opens in. Falls back to build when empty or unknown.",
         "autoUpdate": "Updates (TUI)",
-        "autoUpdateHint": "For the OpenCode terminal app; the OpenCode Codeg runs (opencode acp) never self-updates.",
+        "autoUpdateHint": "For the OpenCode terminal app; the OpenCode SCode runs (opencode acp) never self-updates.",
         "autoUpdateOn": "Update automatically",
         "autoUpdateNotify": "Notify only",
         "autoUpdateOff": "Never",
@@ -1298,7 +1298,7 @@
         "backgroundCompaction": "Background compaction",
         "backgroundCompactionHint": "On by default. Prepares summaries in the background; even unused summaries cost tokens.",
         "todo": "Todo list tool",
-        "todoHint": "Experimental: gives the agent the todowrite tool, so Codeg can show its plan as a todo list.",
+        "todoHint": "Experimental: gives the agent the todowrite tool, so SCode can show its plan as a todo list.",
         "fields": {
           "subagentDepth": "Sub-agent depth",
           "preserveRecentTokens": "Tokens kept verbatim",
@@ -1426,7 +1426,7 @@
     },
     "errors": {
       "windowsFileLocked": "{name}'s files are in use by a running session, so Windows can't replace them. Close all {name} sessions and try again.",
-      "otherCopyStarted": "The new version is installed, but Codeg finds an older {name} on this computer first and still starts that one. The agent's settings show where it is.",
+      "otherCopyStarted": "The new version is installed, but SCode finds an older {name} on this computer first and still starts that one. The agent's settings show where it is.",
       "nativeJsonMustBeObject": "Native JSON config must be an object",
       "nativeJsonInvalid": "Native JSON config format error: {message}",
       "openCodeConfigUnreadable": "OpenCode's config file has a syntax error. Fix it in the native JSON editor first.",
@@ -1461,7 +1461,7 @@
       "undetected": "Version not detected",
       "recommended": "Recommended: {version}",
       "localInstalled": "Installed.",
-      "systemInstalled": "Managed by its own installer; Codeg launches it as-is.",
+      "systemInstalled": "Managed by its own installer; SCode launches it as-is.",
       "systemInstalledUpdatable": "Official install; Upgrade runs its own updater.",
       "systemMissing": "Not found on this machine. Install it with the official installer, then refresh.",
       "platformUnsupported": "Current platform does not support this agent.",
@@ -1565,7 +1565,7 @@
     "customAgentNameLabel": "Display name",
     "customAgentVersionLabel": "Version",
     "customAgentSpecLabel": "Launch settings (JSON)",
-    "customAgentSpecHint": "How Codeg launches the agent: npx, uvx or binary, in the ACP registry's format — or paste a whole registry entry. For npx/uvx, set cmd if the executable differs from the package-derived default; binary is keyed by platform ({platform}), with cmd as the path in the archive and optional sha256.",
+    "customAgentSpecHint": "How SCode launches the agent: npx, uvx or binary, in the ACP registry's format — or paste a whole registry entry. For npx/uvx, set cmd if the executable differs from the package-derived default; binary is keyed by platform ({platform}), with cmd as the path in the archive and optional sha256.",
     "customAgentTemplateLabel": "Templates",
     "customAgentKindLabel": "Launch via",
     "customAgentInvalidJson": "Not valid JSON",
@@ -1616,7 +1616,7 @@
     "customAgentRemoveConfirm": "Remove {name}? Existing conversations stay, but the agent can no longer be launched.",
     "customAgentRemoved": "Removed {name}",
     "zcode": {
-      "runtimeHint": "Codeg runs the CLI that comes with the ZCode app. If it isn't found, set ZCODE_BIN (CLI) and ZCODE_NODE (Node.js)."
+      "runtimeHint": "SCode runs the CLI that comes with the ZCode app. If it isn't found, set ZCODE_BIN (CLI) and ZCODE_NODE (Node.js)."
     },
     "list": {
       "columns": {
@@ -1863,7 +1863,7 @@
   },
   "LoginPage": {
     "documentTitle": "Login - codeg",
-    "brand": "Codeg",
+    "brand": "SCode",
     "subtitle": "Enter your access token to connect to the desktop app",
     "tokenPlaceholder": "Access Token",
     "connect": "Connect",
@@ -2565,11 +2565,11 @@
         "viaRelay": "via {relay}",
         "browsers": "{count, plural, one {# browser} other {# browsers}}",
         "settings": "Remote access settings",
-        "confirmDescription": "Direct access will listen on {address}. Any device on your network can then reach Codeg — including its terminals and agents — with the access token.",
+        "confirmDescription": "Direct access will listen on {address}. Any device on your network can then reach SCode — including its terminals and agents — with the access token.",
         "stopFailed": "Failed to stop direct access",
         "cancel": "Cancel",
         "confirmStart": "Start",
-        "confirmTitle": "Open Codeg to your network?",
+        "confirmTitle": "Open SCode to your network?",
         "copyAddress": "Copy address",
         "status": {
           "anyNetwork": "Reachable from any network",
@@ -3482,10 +3482,10 @@
           "turnFailedMaxTurnRequests": "{agent} reached the maximum number of allowed requests for this turn.",
           "turnFailedUnknown": "{agent} ended the turn with an unrecognized stop reason.",
           "turnFailedAuthRequired": "{agent} needs you to sign in again before it can run this turn. Sign in from Settings, then send the message again.",
-          "turnFailedAuthRequiredCustom": "{agent} needs you to sign in again before it can run this turn. Codeg can't sign it in for you. On the computer that runs Codeg, sign in with {agent}'s own command or, if it takes an API key, add the key under Settings → Agents → {agent} → Advanced → Environment Variables. Then send the message again.",
+          "turnFailedAuthRequiredCustom": "{agent} needs you to sign in again before it can run this turn. SCode can't sign it in for you. On the computer that runs SCode, sign in with {agent}'s own command or, if it takes an API key, add the key under Settings → Agents → {agent} → Advanced → Environment Variables. Then send the message again.",
           "agentAuthRequired": "{agent} could not start a session: it has no usable credential. Sign in again from Settings → Agents → {agent}, then reopen this conversation.",
-          "agentAuthRequiredCustom": "{agent} could not start a session: it has no usable credential. Codeg can't sign it in for you. On the computer that runs Codeg, sign in with {agent}'s own command or, if it takes an API key, add the key under Settings → Agents → {agent} → Advanced → Environment Variables. Then reopen this conversation.",
-          "agentRuntimeOutdated": "{agent} is too old for this version of Codeg. Update it, then reopen this conversation.",
+          "agentAuthRequiredCustom": "{agent} could not start a session: it has no usable credential. SCode can't sign it in for you. On the computer that runs SCode, sign in with {agent}'s own command or, if it takes an API key, add the key under Settings → Agents → {agent} → Advanced → Environment Variables. Then reopen this conversation.",
+          "agentRuntimeOutdated": "{agent} is too old for this version of SCode. Update it, then reopen this conversation.",
           "workspaceTrustDeclined": "{agent} didn't start: you chose not to trust this folder ({path}).",
           "cursorWorkspaceTrustRequired": "{agent} won't open this folder until you trust it: {path}",
           "cursorWorkspaceTrustRequiredDetail": "Trusting the folder lets {agent} load the folder's own .cursor configuration (rules, MCP servers, CLI settings), so only trust folders whose contents you trust. In Run Everything mode {agent} skips this check.",
@@ -3892,7 +3892,7 @@
         "showMore": "Show more",
         "showLess": "Show less",
         "resizeWidth": "Drag to resize the chat width · double-click to reset",
-        "remoteTooOld": "The Codeg on the remote host is too old to show its conversations here. Update it there, then reload.",
+        "remoteTooOld": "The SCode on the remote host is too old to show its conversations here. Update it there, then reload.",
         "editMessageRestoreFiles": "Also restore the files to before this message"
       },
       "liveTurnStats": {
@@ -4399,11 +4399,11 @@
         "collapse": "Collapse"
       },
       "cutOffTurn": {
-        "text": "Codeg closed before this turn was finished.",
+        "text": "SCode closed before this turn was finished.",
         "continue": "Continue",
-        "message": "Codeg was restarted and the last turn was cut off. Before repeating anything, check what has already taken effect, then finish the rest. If you were waiting for an answer or an approval, ask again.",
-        "textTasks": "{count, plural, one {A background task was} other {# background tasks were}} still running when Codeg closed.",
-        "messageTasks": "Codeg was restarted, and these background tasks you had left running ended with it:\n{tasks}\n\nCheck what they have already done, start again what is still needed, then go on with what waited for them.",
+        "message": "SCode was restarted and the last turn was cut off. Before repeating anything, check what has already taken effect, then finish the rest. If you were waiting for an answer or an approval, ask again.",
+        "textTasks": "{count, plural, one {A background task was} other {# background tasks were}} still running when SCode closed.",
+        "messageTasks": "SCode was restarted, and these background tasks you had left running ended with it:\n{tasks}\n\nCheck what they have already done, start again what is still needed, then go on with what waited for them.",
         "lostTasks": "These background tasks ended with it as well:\n{tasks}"
       },
       "collab": {
@@ -4592,7 +4592,7 @@
     "listSeparator": ", ",
     "manageOnComputer": {
       "title": "Manage it on the computer",
-      "embedded": "You're reaching this Codeg through a relay. To turn access methods on or off, or to pair or remove devices, open Codeg directly instead of through a relay: on the computer it runs on, or by direct access.",
+      "embedded": "You're reaching this SCode through a relay. To turn access methods on or off, or to pair or remove devices, open SCode directly instead of through a relay: on the computer it runs on, or by direct access.",
       "elsewhere": "This window is connected to another host. Manage its remote access on that host."
     },
     "dialogs": {
@@ -4660,7 +4660,7 @@
           "unreachable": "Can't reach that address. Check that the relay is running and reachable from this computer.",
           "certificate": "The relay's certificate isn't trusted. A self-hosted relay needs a certificate browsers trust.",
           "not_a_relay": "That address isn't a codeg-relay.",
-          "unsupported_version": "This relay speaks a protocol version this Codeg doesn't support. Update the relay or Codeg.",
+          "unsupported_version": "This relay speaks a protocol version this SCode doesn't support. Update the relay or SCode.",
           "no_access_key_mode": "This relay doesn't accept access keys, so it can't be added as a self-hosted relay.",
           "key_rejected": "The relay rejected the access key. Copy the link it printed again.",
           "duplicate": "This relay has already been added.",
@@ -4745,7 +4745,7 @@
         "srn_region_unknown": "That SpaceRing region is no longer offered. Choose another one.",
         "srn_region_retired": "That SpaceRing region is being retired and can't be chosen. Choose another one.",
         "relay_unavailable": "Relay access is still starting up. Try again in a moment.",
-        "shared_token_required": "This browser is signed in as one of the devices, so it can't change who may connect. That takes the access token itself, or Codeg on the computer it runs on.",
+        "shared_token_required": "This browser is signed in as one of the devices, so it can't change who may connect. That takes the access token itself, or SCode on the computer it runs on.",
         "not_found": "That's no longer there; it may have just been removed elsewhere.",
         "identity_unavailable": "Can't read this computer's relay identity (is the keychain locked?). Unlock it and try again."
       },
@@ -4784,8 +4784,8 @@
       "listenServerHint": "Set by the server's startup settings (CODEG_PORT / CODEG_HOST).",
       "saveConfigFailed": "Couldn't save the direct access settings",
       "stopFailed": "Couldn't turn direct access off",
-      "confirmTitle": "Open Codeg to the local network?",
-      "confirmDescription": "Direct access will listen on {address}. Any device on the same network can reach Codeg with the access token, including its terminals and agents.",
+      "confirmTitle": "Open SCode to the local network?",
+      "confirmDescription": "Direct access will listen on {address}. Any device on the same network can reach SCode with the access token, including its terminals and agents.",
       "confirmStart": "Turn on",
       "cancel": "Cancel",
       "copy": "Copy",
@@ -4812,7 +4812,7 @@
       "portDefault": "Default {port}",
       "tokenHint": "A new browser enters with it once, then switches to a device token of its own",
       "lockedWhileRunning": "Turn off direct access to change it",
-      "stalePortHint": "Codeg can't use it until it's free: pick another port, or end the process holding it"
+      "stalePortHint": "SCode can't use it until it's free: pick another port, or end the process holding it"
     },
     "devices": {
       "title": "Devices",
@@ -4851,7 +4851,7 @@
       "loading": "Loading devices…",
       "relayUnavailable": "Couldn't read the devices paired by QR code."
     },
-    "description": "Use the Codeg on this computer from your phone or another computer.",
+    "description": "Use the SCode on this computer from your phone or another computer.",
     "expand": "Expand",
     "collapse": "Collapse",
     "methods": {
@@ -4863,7 +4863,7 @@
       "label": "Remote access status",
       "add": "Add device",
       "offTitle": "Remote access isn't on yet",
-      "offDescription": "Turn it on to keep using the Codeg on this computer from your phone or another computer. SpaceRing relay is recommended: it works on any network, is end-to-end encrypted and needs no open ports.",
+      "offDescription": "Turn it on to keep using the SCode on this computer from your phone or another computer. SpaceRing relay is recommended: it works on any network, is end-to-end encrypted and needs no open ports.",
       "turnOnSrn": "Turn on with SpaceRing relay",
       "useDirect": "Use direct access",
       "turnOnSrnShort": "Turn on SpaceRing relay",
@@ -4896,8 +4896,8 @@
     "spaceRing": "SpaceRing",
     "connect": {
       "title": "Add device",
-      "description": "Scan with the Codeg app on your phone, or open it in a browser on another computer, to use this computer's Codeg on that device.",
-      "appTitle": "Get the Codeg app",
+      "description": "Scan with the SCode app on your phone, or open it in a browser on another computer, to use this computer's SCode on that device.",
+      "appTitle": "Get the SCode app",
       "appDownload": "Download for {platform}",
       "tabRelay": "Any network · Scan to pair",
       "tabDirect": "Direct access",
@@ -4922,8 +4922,8 @@
       "relayNoneOnlineDetail": "The relays you turned on haven't connected yet. The QR code shows up here once one does.",
       "relaySteps": {
         "scan": {
-          "title": "Scan with the Codeg app",
-          "detail": "No app yet? Your phone's camera works too and opens Codeg in the browser"
+          "title": "Scan with the SCode app",
+          "detail": "No app yet? Your phone's camera works too and opens SCode in the browser"
         },
         "verify": {
           "title": "Check the digits",
@@ -4940,10 +4940,10 @@
       "relayChooser": "Relay the QR code opens through",
       "via": "Via {relay}",
       "directOffTitle": "Direct access is off",
-      "directOffDetail": "Once on, devices on the same network can open Codeg on this computer in the Codeg app or a browser.",
+      "directOffDetail": "Once on, devices on the same network can open SCode on this computer in the SCode app or a browser.",
       "turnOn": "Turn on",
-      "confirmStartTitle": "Open Codeg to the local network?",
-      "confirmStartDescription": "Direct access will listen on {address}. Any device on the same network can reach Codeg with the access token, including its terminals and agents.",
+      "confirmStartTitle": "Open SCode to the local network?",
+      "confirmStartDescription": "Direct access will listen on {address}. Any device on the same network can reach SCode with the access token, including its terminals and agents.",
       "cancel": "Cancel",
       "directSteps": {
         "network": {
@@ -4960,7 +4960,7 @@
         }
       },
       "addedTitle": "Added {device}",
-      "addedDescription": "From now on, open it on the phone: in the Codeg app, or in the browser it was added from (tip: “Add to Home Screen”). You can remove it any time under Settings → Remote access → Devices.",
+      "addedDescription": "From now on, open it on the phone: in the SCode app, or in the browser it was added from (tip: “Add to Home Screen”). You can remove it any time under Settings → Remote access → Devices.",
       "addAnother": "Add another",
       "finish": "Done",
       "qrPairingLabel": "QR code to pair a device",
@@ -4968,7 +4968,7 @@
       "needsAccessToken": "confirming with the access token is needed",
       "directScanSteps": {
         "scan": {
-          "title": "Scan with the Codeg app",
+          "title": "Scan with the SCode app",
           "detail": "In the app on your phone, add a computer and scan this code"
         },
         "allow": {
@@ -4982,11 +4982,11 @@
       },
       "addManually": "Add manually",
       "scanInstead": "Scan with the app",
-      "qrDirectPairingLabel": "QR code to add a device with the Codeg app"
+      "qrDirectPairingLabel": "QR code to add a device with the SCode app"
     },
     "approval": {
       "title": "Add this device?",
-      "description": "Once allowed, this device can use Codeg as if you were at this computer (read and change code, run agents). If this isn't you, click Deny.",
+      "description": "Once allowed, this device can use SCode as if you were at this computer (read and change code, run agents). If this isn't you, click Deny.",
       "checkCode": "Check the digits shown on the phone",
       "noCapacity": "The relays have no room for another device, so it can't be allowed right now. Remove a device you no longer use under Devices, then scan again.",
       "manageDevices": "Manage devices",
@@ -5019,12 +5019,12 @@
     },
     "sharedToken": {
       "title": "Enter the access token to confirm this action",
-      "description": "This browser was added as a device through direct access, and a device can't manage remote access by itself. Enter this Codeg's access token to confirm. It's used only for this action and isn't saved.",
+      "description": "This browser was added as a device through direct access, and a device can't manage remote access by itself. Enter this SCode's access token to confirm. It's used only for this action and isn't saved.",
       "label": "Access token",
       "confirm": "Confirm",
       "cancel": "Cancel",
       "wrongToken": "That access token wasn't accepted. Check it and try again.",
-      "notSharedToken": "That's a device's token, not this Codeg's access token."
+      "notSharedToken": "That's a device's token, not this SCode's access token."
     }
   },
   "DirectoryBrowser": {
@@ -5094,7 +5094,7 @@
     "tokenRequired": "Token is required.",
     "chatIdRequired": "Chat ID is required.",
     "topicMode": "Topic group mode",
-    "topicModeHint": "Route Telegram forum topics as separate Codeg sessions. The bot must be in a forum supergroup and be allowed to manage topics.",
+    "topicModeHint": "Route Telegram forum topics as separate SCode sessions. The bot must be in a forum supergroup and be allowed to manage topics.",
     "loadFailed": "Failed to load channels.",
     "saveFailed": "Failed to save changes.",
     "connectSuccess": "Channel connected.",
@@ -5241,7 +5241,7 @@
       "global": "Global",
       "singapore": "Singapore",
       "europe": "Europe",
-      "local": "where Codeg runs"
+      "local": "where SCode runs"
     },
     "getApiKey": "Get API key",
     "showApiKey": "Show API key",
@@ -5530,7 +5530,7 @@
     "loading": "Loading…",
     "category": "Generative UI",
     "skillName": "UI Render",
-    "skillDescription": "Lets the agent answer with interactive cards, tables and charts in Codeg's chat.",
+    "skillDescription": "Lets the agent answer with interactive cards, tables and charts in SCode's chat.",
     "usage": "Type /ui-render followed by your request, for example /ui-render list the changed files as a table. In Codex, use $ui-render. You can also just ask the agent to show something as cards, a table or a chart. An agent gets the skill in conversations started after you enable it.",
     "conflict": "Your central skills folder already has a skill of your own named ui-render. Rename it on the Custom tab to use the built-in one.",
     "notReadyHint": "Your own skill named ui-render is in the way. Rename it on the Custom tab.",
@@ -6105,11 +6105,11 @@
     "proxySignInTitle": "Sign-in expired",
     "proxySignInDescription": "Your sign-in to the proxy in front of this server has expired. Reload the page to sign in again.",
     "goToLogin": "Go to login",
-    "versionChangedTitle": "The server is now running Codeg {version}",
+    "versionChangedTitle": "The server is now running SCode {version}",
     "versionChangedDescription": "This page is still on {version}. Reload it to use the server's version.",
     "reloadPage": "Reload",
     "relayRefusedTitle": "Connection refused",
-    "relayRefusedDescription": "Codeg on the computer refused this device. Reload to connect again; if it keeps refusing, connect this device again from the computer.",
+    "relayRefusedDescription": "SCode on the computer refused this device. Reload to connect again; if it keeps refusing, connect this device again from the computer.",
     "connecting": "Connecting…",
     "reconnecting": "Reconnecting…",
     "phoneOffline": "Your phone is offline",
@@ -6138,7 +6138,7 @@
     "permissionDismissed": "Notification permission wasn't granted.",
     "noServiceWorker": "This page has no service worker to receive pushes. Reload it and try again.",
     "eventsTitle": "Events to push",
-    "eventsHint": "Which agent events this device is notified about. Agent questions include Codeg asking how to go on when a connection can’t be used any more.",
+    "eventsHint": "Which agent events this device is notified about. Agent questions include SCode asking how to go on when a connection can’t be used any more.",
     "hideContent": "Hide notification contents",
     "hideContentHint": "Notifications say what happened, without the conversation title or the agent.",
     "testTitle": "Test push",
@@ -6151,16 +6151,16 @@
     "lastFailure": "Last push failed: {time} · {reason}",
     "expired": "The subscription has expired. Turn push on again.",
     "limitations": "iOS needs 16.4 or later, with this page added to the Home Screen first. Chrome receives push through FCM, which the computer must be able to reach; on networks in mainland China it usually can't.",
-    "homeScreenRequired": "On iPhone and iPad, push works only once this page is on the Home Screen: tap Share, choose “Add to Home Screen”, then open Codeg from there (iOS 16.4 or later).",
+    "homeScreenRequired": "On iPhone and iPad, push works only once this page is on the Home Screen: tap Share, choose “Add to Home Screen”, then open SCode from there (iOS 16.4 or later).",
     "unsupported": "This browser can't receive push notifications.",
-    "nativeDescription": "Get notified on this phone even when the Codeg app is closed or in the background.",
+    "nativeDescription": "Get notified on this phone even when the SCode app is closed or in the background.",
     "nativeExpired": "This phone's push registration has expired. The app renews it the next time it opens this computer.",
-    "nativePermissionDenied": "Notifications for Codeg are turned off in the system settings. Turn them on there and push resumes by itself.",
-    "nativeUnsupported": "This phone has no Google push service, so Codeg can alert you only while the app is open.",
+    "nativePermissionDenied": "Notifications for SCode are turned off in the system settings. Turn them on there and push resumes by itself.",
+    "nativeUnsupported": "This phone has no Google push service, so SCode can alert you only while the app is open.",
     "nativeNoToken": "The phone's push service hasn't answered yet. Try again in a moment.",
-    "nativeRateLimited": "Codeg's push service asks to wait. Try again in a minute.",
-    "nativeGatewayFailed": "Codeg's push service couldn't be reached. Try again later.",
-    "nativeLimitations": "Pushes reach the phone through Codeg's push service and Apple or Google. They carry only encrypted contents that only this phone can read."
+    "nativeRateLimited": "SCode's push service asks to wait. Try again in a minute.",
+    "nativeGatewayFailed": "SCode's push service couldn't be reached. Try again later.",
+    "nativeLimitations": "Pushes reach the phone through SCode's push service and Apple or Google. They carry only encrypted contents that only this phone can read."
   },
   "LiveFeedback": {
     "placeholder": "Send a note to {agent} while it works…",
@@ -6246,21 +6246,21 @@
     "permissionDefault": "Not requested",
     "permissionUnsupported": "Unavailable",
     "permissionManagedByOs": "Managed by the system",
-    "permissionGrantedHint": "This browser will show notifications from Codeg.",
-    "permissionDeniedHint": "This browser is blocking notifications from Codeg. Only the browser's own site settings can undo that — a page cannot ask again.",
+    "permissionGrantedHint": "This browser will show notifications from SCode.",
+    "permissionDeniedHint": "This browser is blocking notifications from SCode. Only the browser's own site settings can undo that — a page cannot ask again.",
     "permissionDefaultHint": "This browser has not been asked yet. Notifications stay silent until you allow them.",
     "permissionUnsupportedHint": "Notifications need a secure context. Reach this server over HTTPS or on localhost.",
-    "permissionManagedByOsHint": "The desktop app posts through the system notification centre, which does not report back whether Codeg is allowed. Send a test to find out.",
+    "permissionManagedByOsHint": "The desktop app posts through the system notification centre, which does not report back whether SCode is allowed. Send a test to find out.",
     "identityTitle": "Delivered as",
     "identityHint": "The system files these notifications under this app — its own switches are the ones that apply.",
-    "identityDegradedHint": "Codeg's own identifier could not be claimed, so the system posts these as {bundleId} and that app's switches apply instead. Installing Codeg to your Applications folder restores its own identity.",
+    "identityDegradedHint": "SCode's own identifier could not be claimed, so the system posts these as {bundleId} and that app's switches apply instead. Installing SCode to your Applications folder restores its own identity.",
     "requestPermission": "Allow notifications",
     "permissionGrantedToast": "Notifications allowed.",
     "permissionDeniedToast": "Notifications were blocked. Re-enable them in your browser's site settings.",
     "openSystemSettings": "Open system settings",
     "openSystemSettingsFailed": "Could not open the system notification settings.",
     "sendTest": "Send a test",
-    "testTitle": "Codeg",
+    "testTitle": "SCode",
     "testBody": "Desktop notifications are working.",
     "testSent": "Test notification sent.",
     "testFailed": "The test notification could not be sent.",
@@ -6272,10 +6272,10 @@
     "hideBody": "Hide notification contents",
     "hideBodyHint": "Show a generic line instead of agent output. A notification centre keeps its payload outside the app, after the conversation is closed. The title still names the folder, so you can tell which window to go back to.",
     "eventsTitle": "Events",
-    "eventsHint": "Turn off any event that should not interrupt you. Repeats of the same event within a few seconds collapse into one notification. Permission requests include plan approvals. Agent questions include Codeg asking how to go on when a connection can’t be used any more.",
+    "eventsHint": "Turn off any event that should not interrupt you. Repeats of the same event within a few seconds collapse into one notification. Permission requests include plan approvals. Agent questions include SCode asking how to go on when a connection can’t be used any more.",
     "eventBackgroundTask": "Background task",
     "eventWorkTask": "Work task",
-    "nativeAppNote": "In the Codeg app, alerts reach this phone as the app's push notifications; browser notifications aren't used here."
+    "nativeAppNote": "In the SCode app, alerts reach this phone as the app's push notifications; browser notifications aren't used here."
   },
   "WindowAttentionSettings": {
     "title": "Taskbar and Dock alerts",
@@ -6283,7 +6283,7 @@
     "descriptionWindows": "Flash the window's taskbar button when an agent needs you while the window is not focused.",
     "descriptionLinux": "Mark the window as urgent when an agent needs you while it is not focused. How that shows depends on your desktop environment.",
     "eventsTitle": "Events",
-    "eventsHintMac": "“Briefly” bounces the icon once. “Until you return” keeps it bouncing until you switch back to Codeg. Permission requests include plan approvals.",
+    "eventsHintMac": "“Briefly” bounces the icon once. “Until you return” keeps it bouncing until you switch back to SCode. Permission requests include plan approvals.",
     "eventsHintWindows": "“Briefly” flashes the button a few times and leaves it highlighted. “Until you return” keeps it flashing until you switch back to the window. Permission requests include plan approvals.",
     "eventsHintLinux": "Linux has a single urgency mark, so both levels keep the window marked until you switch back to it. Permission requests include plan approvals.",
     "levelOff": "Off",
@@ -6298,7 +6298,7 @@
     "preview": "Preview",
     "previewEvent": "Preview the {event} sound",
     "onlyWhenUnfocused": "Only when the window is not focused",
-    "onlyWhenUnfocusedHint": "Stay silent while you are looking at Codeg.",
+    "onlyWhenUnfocusedHint": "Stay silent while you are looking at SCode.",
     "eventsTitle": "Events",
     "eventsHint": "Pick a tone per event, or “Silent” to skip it. Repeats of the same event within a couple of seconds play once.",
     "toneNone": "Silent",
@@ -7053,7 +7053,7 @@
     "threadCommentLabelSeveral": "Comment in each issue's thread when the task finishes",
     "threadCommentReplyLabel": "Reply for #{number}",
     "threadCommentPlaceholder": "Leave blank to post only how the work was delivered.",
-    "threadCommentHint": "Drafted by the agent — check it before it goes public. Codeg adds a line saying how the work was delivered, and the Codeg footer when it is on in the repository settings.",
+    "threadCommentHint": "Drafted by the agent — check it before it goes public. SCode adds a line saying how the work was delivered, and the SCode footer when it is on in the repository settings.",
     "completeSubmit": "Complete",
     "settingsTitle": "Task settings",
     "settingsDescription": "Defaults for tasks in {folder}.",
@@ -7782,7 +7782,7 @@
     "archetypeSteady": "Steady Builder",
     "archetypeSteadyDesc": "{days} days of shipping.",
     "emptyTitle": "Nothing counted yet",
-    "emptyHint": "Codeg reads token counts straight from each agent's own transcript. Run a refresh to count what's already on this machine.",
+    "emptyHint": "SCode reads token counts straight from each agent's own transcript. Run a refresh to count what's already on this machine.",
     "emptyAction": "Count my sessions",
     "loadFailed": "Could not load usage",
     "truncatedNotice": "This range is very large — the numbers cover only the most recent slice of it.",
@@ -8016,8 +8016,8 @@
     "settingsPrDefaultHint": "Preselected when the handling dialog opens on a pull or merge request.",
     "settingsWritebackDefault": "Comment the outcome back by default",
     "settingsWritebackDefaultHint": "The starting position of that switch in the handling dialog — still yours to change per item.",
-    "settingsCommentFooter": "Sign comments with Codeg",
-    "settingsCommentFooterHint": "End every comment codeg posts with “🤖 Generated with Codeg”, linked to the Codeg repository.",
+    "settingsCommentFooter": "Sign comments with SCode",
+    "settingsCommentFooterHint": "End every comment codeg posts with “🤖 Generated with SCode”, linked to the SCode repository.",
     "settingsPromptsIntro": "Standing instructions are appended after the built-in wording of the scenario you pick, and before whatever you type in the handling dialog — no need to restate the built-ins. They ride with the task's opening order; text you want on every turn belongs in the task settings' prompts.",
     "settingsPromptsLabel": "Scenario",
     "settingsPromptAll": "Every scenario",
@@ -8038,7 +8038,7 @@
     "autoWebhookHint": "Scan as soon as the forge reports that an issue or pull request changed.",
     "autoWebhookUrl": "Payload URL",
     "autoWebhookUrlUnavailable": "The desktop app receives webhooks only while direct access is on — turn it on under Settings → Remote access.",
-    "autoWebhookUrlRelay": "Opened over relay access, this page can't name an address a forge could deliver webhooks to. Copy it from Codeg on the computer itself.",
+    "autoWebhookUrlRelay": "Opened over relay access, this page can't name an address a forge could deliver webhooks to. Copy it from SCode on the computer itself.",
     "autoWebhookSecret": "Secret",
     "autoWebhookSecretPending": "A secret is generated when you save.",
     "autoWebhookShowSecret": "Show secret",
@@ -8265,11 +8265,11 @@
         "network": "SRN Harness could not be reached.",
         "rateLimited": "SRN Harness asked for a pause.",
         "server": "SRN Harness answered with an error ({status}).",
-        "other": "SRN Harness sent an answer this Codeg cannot read."
+        "other": "SRN Harness sent an answer this SCode cannot read."
       }
     },
     "link": {
-      "discoverOff": "Discover is switched off on this Codeg, so {ref} cannot be opened here."
+      "discoverOff": "Discover is switched off on this SCode, so {ref} cannot be opened here."
     },
     "discover": {
       "search": {
@@ -8392,7 +8392,7 @@
           "low": "Nothing worth a warning was found.",
           "medium": "Some things deserve a look before you install it.",
           "high": "Waiting for a person to review it.",
-          "unknown": "This Codeg does not know this risk level. Updating Codeg may help."
+          "unknown": "This SCode does not know this risk level. Updating SCode may help."
         },
         "reviewed": "Reviewed by a person",
         "notReviewed": "Not reviewed by a person",
@@ -8555,12 +8555,12 @@
         "copyFailed": "Could not copy to the clipboard.",
         "copyErrors": {
           "notFound": "SRN Harness keeps no copy of this definition.",
-          "tooLarge": "The definition is larger than Codeg copies (256 KB).",
-          "invalidResponse": "The definition is not text Codeg can copy.",
-          "invalidRef": "Codeg cannot ask for this definition: its file hash is not a valid one.",
-          "unsupported": "This Codeg cannot copy definitions yet. Update it to copy them.",
-          "unsupportedRemote": "The Codeg on the remote host cannot copy definitions yet. Update it there to copy them.",
-          "unsupportedWeb": "The Codeg server cannot copy definitions yet. Update the server to copy them."
+          "tooLarge": "The definition is larger than SCode copies (256 KB).",
+          "invalidResponse": "The definition is not text SCode can copy.",
+          "invalidRef": "SCode cannot ask for this definition: its file hash is not a valid one.",
+          "unsupported": "This SCode cannot copy definitions yet. Update it to copy them.",
+          "unsupportedRemote": "The SCode on the remote host cannot copy definitions yet. Update it there to copy them.",
+          "unsupportedWeb": "The SCode server cannot copy definitions yet. Update the server to copy them."
         }
       },
       "plugin": {
@@ -8653,14 +8653,14 @@
         "notFoundHint": "It may have been renamed or removed. The list shows what every agent has now.",
         "rename": "Rename",
         "remove": "Remove…",
-        "notEditable": "Codeg cannot change this server in any of the agents that have it; each agent below says why.",
-        "definitionNotEditable": "Codeg cannot change this definition in any of the agents that have it; each agent below says why.",
+        "notEditable": "SCode cannot change this server in any of the agents that have it; each agent below says why.",
+        "definitionNotEditable": "SCode cannot change this definition in any of the agents that have it; each agent below says why.",
         "definition": "Definition",
         "definitions": "Definitions",
         "definitionLetter": "Definition {letter}",
         "edit": "Edit",
         "editLetter": "Edit {letter}",
-        "noDefinition": "None of the agents has a definition Codeg can read. Each agent below says what is wrong with its entry.",
+        "noDefinition": "None of the agents has a definition SCode can read. Each agent below says what is wrong with its entry.",
         "agents": "Agents",
         "extra": "Its own fields, kept as they are:",
         "saving": "Saving…",
@@ -8678,7 +8678,7 @@
         "reserved": "the built-in server's name, listed only",
         "readOnly": "read-only",
         "skipped": "skipped in its sessions",
-        "entryUnreadable": "Codeg cannot read this entry"
+        "entryUnreadable": "SCode cannot read this entry"
       },
       "agents": {
         "showAll": "Show all agents ({count, number} not installed)",
@@ -8698,18 +8698,18 @@
           "ok": "Readable",
           "missing": "Not created yet; the first save creates it",
           "unreadable": "Could not be read",
-          "readOnly": "Codeg does not change it",
+          "readOnly": "SCode does not change it",
           "unknown": "Status unknown ({status})"
         },
-        "unknownAgent": "This Codeg does not know this agent. Update Codeg to manage its servers.",
+        "unknownAgent": "This SCode does not know this agent. Update SCode to manage its servers.",
         "symlink": "The path is a link: saving writes to the file it points to.",
         "commentsLost": "The file has comments, and saving removes them.",
         "pluginGate": "Plugin switches, changed along with it:",
         "sessions": "Sessions",
         "deliveryFile": "The agent reads this file itself when it starts.",
-        "deliverySession": "Codeg sends the servers that are on to the agent when a session starts.",
-        "deliveryUnknown": "This Codeg does not know how this agent receives its servers.",
-        "capsUnknown": "No session of this agent has started in this Codeg yet, so it is not known which remote servers its sessions take.",
+        "deliverySession": "SCode sends the servers that are on to the agent when a session starts.",
+        "deliveryUnknown": "This SCode does not know how this agent receives its servers.",
+        "capsUnknown": "No session of this agent has started in this SCode yet, so it is not known which remote servers its sessions take.",
         "capsAll": "Its last session ({when}) took HTTP and SSE servers.",
         "capsSkips": "Its last session ({when}) did not declare {transports}: servers of that kind are skipped in its sessions.",
         "entries": "Servers",
@@ -8722,12 +8722,12 @@
         "legacy": "Older place",
         "skipped": "Skipped in sessions",
         "builtIn": "<code>codeg-mcp</code> (built in)",
-        "builtInNote": "Codeg's own collaboration server. It is not in this file; it is switched on and off in Settings › Collaboration.",
+        "builtInNote": "SCode's own collaboration server. It is not in this file; it is switched on and off in Settings › Collaboration.",
         "openCollaboration": "Open Settings"
       },
       "blocks": {
-        "unknownAgent": "This Codeg does not know this agent; update Codeg to manage it.",
-        "listedOnly": "Codeg only lists this agent's servers; it does not change its file."
+        "unknownAgent": "This SCode does not know this agent; update SCode to manage it.",
+        "listedOnly": "SCode only lists this agent's servers; it does not change its file."
       },
       "secrets": {
         "show": "Show {name}",
@@ -8742,7 +8742,7 @@
         "copyCommand": "Copy the command"
       },
       "rowResult": {
-        "unsupported": "Not saved: this Codeg is too old for it. Update it.",
+        "unsupported": "Not saved: this SCode is too old for it. Update it.",
         "failed": "Not saved.",
         "changedElsewhere": "Not saved: the file changed after it was read. It is shown as it is now; switch again if you still want this.",
         "busy": "Not saved: another save was in progress.",
@@ -8758,7 +8758,7 @@
         "manage": "Manage agents",
         "uninstall": "Uninstall…",
         "changedNote": "An entry changed here is replaced by an update, and kept by an uninstall unless you tick it there.",
-        "catalogOff": "Updating it and adding it to more agents ask SRN Harness, which is switched off on this Codeg. Uninstalling still works.",
+        "catalogOff": "Updating it and adding it to more agents ask SRN Harness, which is switched off on this SCode. Uninstalling still works.",
         "states": {
           "asInstalled": "As installed",
           "changedLocally": "Changed here",
@@ -8782,8 +8782,8 @@
         "createsFile": "New file",
         "pluginGate": "Plugin switch",
         "backupCopy": "The copy from before the save is here:",
-        "unsupported": "This Codeg is too old for this. Update it.",
-        "failed": "The request did not reach Codeg.",
+        "unsupported": "This SCode is too old for this. Update it.",
+        "failed": "The request did not reach SCode.",
         "checking": "Checking what will be written…",
         "reread": "A file changed after it was read. This is what would be written now.",
         "ready": "This is what will be written. Nothing is saved until you confirm.",
@@ -8793,7 +8793,7 @@
         "saved": "Saved.",
         "busySave": "Another save was in progress, so nothing was written. Try again.",
         "writeFailed": "The save failed part-way. Files already written were put back where they could be; each agent says what happened to it.",
-        "unknownOutcome": "This Codeg cannot tell whether the save went through. Read the configuration again to see.",
+        "unknownOutcome": "This SCode cannot tell whether the save went through. Read the configuration again to see.",
         "notSaved": "Nothing was saved. Each agent says why."
       },
       "status": {
@@ -8827,7 +8827,7 @@
         "willReplace": "Has a different definition, which will be replaced",
         "staysOff": "Stays off",
         "commentsLost": "Saving removes the comments in its file",
-        "entryReadOnly": "Has an entry with this name that Codeg does not change"
+        "entryReadOnly": "Has an entry with this name that SCode does not change"
       },
       "dialog": {
         "close": "Close",
@@ -8855,7 +8855,7 @@
         "name": "Name",
         "keyRule": "Letters, digits, - and _, up to 64 characters: agents such as Claude Code build the names of its tools from it.",
         "keyEmpty": "Give the server a name.",
-        "keyReserved": "<code>codeg-mcp</code> is the name of Codeg's built-in server. Choose another.",
+        "keyReserved": "<code>codeg-mcp</code> is the name of SCode's built-in server. Choose another.",
         "keyInvalid": "Use only letters, digits, - and _, up to 64 characters.",
         "renameElsewhere": "To change the name, use Rename in the server's detail.",
         "viewLabel": "Edit as",
@@ -8892,7 +8892,7 @@
         "url": "Address",
         "urlRequired": "Enter the server's address.",
         "urlInsecure": "This address is not HTTPS, so what is sent to it, headers included, travels unencrypted. That is fine for a server on the agent's own machine.",
-        "urlUnreadable": "This does not look like an address Codeg can read. Check it before saving.",
+        "urlUnreadable": "This does not look like an address SCode can read. Check it before saving.",
         "applyTo": "Apply to",
         "applyToCreate": "Ticked at first: the installed agents that can use this transport.",
         "applyToEdit": "Ticked at first: the agents that have this definition now.",
@@ -8927,7 +8927,7 @@
         "title": "Remove <code>{key}</code>",
         "intro": "This deletes the server's entry from the configuration file of each agent ticked below.",
         "from": "Remove from",
-        "readOnly": "Codeg cannot change this entry",
+        "readOnly": "SCode cannot change this entry",
         "others": "Agents left unticked keep it."
       },
       "rename": {
@@ -8936,7 +8936,7 @@
         "newName": "New name",
         "taken": "<code>{name}</code> is already a server in {agents}.",
         "renamedIn": "Renamed in: {agents}",
-        "keptIn": "Keeps the old name: {agents} (Codeg cannot change it there).",
+        "keptIn": "Keeps the old name: {agents} (SCode cannot change it there).",
         "mergesWith": "{agents} also has a server named <code>{name}</code>; afterwards both are listed under that name."
       },
       "confirm": {
@@ -8956,7 +8956,7 @@
       },
       "paste": {
         "title": "Paste configuration",
-        "description": "Codeg reads the servers in it; you choose which to add, and where.",
+        "description": "SCode reads the servers in it; you choose which to add, and where.",
         "textLabel": "Configuration",
         "textHint": "A <code>mcpServers</code> block from a README or another agent's file, one server's entry, or Codex's <code>mcp_servers</code> tables.",
         "read": "Read it",
@@ -8975,15 +8975,15 @@
         "addTo": "Add to",
         "getsServers": "{count, plural, =0 {Gets none of them} one {Gets # server} other {Gets # servers}}",
         "secretsPlain": "Secret values in these servers are written in plain text into the configuration file of each ticked agent.",
-        "unsupported": "This Codeg is too old to read pasted configuration. Update it.",
+        "unsupported": "This SCode is too old to read pasted configuration. Update it.",
         "failed": "The text could not be read."
       },
       "errors": {
-        "unsupported": "This Codeg is too old for the MCP section. Update it to manage MCP servers here.",
-        "unsupportedRemote": "The Codeg on the remote host is too old for the MCP section. Update it there to manage MCP servers.",
-        "unsupportedWeb": "The Codeg server is too old for the MCP section. Update the server to manage MCP servers.",
+        "unsupported": "This SCode is too old for the MCP section. Update it to manage MCP servers here.",
+        "unsupportedRemote": "The SCode on the remote host is too old for the MCP section. Update it there to manage MCP servers.",
+        "unsupportedWeb": "The SCode server is too old for the MCP section. Update the server to manage MCP servers.",
         "loadFailed": "The agents' configuration could not be read.",
-        "invalidResponse": "The answer from this Codeg could not be read. Updating Codeg may help.",
+        "invalidResponse": "The answer from this SCode could not be read. Updating SCode may help.",
         "refreshFailed": "The configuration could not be read again; this is what was read before.",
         "retry": "Retry"
       },
@@ -8993,22 +8993,22 @@
         "failed": "{key} was not changed in {agent}."
       },
       "issues": {
-        "io_permission_denied": "Codeg is not allowed to read this file.",
+        "io_permission_denied": "SCode is not allowed to read this file.",
         "io_error": "The file could not be read.",
         "not_utf8": "The file is not UTF-8 text.",
         "invalid_json": "The file is not valid JSON.",
         "invalid_toml": "The file is not valid TOML.",
         "invalid_yaml": "The file is not valid YAML.",
         "root_not_object": "The file does not hold an object at its top level.",
-        "duplicate_key_file": "<code>{key}</code> appears twice in this file, so Codeg cannot tell which one the agent uses. Fix the file by hand.",
-        "duplicate_key_related": "<code>{key}</code> appears twice in <code>{path}</code>, so Codeg cannot tell which one counts. Fix that file by hand.",
-        "container_invalid": "<code>{key}</code> in this file is not a list of servers, so Codeg leaves the file alone.",
-        "managed_by_agent": "The agent manages this file itself; Codeg only lists its servers.",
+        "duplicate_key_file": "<code>{key}</code> appears twice in this file, so SCode cannot tell which one the agent uses. Fix the file by hand.",
+        "duplicate_key_related": "<code>{key}</code> appears twice in <code>{path}</code>, so SCode cannot tell which one counts. Fix that file by hand.",
+        "container_invalid": "<code>{key}</code> in this file is not a list of servers, so SCode leaves the file alone.",
+        "managed_by_agent": "The agent manages this file itself; SCode only lists its servers.",
         "file_not_writable": "The file is read-only.",
         "related_file_unreadable": "<code>{path}</code> has to change along with it, and it cannot be read or edited.",
         "entry_not_an_object": "The entry is not an object.",
         "missing_command_or_url": "The entry has neither a command nor an address.",
-        "unsupported_type": "Its type, <code>{word}</code>, is not one Codeg knows.",
+        "unsupported_type": "Its type, <code>{word}</code>, is not one SCode knows.",
         "command_and_url": "The entry has both a command and an address.",
         "invalid_command": "The command is missing, blank or not text.",
         "invalid_url": "The address is missing or blank.",
@@ -9019,16 +9019,16 @@
         "unsupported_transport": "This agent cannot run {transport} servers, so it does not use this entry.",
         "rejected_by_agent": "The agent refuses an entry of this shape.",
         "legacy_location": "It sits where an older version of the agent kept servers; editing moves it to the current place.",
-        "reserved_key": "<code>codeg-mcp</code> is the name of Codeg's built-in server. An entry with this name is listed but never sent to a session.",
-        "duplicate_key_entry": "This name appears twice in the file. Codeg does not change it until the file is fixed by hand.",
-        "duplicate_key_field": "<code>{field}</code> appears twice in this entry. Codeg does not change it until the file is fixed by hand.",
-        "agent_read_only": "Codeg only lists this agent's servers; it does not change its file.",
+        "reserved_key": "<code>codeg-mcp</code> is the name of SCode's built-in server. An entry with this name is listed but never sent to a session.",
+        "duplicate_key_entry": "This name appears twice in the file. SCode does not change it until the file is fixed by hand.",
+        "duplicate_key_field": "<code>{field}</code> appears twice in this entry. SCode does not change it until the file is fixed by hand.",
+        "agent_read_only": "SCode only lists this agent's servers; it does not change its file.",
         "file_read_only": "The file is read-only.",
-        "basis_required": "Codeg had not read this file before saving.",
-        "basis_mismatch": "The file changed after Codeg read it.",
+        "basis_required": "SCode had not read this file before saving.",
+        "basis_mismatch": "The file changed after SCode read it.",
         "key_invalid": "This name has characters a new server's name cannot use.",
         "key_invalid_rename": "The new name has characters a server's name cannot use.",
-        "key_reserved": "<code>codeg-mcp</code> is reserved for Codeg's built-in server.",
+        "key_reserved": "<code>codeg-mcp</code> is reserved for SCode's built-in server.",
         "key_exists": "There is already a server named <code>{name}</code> here.",
         "key_structural": "<code>mcpServers</code> cannot be a server's name in this file.",
         "entry_not_found": "The server is not in this file.",
@@ -9040,22 +9040,22 @@
         "env_name_required": "An environment variable has no name.",
         "header_name_required": "A header has no name.",
         "disable_unsupported": "This agent has no setting to switch a server off.",
-        "edit_failed": "Codeg could not change the file in place.",
+        "edit_failed": "SCode could not change the file in place.",
         "lock_busy": "Another save held the lock on the agents' configuration for too long.",
         "lock_held": "A lock file from an unfinished save is in the way: <code>{path}</code>.",
         "codex_lock_busy": "Another change to Codex's configuration was in progress.",
         "codex_lock_held": "A lock file from an unfinished change to Codex's configuration is in the way.",
         "codex_repair_needed": "An interrupted change to Codex's configuration has to be repaired first.",
-        "backup_failed": "Codeg could not keep a copy of the file before writing it, so it did not write it.",
+        "backup_failed": "SCode could not keep a copy of the file before writing it, so it did not write it.",
         "write_failed": "Writing the file failed.",
-        "changed_after_write": "Something else changed <code>{file}</code> after Codeg wrote it, so it was left as it is now.",
-        "restore_failed": "Codeg could not put <code>{file}</code> back as it was.",
+        "changed_after_write": "Something else changed <code>{file}</code> after SCode wrote it, so it was left as it is now.",
+        "restore_failed": "SCode could not put <code>{file}</code> back as it was.",
         "outside_mcp_servers": "The change would have reached outside Codex's MCP servers, so it was refused.",
         "yaml_comments_lost": "Saving removes the comments in this file.",
         "fields_dropped": "Fields only the other kind of server uses were removed: <code>{fields}</code>.",
         "snippet_empty": "There is nothing to read.",
-        "snippet_unrecognized": "Codeg found no MCP servers in this text.",
-        "unknown": "A problem this Codeg does not know: <code>{name}</code>."
+        "snippet_unrecognized": "SCode found no MCP servers in this text.",
+        "unknown": "A problem this SCode does not know: <code>{name}</code>."
       },
       "local": {
         "suggestedChromeNote": "Fills the form with Google’s official chrome-devtools-mcp — the registry lists lookalikes under the same name, so this pins the real one. It drives a SEPARATE Chrome that codeg does not supervise: you get network and performance data the built-in browser tools do not offer, and none of their safeguards — no per-tab sharing, no activity strip, no approval per snippet. <code>npx</code> downloads the package from npm the first time it runs."
@@ -9141,7 +9141,7 @@
       },
       "options": {
         "title": "How it runs",
-        "package": "A package Codeg starts",
+        "package": "A package SCode starts",
         "remote": "A hosted server",
         "notSelectable": "Cannot be used",
         "run": "What will be run",
@@ -9174,7 +9174,7 @@
         "disagree": "The agents it is installed in do not agree on this ({agents}). Enter the value to keep, or take one.",
         "useValue": "Use {agent}'s value",
         "disagreeSettled": "The agents did not agree on this; the value here is the one you set.",
-        "lost": "Codeg could not read back what {agents} had here. Enter it again if it is still needed."
+        "lost": "SCode could not read back what {agents} had here. Enter it again if it is still needed."
       },
       "key": {
         "title": "Name",
@@ -9193,8 +9193,8 @@
         "hasOther": "Has a server named <code>{key}</code> ({owner}): tick it below to replace it",
         "newer": "Has a newer version ({version}) from SRN Harness",
         "unreadable": "Its configuration file could not be read.",
-        "readOnly": "Codeg does not change this agent's file.",
-        "notWritten": "Codeg only lists this agent's servers.",
+        "readOnly": "SCode does not change this agent's file.",
+        "notWritten": "SCode only lists this agent's servers.",
         "holdsName": "Has a server named <code>{key}</code> ({owner})",
         "owner": {
           "this_item": "from this item",
@@ -9211,10 +9211,10 @@
         "ownerThisChanged": "Installed from this item, then changed here: those changes will be lost",
         "ownerOther": "Installed from another SRN Harness item: <code>{ref}</code>",
         "ownerElsewhere": "Not from SRN Harness: added by hand or by another program",
-        "ownerUnknown": "Codeg cannot say where it came from",
+        "ownerUnknown": "SCode cannot say where it came from",
         "off": "switched off there",
         "overwrites": "What will be replaced:",
-        "undescribed": "Codeg cannot read this entry."
+        "undescribed": "SCode cannot read this entry."
       },
       "missing": {
         "title": "Before it can be installed:",
@@ -9231,10 +9231,10 @@
       },
       "notices": {
         "changedElsewhere": "An agent's configuration changed after this was opened. This is what would be written now; look it over and confirm again.",
-        "refused": "Codeg did not install it, and wrote nothing:",
-        "unsupported": "This Codeg is too old to install from SRN Harness. Update it.",
-        "unsupportedRemote": "The Codeg on the remote host is too old to install from SRN Harness. Update it there.",
-        "unsupportedWeb": "The Codeg server is too old to install from SRN Harness. Update the server."
+        "refused": "SCode did not install it, and wrote nothing:",
+        "unsupported": "This SCode is too old to install from SRN Harness. Update it.",
+        "unsupportedRemote": "The SCode on the remote host is too old to install from SRN Harness. Update it there.",
+        "unsupportedWeb": "The SCode server is too old to install from SRN Harness. Update the server."
       },
       "changes": {
         "title": "SRN Harness's account of this version changed after you opened this",
@@ -9257,7 +9257,7 @@
         "install_script_added": "<code>{identifier}</code> now runs install scripts.",
         "install_script_removed": "<code>{identifier}</code> no longer runs install scripts.",
         "state_changed": "Something else about this version changed. How it stands now is shown below.",
-        "unknown": "Something this Codeg cannot name changed (<code>{name}</code>)."
+        "unknown": "Something this SCode cannot name changed (<code>{name}</code>)."
       },
       "status": {
         "ok": "Available",
@@ -9300,13 +9300,13 @@
         "item_unavailable_removed": "SRN Harness took this item down.",
         "revision_unavailable": "SRN Harness has no revision {revision} of this item.",
         "version_blocked": "SRN Harness blocked this version.",
-        "version_status_unknown": "SRN Harness gave this version a status this Codeg does not know, so it is not installed. Updating Codeg may help.",
+        "version_status_unknown": "SRN Harness gave this version a status this SCode does not know, so it is not installed. Updating SCode may help.",
         "snapshot_incomplete": "SRN Harness's answer left out this version's {field}, which installing depends on.",
-        "nothing_to_install": "This item has nothing Codeg can install: no package to run and no address to reach.",
+        "nothing_to_install": "This item has nothing SCode can install: no package to run and no address to reach.",
         "server_unreadable": "The server's definition (server.json) could not be read.",
-        "record_unreadable": "Codeg's record of what it installed from SRN Harness cannot be read, so nothing is installed, to keep that record intact.",
+        "record_unreadable": "SCode's record of what it installed from SRN Harness cannot be read, so nothing is installed, to keep that record intact.",
         "registry_unsupported": "Packages from <code>{registry}</code> are not run: only npm and PyPI packages are.",
-        "runtime_unsupported": "The package asks to be started with <code>{runtime}</code>, which Codeg does not use for <code>{registry}</code> packages.",
+        "runtime_unsupported": "The package asks to be started with <code>{runtime}</code>, which SCode does not use for <code>{registry}</code> packages.",
         "identifier_has_version": "The package name <code>{identifier}</code> carries its own version, so the version SRN Harness checked cannot be applied.",
         "runtime_arguments_unsupported": "<code>{identifier}</code> declares options for the program that runs it (<code>{argument}</code>). They could make it run something other than the checked package, so this way is not offered.",
         "runner_environment_unsupported": "The package sets <code>{name}</code>, which changes how the program that runs it works, so this way is not offered.",
@@ -9314,7 +9314,7 @@
         "package_version_inexact": "SRN Harness's version of <code>{identifier}</code> is not one exact version ({version}).",
         "package_version_inexact_none": "SRN Harness has no exact version of <code>{identifier}</code>.",
         "package_missing": "<code>{identifier}@{version}</code> is not at its registry.",
-        "package_verification_unknown": "SRN Harness checked <code>{identifier}@{version}</code> in a way this Codeg does not know, so it is not used.",
+        "package_verification_unknown": "SRN Harness checked <code>{identifier}@{version}</code> in a way this SCode does not know, so it is not used.",
         "remote_not_public": "The address is not a public HTTPS address.",
         "remote_not_public_host": "The address is not a public HTTPS address (<code>{host}</code>).",
         "secret_in_query": "The secret <code>{name}</code> could only be sent in the address itself, so this way is not offered.",
@@ -9323,18 +9323,18 @@
         "secret_not_sent": "The optional secret <code>{name}</code> is left out: it could only be sent in the address itself.",
         "yanked": "Its author withdrew this version.",
         "key_invalid": "<code>{key}</code> cannot be a server name. Use letters, digits, - and _, up to 64 characters.",
-        "key_reserved": "<code>{key}</code> is the name of Codeg's built-in server.",
+        "key_reserved": "<code>{key}</code> is the name of SCode's built-in server.",
         "no_targets": "No agent was ticked.",
         "replace_not_target": "{agent} was marked to be replaced but is not ticked.",
-        "basis_required": "Codeg had not read {agent}'s configuration file first. Check again.",
+        "basis_required": "SCode had not read {agent}'s configuration file first. Check again.",
         "option_not_found": "This version has no such way to run it (<code>{option}</code>).",
         "parameter_required": "<code>{name}</code> is required.",
         "replace_required": "{agent} already has a server named <code>{key}</code>. Tick it to be replaced, or untick {agent}.",
         "yanked_not_accepted": "Its author withdrew this version: confirm installing it anyway.",
         "installed_under_other_key": "It is already installed under the name <code>{key}</code>. Update it under that name, or uninstall it first.",
-        "conversion_failed": "Codeg could not make the server's definition from this version.",
+        "conversion_failed": "SCode could not make the server's definition from this version.",
         "not_installed": "Nothing of this item is recorded as installed.",
-        "unknown": "Something stops it that this Codeg cannot name (<code>{name}</code>)."
+        "unknown": "Something stops it that this SCode cannot name (<code>{name}</code>)."
       },
       "outcome": {
         "done": {
@@ -9346,19 +9346,19 @@
         "busy": "Another change to the agents' files was in progress, so nothing was written. Try again.",
         "invalid": "Nothing was written: some agents cannot take it. Each agent says why.",
         "writeFailed": "Writing failed part-way. Files already written were put back where they could be; each agent says what happened to it.",
-        "unknown": "This Codeg cannot tell how the install went. The MCP section shows what the agents have now."
+        "unknown": "This SCode cannot tell how the install went. The MCP section shows what the agents have now."
       },
       "record": {
-        "failed": "The servers are written, but Codeg could not record them as from SRN Harness, so they are not marked as such.",
-        "uninstallFailed": "The servers are removed, but Codeg could not update its record of them. It catches up the next time it reads what is installed.",
+        "failed": "The servers are written, but SCode could not record them as from SRN Harness, so they are not marked as such.",
+        "uninstallFailed": "The servers are removed, but SCode could not update its record of them. It catches up the next time it reads what is installed.",
         "record_unreadable": "Its record could not be read.",
         "record_write_failed": "Its record could not be written.",
         "record_conflict": "Its record changed unexpectedly.",
-        "unknown": "Codeg did not say why."
+        "unknown": "SCode did not say why."
       },
       "uninstall": {
         "title": "Uninstall <code>{key}</code>",
-        "description": "It is removed only from the agents you tick. Codeg checks each agent's file first.",
+        "description": "It is removed only from the agents you tick. SCode checks each agent's file first.",
         "from": "Remove from",
         "checking": "Checking each agent's file…",
         "uninstalling": "Uninstalling…",
@@ -9366,18 +9366,18 @@
         "removeChanged": "Remove it anyway, with the changes made here",
         "nothing": "Nothing would change. Tick an agent, or allow removing an entry changed here.",
         "done": "Uninstalled.",
-        "refused": "Codeg did not uninstall it:",
+        "refused": "SCode did not uninstall it:",
         "changedElsewhere": "An agent's file changed after it was checked. This is what uninstalling would do now.",
         "blocked": "It cannot be removed from some of these agents now. Each agent says why.",
         "busy": "Another change to the agents' files was in progress, so nothing was removed. Try again.",
         "invalid": "Nothing was removed: some agents cannot be changed. Each agent says why.",
         "writeFailed": "Removing failed part-way. Files already written were put back where they could be; each agent says what happened to it.",
-        "unknown": "This Codeg cannot tell how the uninstall went. The MCP section shows what the agents have now.",
+        "unknown": "This SCode cannot tell how the uninstall went. The MCP section shows what the agents have now.",
         "actions": {
           "remove": "will be removed",
           "keep_changed": "kept unless you tick it below",
           "keep_unknown": "kept, and still recorded",
-          "forget": "already gone; Codeg only forgets it",
+          "forget": "already gone; SCode only forgets it",
           "not_requested": "not ticked; left as it is",
           "unknown": "unknown"
         }
@@ -9394,7 +9394,7 @@
       "listSeparator": ", ",
       "views": {
         "label": "View",
-        "managed": "Codeg-managed",
+        "managed": "SCode-managed",
         "agent": "By agent"
       },
       "search": {
@@ -9415,26 +9415,26 @@
       "add": {
         "label": "Add",
         "newCustom": "New custom skill",
-        "newCustomHint": "Write a SKILL.md in Codeg's store, then turn it on for any agent.",
+        "newCustomHint": "Write a SKILL.md in SCode's store, then turn it on for any agent.",
         "newForAgent": "New skill for {agent}",
         "newForAgentHint": "Write a SKILL.md in this agent's own folder.",
         "newForAgentCustomHint": "{agent} has no skills folder of its own: it becomes a custom skill, turned on for {agent}.",
         "import": "Import a folder",
-        "importHint": "A folder with a SKILL.md, copied into Codeg's store as a custom skill.",
+        "importHint": "A folder with a SKILL.md, copied into SCode's store as a custom skill.",
         "importTitle": "Choose a skill folder to import",
         "importFailed": "The folder was not imported.",
         "harness": "Find on SRN Harness",
         "harnessHint": "Browse the skills in SRN Harness."
       },
       "list": {
-        "label": "Codeg-managed skills",
-        "none": "Codeg manages no skills of yours yet.",
-        "noneHint": "Write a custom skill, import a folder, or move one of an agent's own skills into Codeg from the By agent view.",
+        "label": "SCode-managed skills",
+        "none": "SCode manages no skills of yours yet.",
+        "noneHint": "Write a custom skill, import a folder, or move one of an agent's own skills into SCode from the By agent view.",
         "noMatch": "No skill matches.",
         "clearFilters": "Clear search and filter",
         "deleteTicked": "Delete…",
         "orphans": "Broken links to skills that are gone",
-        "problems": "Codeg found something to look at in its skills store",
+        "problems": "SCode found something to look at in its skills store",
         "pluginSkills": "Plugin skills"
       },
       "marks": {
@@ -9480,7 +9480,7 @@
         "off": "Off",
         "blocked": "A folder of the same name is in the way",
         "elsewhere": "A link of the same name to somewhere else is in the way",
-        "broken": "A broken link Codeg made holds the name",
+        "broken": "A broken link SCode made holds the name",
         "brokenOther": "A broken link of the same name is in the way",
         "unknown": "Unknown state ({state})"
       },
@@ -9510,15 +9510,15 @@
       },
       "issues": {
         "lock_busy": "Another change to skills was in progress, so nothing was done. Try again.",
-        "lock_held": "A lock file left behind is in the way. If no other Codeg is running, delete it.",
+        "lock_held": "A lock file left behind is in the way. If no other SCode is running, delete it.",
         "io_error": "A file or folder could not be read, created or moved.",
         "skill_invalid": "That is not a name a skill can have.",
-        "skill_not_found": "Codeg's store has no skill of that name.",
-        "agent_unsupported": "This agent has no skills folder Codeg knows.",
+        "skill_not_found": "SCode's store has no skill of that name.",
+        "agent_unsupported": "This agent has no skills folder SCode knows.",
         "name_taken": "Another skill already uses this name.",
         "id_taken": "A skill of this name already exists.",
-        "id_reserved": "This name belongs to one of Codeg's skill packs.",
-        "id_reserved_harness": "SRN Harness installed this skill, so Codeg keeps it as it came. To change it, copy it as a custom skill.",
+        "id_reserved": "This name belongs to one of SCode's skill packs.",
+        "id_reserved_harness": "SRN Harness installed this skill, so SCode keeps it as it came. To change it, copy it as a custom skill.",
         "target_occupied": "A folder or file of the same name is in the way.",
         "target_linked_elsewhere": "A link of the same name to somewhere else is in the way.",
         "target_broken": "A broken link of the same name is in the way. Repair or remove it first.",
@@ -9532,50 +9532,50 @@
         "link_failed": "Neither a link nor a copy could be made.",
         "copy_failed": "The copy could not be made or checked.",
         "remove_failed": "Something could not be removed.",
-        "record_write_failed": "Codeg's record of its links could not be written, so everything was put back.",
+        "record_write_failed": "SCode's record of its links could not be written, so everything was put back.",
         "rollback_failed": "Putting things back failed here.",
-        "kept": "Nothing was deleted. Left where it is (Codeg puts staged originals back on its next start):",
+        "kept": "Nothing was deleted. Left where it is (SCode puts staged originals back on its next start):",
         "path_outside_agent_dirs": "That is not in any agent's skills folder.",
-        "not_codeg_link": "This broken link was not made by Codeg.",
+        "not_codeg_link": "This broken link was not made by SCode.",
         "not_broken": "This link works now.",
         "not_found": "There is nothing there any more.",
         "already_visible": "The agent already sees this skill, here:",
         "shared_directory": "The link goes into a shared folder, which {agents} also read.",
         "disabled_together": "{agents} read the same folder, so they lose it too.",
-        "copied": "No link could be made, so Codeg made a copy. It is not updated by itself.",
+        "copied": "No link could be made, so SCode made a copy. It is not updated by itself.",
         "copy_modified_kept": "A copy changed on the agent's side was left as it is.",
         "name_also_elsewhere": "Something else of the same name is in another folder the agent reads.",
         "no_copy": "There is no copy to bring up to date.",
-        "store_link_read_only": "This is Codeg's skill, linked here from its store. To change it, copy it as a custom skill.",
+        "store_link_read_only": "This is SCode's skill, linked here from its store. To change it, copy it as a custom skill.",
         "read_only_skill": "This skill comes with the agent itself and cannot be changed.",
         "not_own_skill": "This is a link, not one of the agent's own skills.",
         "verify_failed": "The copy did not match the original, so nothing was moved.",
         "invalid_source": "That is not a folder with a SKILL.md, nor a .md file.",
         "backup_not_found": "That backup is not there any more.",
         "backup_linked": "Agents still use this backup through a link: {agents}.",
-        "manifest_unreadable": "One of Codeg's records of its skills could not be read.",
-        "ownership_unresolved": "Codeg could not read the {pack} pack's records, so it cannot tell whether this folder is the pack's own. It left the folder exactly as it is, as your custom skill: keep it, or delete it to get the pack's.",
+        "manifest_unreadable": "One of SCode's records of its skills could not be read.",
+        "ownership_unresolved": "SCode could not read the {pack} pack's records, so it cannot tell whether this folder is the pack's own. It left the folder exactly as it is, as your custom skill: keep it, or delete it to get the pack's.",
         "officecli_not_installed": "OfficeCLI is not installed.",
         "command_failed": "OfficeCLI could not write a skill.",
-        "unknown": "This Codeg reported <code>{name}</code>, which this page does not know."
+        "unknown": "This SCode reported <code>{name}</code>, which this page does not know."
       },
       "errors": {
-        "unsupported": "This Codeg is too old for the Skills section. Update it to manage skills here.",
-        "unsupportedRemote": "The Codeg on the remote host is too old for the Skills section. Update it there to manage its skills.",
-        "unsupportedWeb": "The Codeg server is too old for the Skills section. Update the server to manage its skills.",
+        "unsupported": "This SCode is too old for the Skills section. Update it to manage skills here.",
+        "unsupportedRemote": "The SCode on the remote host is too old for the Skills section. Update it there to manage its skills.",
+        "unsupportedWeb": "The SCode server is too old for the Skills section. Update the server to manage its skills.",
         "loadFailed": "The skills could not be read.",
-        "invalidResponse": "The answer from this Codeg could not be read. Updating Codeg may help.",
+        "invalidResponse": "The answer from this SCode could not be read. Updating SCode may help.",
         "refreshFailed": "The skills could not be read again; this is what was read before.",
         "retry": "Retry",
-        "failed": "The request did not reach Codeg.",
-        "commandUnsupported": "This Codeg is too old for this. Update it."
+        "failed": "The request did not reach SCode.",
+        "commandUnsupported": "This SCode is too old for this. Update it."
       },
       "preview": {
         "onlyMetadata": "This skill has only its metadata.",
         "empty": "This skill is empty."
       },
       "grid": {
-        "noDirectory": "the agent has no folder Codeg can link into",
+        "noDirectory": "the agent has no folder SCode can link into",
         "notReady": "Cannot be turned on",
         "onFor": "{total, plural, =0 {No agents shown} other {On for {count, number} of # agents}}",
         "onIn": "On for {agents}.",
@@ -9610,9 +9610,9 @@
         "pointsTo": "Points to:",
         "sharedWith": "Also seen by {agents}, who read the same folder.",
         "entries": {
-          "codeg_link": "Also Codeg's link here:",
-          "codeg_copy": "Also Codeg's copy here:",
-          "codeg_broken": "Also a broken link Codeg made here:",
+          "codeg_link": "Also SCode's link here:",
+          "codeg_copy": "Also SCode's copy here:",
+          "codeg_broken": "Also a broken link SCode made here:",
           "link": "Also a link to somewhere else here:",
           "broken_link": "Also a broken link here:",
           "folder": "Also a folder of the same name here:",
@@ -9620,7 +9620,7 @@
           "unreadable": "Also something unreadable here:",
           "other": "Also something of the same name here:"
         },
-        "copyChangedAsk": "Keep the agent's changed copy, or back it up and replace it with Codeg's?",
+        "copyChangedAsk": "Keep the agent's changed copy, or back it up and replace it with SCode's?",
         "keep": "Keep it",
         "replace": "Back it up and replace…",
         "kept": "Kept: this agent stays on its own changed copy.",
@@ -9655,20 +9655,20 @@
         "pickSkill": "Pick a skill to see its agents."
       },
       "broken": {
-        "title": "Broken links Codeg made",
+        "title": "Broken links SCode made",
         "pointedAt": "It pointed at:",
         "readBy": "In a folder {agents} read.",
         "repoint": "Repair",
         "remove": "Remove",
         "orphanTitle": "A broken link to <code>{skill}</code>",
-        "orphanBody": "Codeg made this link to a skill that is no longer in its store. It leads nowhere, so it can only be removed."
+        "orphanBody": "SCode made this link to a skill that is no longer in its store. It leads nowhere, so it can only be removed."
       },
       "backups": {
         "title": "Backups",
         "kinds": {
           "update": "Your changes, set aside before an update",
           "copy": "{agent}'s changed copy, set aside when it was replaced",
-          "legacy": "A backup from an older Codeg",
+          "legacy": "A backup from an older SCode",
           "unknown": "A backup ({kind})"
         },
         "linkedBy": "Still used through a link by {agents}.",
@@ -9727,15 +9727,15 @@
         },
         "about": {
           "only": "The link moves into {agent}'s own folder. The agents that read the shared folder no longer see the skill.",
-          "replace": "Codeg first backs up the changed copy into its backups, then replaces it with the skill as it is in its store.",
-          "refresh": "The copy is replaced with the skill as it is in Codeg's store.",
+          "replace": "SCode first backs up the changed copy into its backups, then replaces it with the skill as it is in its store.",
+          "refresh": "The copy is replaced with the skill as it is in SCode's store.",
           "backupLinks": "These agents stop seeing the old backup. The backup can then be deleted."
         },
         "result": {
           "busy": "Another change to skills was in progress, so nothing was changed. Try again.",
           "writeFailed": "The change failed part-way. What was done was put back where it could be; each item says what happened to it.",
           "invalid": "Nothing was changed. Each item says why.",
-          "unknown": "This Codeg cannot tell whether the change went through. The skills have been read again to show where they are."
+          "unknown": "This SCode cannot tell whether the change went through. The skills have been read again to show where they are."
         }
       },
       "announce": {
@@ -9756,35 +9756,35 @@
         "pickFolder": "Pick a folder",
         "noFolders": "Open a folder in the workspace to see its project skills.",
         "pickFolderHint": "Pick a project folder to see its skills.",
-        "unsupported": "This agent has no skills folder Codeg can manage.",
+        "unsupported": "This agent has no skills folder SCode can manage.",
         "none": "This agent has no skills here.",
         "pickSkill": "Pick a skill to see whose it is and what you can do with it.",
         "listLabel": "The agent's skills",
         "copyMark": "Copy",
         "systemMark": "System",
-        "editCustom": "Edit in Codeg",
+        "editCustom": "Edit in SCode",
         "copyAsCustom": "Copy as custom skill…",
         "edit": "Edit",
-        "adopt": "Move into Codeg…",
+        "adopt": "Move into SCode…",
         "turnOff": "Turn off for {agent}…",
         "repair": "Repair",
         "removeLink": "Remove the link",
         "delete": "Delete…",
         "deleteLink": "Remove the link…",
-        "showManaged": "Show in Codeg-managed",
+        "showManaged": "Show in SCode-managed",
         "showPack": "Show in Skill Packs",
         "pointsTo": "Points to:",
         "sharedFolder": "This folder is shared: {agents} read it too.",
         "nothingToShow": "A broken link leads nowhere, so there is nothing to show.",
         "about": {
           "system": "This skill comes with the agent itself. It can be read here, not changed.",
-          "readOnly": "Codeg linked this skill here from its store. It is read only here, so that a change cannot reach every agent through the link; to change it, copy it as a custom skill.",
-          "custom": "One of your custom skills, linked here from Codeg's store. It is edited in Codeg, and every agent that has it gets the change.",
-          "agent": "The agent's own skill. It is edited where it is; moving it into Codeg lets you turn it on for other agents too.",
-          "linkedElsewhere": "A link to a folder outside Codeg's store. Editing it changes the file it points to.",
-          "brokenCodeg": "A link Codeg made that leads nowhere. It can be repaired or removed.",
-          "brokenOther": "A link that leads nowhere, made outside Codeg. It can be removed.",
-          "unknown": "This Codeg did not say whose this skill is."
+          "readOnly": "SCode linked this skill here from its store. It is read only here, so that a change cannot reach every agent through the link; to change it, copy it as a custom skill.",
+          "custom": "One of your custom skills, linked here from SCode's store. It is edited in SCode, and every agent that has it gets the change.",
+          "agent": "The agent's own skill. It is edited where it is; moving it into SCode lets you turn it on for other agents too.",
+          "linkedElsewhere": "A link to a folder outside SCode's store. Editing it changes the file it points to.",
+          "brokenSCode": "A link SCode made that leads nowhere. It can be repaired or removed.",
+          "brokenOther": "A link that leads nowhere, made outside SCode. It can be removed.",
+          "unknown": "This SCode did not say whose this skill is."
         },
         "showPlugin": "Show plugin"
       },
@@ -9793,9 +9793,9 @@
         "editCustom": "Edit <code>{id}</code>",
         "newAgent": "New skill for {agent}",
         "editAgent": "Edit <code>{id}</code> · {agent}",
-        "customAbout": "A custom skill lives in Codeg's store and can be turned on for any agent.",
+        "customAbout": "A custom skill lives in SCode's store and can be turned on for any agent.",
         "agentAbout": "This skill lives in the agent's own folder.",
-        "enableFor": "Once it is saved, Codeg turns it on for {agent}, and first shows who else would see it.",
+        "enableFor": "Once it is saved, SCode turns it on for {agent}, and first shows who else would see it.",
         "loadFailed": "The skill could not be read.",
         "drifted": "This skill was changed elsewhere since you opened it. Load the new version, or keep yours and save it over the new one.",
         "takeTheirs": "Load the new version",
@@ -9814,19 +9814,19 @@
         "preview": "Preview",
         "loading": "Reading the skill…",
         "notSaved": "Not saved.",
-        "noOwnDirectory": "Make it a custom skill instead: once it is saved, Codeg turns it on for {agent}, after showing who else would see it.",
+        "noOwnDirectory": "Make it a custom skill instead: once it is saved, SCode turns it on for {agent}, after showing who else would see it.",
         "makeCustom": "Make it a custom skill"
       },
       "copy": {
         "title": "Copy <code>{id}</code> as a custom skill",
         "titleDuplicate": "Duplicate <code>{id}</code>",
-        "about": "Codeg copies the whole skill folder into a new custom skill, which you can then change. The copy is turned on for no agent until you turn it on; the original stays as it is.",
+        "about": "SCode copies the whole skill folder into a new custom skill, which you can then change. The copy is turned on for no agent until you turn it on; the original stays as it is.",
         "confirm": "Copy"
       },
       "delete": {
         "titleCustom": "Delete <code>{id}</code>?",
         "titleCustomMany": "Delete {count, plural, one {# custom skill} other {# custom skills}}?",
-        "customReach": "{count, plural, one {Codeg turns it off for every agent and deletes it from its store.} other {Codeg turns them off for every agent and deletes them from its store.}}",
+        "customReach": "{count, plural, one {SCode turns it off for every agent and deletes it from its store.} other {SCode turns them off for every agent and deletes them from its store.}}",
         "losers": "Agents that lose it: {agents}.",
         "noLosers": "No agent has it on now.",
         "changedCopiesKept": "A copy changed on an agent's side is left where it is.",
@@ -9835,7 +9835,7 @@
         "titleLink": "Remove the link <code>{id}</code> from {agent}?",
         "titleAgent": "Delete <code>{id}</code> from {agent}?",
         "checking": "Checking what this deletes…",
-        "checkFailed": "Codeg could not check what this deletes, so nothing was deleted.",
+        "checkFailed": "SCode could not check what this deletes, so nothing was deleted.",
         "changed": "What this deletes changed since it was shown. This is what it deletes now; nothing was deleted.",
         "linkReach": "Only the link is removed; what it points to is not touched.",
         "agentReach": "The skill's folder or file is deleted:",
@@ -9847,24 +9847,24 @@
         "confirm": "Delete"
       },
       "adopt": {
-        "title": "Move <code>{id}</code> into Codeg?",
-        "about": "Codeg takes over this skill of {agent}'s, so it can be turned on for other agents too:",
-        "step1": "It is copied into Codeg's store, and the copy is checked.",
+        "title": "Move <code>{id}</code> into SCode?",
+        "about": "SCode takes over this skill of {agent}'s, so it can be turned on for other agents too:",
+        "step1": "It is copied into SCode's store, and the copy is checked.",
         "step2": "It becomes one of your custom skills.",
         "step3": "A link takes its place, so {agent} keeps seeing it.",
         "safe": "If any step fails, everything is put back as it was.",
         "from": "From",
         "to": "To",
-        "shared": "{agents} read the same folder and keep seeing it, now through Codeg's link.",
-        "done": "Moved. It is a custom skill now, and {agent} sees it through Codeg's link.",
+        "shared": "{agents} read the same folder and keep seeing it, now through SCode's link.",
+        "done": "Moved. It is a custom skill now, and {agent} sees it through SCode's link.",
         "doneCopy": "Moved. It is a custom skill now; {agent} sees it through a copy, as no link could be made.",
         "busy": "Another change to skills was in progress, so nothing was done. Try again.",
         "failedRestored": "It could not be moved, and everything was put back as it was.",
         "failedNotRestored": "It could not be moved, and not everything could be put back. Where the original is is said below.",
         "refused": "It cannot be moved.",
-        "nowAt": "Now in Codeg's store at",
+        "nowAt": "Now in SCode's store at",
         "show": "Show it",
-        "confirm": "Move into Codeg"
+        "confirm": "Move into SCode"
       },
       "restore": {
         "title": "Restore a backup as a custom skill",
@@ -9908,21 +9908,21 @@
       "empty": "This pack has no skills.",
       "noMatch": "No skill in this pack matches.",
       "notFoundHint": "It is not in this pack any more.",
-      "nameTaken": "A skill of yours already has this name, so the pack leaves it alone. Rename yours (Skills › Codeg-managed) to use this one.",
-      "notInStore": "Not in Codeg's store yet.",
+      "nameTaken": "A skill of yours already has this name, so the pack leaves it alone. Rename yours (Skills › SCode-managed) to use this one.",
+      "notInStore": "Not in SCode's store yet.",
       "userModified": "Your changes to this skill were set aside at the last update; they are under Backups.",
-      "readOnly": "Codeg keeps this skill up to date, so it is read only. To change it, copy it as a custom skill.",
-      "unresolved": "Codeg could not read this pack's records, so it cannot tell whether your folder of this name is the pack's own, and left it as it is. Keep it as your custom skill, or delete it (Skills › Codeg-managed) to get the pack's.",
+      "readOnly": "SCode keeps this skill up to date, so it is read only. To change it, copy it as a custom skill.",
+      "unresolved": "SCode could not read this pack's records, so it cannot tell whether your folder of this name is the pack's own, and left it as it is. Keep it as your custom skill, or delete it (Skills › SCode-managed) to get the pack's.",
       "copyAsCustom": "Copy as custom skill…",
       "hideNotInstalled": "Hide agents that are not installed",
       "showAll": "Show all agents ({count, number} not installed)",
       "ui": {
-        "nameTaken": "A skill of yours named ui-render is in the way. Rename it in Skills › Codeg-managed to use the built-in one."
+        "nameTaken": "A skill of yours named ui-render is in the way. Rename it in Skills › SCode-managed to use the built-in one."
       },
       "errors": {
-        "unsupported": "This Codeg is too old for the Skill Packs section. Update it to manage skill packs here.",
-        "unsupportedRemote": "The Codeg on the remote host is too old for the Skill Packs section. Update it there to manage its skill packs.",
-        "unsupportedWeb": "The Codeg server is too old for the Skill Packs section. Update the server to manage its skill packs."
+        "unsupported": "This SCode is too old for the Skill Packs section. Update it to manage skill packs here.",
+        "unsupportedRemote": "The SCode on the remote host is too old for the Skill Packs section. Update it there to manage its skill packs.",
+        "unsupportedWeb": "The SCode server is too old for the Skill Packs section. Update the server to manage its skill packs."
       },
       "office": {
         "label": "OfficeCLI",
@@ -9937,7 +9937,7 @@
         "synced": "{synced, plural, one {# skill written.} other {# skills written.}}",
         "syncPartial": "{synced, number} written, {failed} not.",
         "uninstallTitle": "Uninstall OfficeCLI?",
-        "uninstallBody": "This removes the OfficeCLI program, turns the Office skills off for every agent, and deletes them from Codeg's store. Copies changed on an agent's side are left where they are.",
+        "uninstallBody": "This removes the OfficeCLI program, turns the Office skills off for every agent, and deletes them from SCode's store. Copies changed on an agent's side are left where they are.",
         "keep": "Keep it"
       }
     },
@@ -9958,7 +9958,7 @@
         },
         "loading": "Asking SRN Harness about this version…",
         "updateFromTo": "From version <code>{from}</code> to <code>{to}</code>.",
-        "reinstallNote": "This version is installed already. Installing it again puts its files back as published; files you changed are kept in Codeg's backups.",
+        "reinstallNote": "This version is installed already. Installing it again puts its files back as published; files you changed are kept in SCode's backups.",
         "working": {
           "install": "Downloading and installing…",
           "update": "Downloading and updating…",
@@ -9979,7 +9979,7 @@
       "notices": {
         "effectsChanged": "Linking it does not do what was shown before. Nothing was written. This is what it does now; look it over and confirm again.",
         "stateMoved": "SRN Harness's account of this version changed while this was open. What it says now is shown below.",
-        "refused": "Codeg did not install it, and wrote nothing:"
+        "refused": "SCode did not install it, and wrote nothing:"
       },
       "warnings": {
         "title": "Worth knowing"
@@ -9999,7 +9999,7 @@
       "name": {
         "title": "Install name",
         "label": "Install name",
-        "rule": "Lowercase letters, digits and single hyphens, up to 64 characters, not starting or ending with a hyphen. It is the folder's name in Codeg's store and in each agent's skills folder.",
+        "rule": "Lowercase letters, digits and single hyphens, up to 64 characters, not starting or ending with a hyphen. It is the folder's name in SCode's store and in each agent's skills folder.",
         "fixed": "It is installed under this name. To use another one, uninstall it first.",
         "renamed": "<code>{name}</code> is taken, so it is installed as <code>{default}</code>. Taken by:",
         "takenNow": "<code>{name}</code> is taken by:",
@@ -10007,22 +10007,22 @@
         "rewrite": "SKILL.md's name is set to <code>{name}</code>, so the agents call it by this name."
       },
       "taken": {
-        "reserved": "a skill of Codeg's {pack} pack",
-        "pack": "the {pack} pack's skill in Codeg's store",
-        "custom": "your custom skill in Codeg's store",
+        "reserved": "a skill of SCode's {pack} pack",
+        "pack": "the {pack} pack's skill in SCode's store",
+        "custom": "your custom skill in SCode's store",
         "harness": "another skill from SRN Harness (<code>{ref}</code>)",
-        "store": "a folder in Codeg's store",
-        "codeg_link": "a link of Codeg's in the skills folder of {agents}",
-        "codeg_linkAt": "a link of Codeg's at <code>{path}</code>",
+        "store": "a folder in SCode's store",
+        "codeg_link": "a link of SCode's in the skills folder of {agents}",
+        "codeg_linkAt": "a link of SCode's at <code>{path}</code>",
         "agent_dir": "something in the skills folder of {agents}",
         "agent_dirAt": "something at <code>{path}</code>",
-        "unknown": "something this Codeg cannot name (<code>{name}</code>)"
+        "unknown": "something this SCode cannot name (<code>{name}</code>)"
       },
       "allowedTools": {
         "title": "Allowed tools",
         "body": "SKILL.md lets an agent use these tools without asking you while the skill is in use:",
         "keep": "Keep allowed-tools",
-        "off": "Off: Codeg removes this line from SKILL.md, and the agent asks you as usual.",
+        "off": "Off: SCode removes this line from SKILL.md, and the agent asks you as usual.",
         "on": "On: the agent may use these tools without asking you.",
         "keptBefore": "You kept it at the last install."
       },
@@ -10038,11 +10038,11 @@
         "cannotLink": "Cannot be linked",
         "showAll": "Show all agents ({count, number} not installed)",
         "hideNotInstalled": "Hide agents that are not installed",
-        "none": "No agent ticked: it goes into Codeg's store only. You can turn it on for agents in Skills.",
+        "none": "No agent ticked: it goes into SCode's store only. You can turn it on for agents in Skills.",
         "checking": "Working out what linking does…",
         "blocked": "Some agents cannot be linked. The skill is installed anyway, and they are left as they are; each says why.",
         "others": "Linking also changes what other agents see. Confirming confirms this too.",
-        "otherName": "What linking does under <code>{name}</code> is worked out when you confirm. If it reaches other agents, Codeg shows it to you first, and writes nothing until you confirm again."
+        "otherName": "What linking does under <code>{name}</code> is worked out when you confirm. If it reaches other agents, SCode shows it to you first, and writes nothing until you confirm again."
       },
       "update": {
         "title": "This update",
@@ -10050,8 +10050,8 @@
         "changedFiles": "Changed here:",
         "addedFiles": "Added here:",
         "missingFiles": "Missing here (they are put back):",
-        "backupNote": "The installed folder, with these changes, is kept in Codeg's backups (<code>.user-backups</code>), never deleted.",
-        "unreadable": "The installed folder cannot be compared with what was installed, so it is kept whole in Codeg's backups.",
+        "backupNote": "The installed folder, with these changes, is kept in SCode's backups (<code>.user-backups</code>), never deleted.",
+        "unreadable": "The installed folder cannot be compared with what was installed, so it is kept whole in SCode's backups.",
         "grownChecking": "Comparing with the installed version…",
         "grownTitle": "The new version asks for more than the installed one:",
         "grownNone": "The new version asks for nothing the installed one did not, and its risk is not higher.",
@@ -10064,7 +10064,7 @@
         "name": "Give it an install name it can have.",
         "nameTaken": "Choose an install name that is not taken.",
         "nameFixed": "Keep the name it is installed under.",
-        "links": "Wait until Codeg has worked out what linking does.",
+        "links": "Wait until SCode has worked out what linking does.",
         "yanked": "Confirm installing the withdrawn version.",
         "state": "SRN Harness gave no state for this version to confirm."
       },
@@ -10076,9 +10076,9 @@
       },
       "reasons": {
         "not_a_skill": "This is not a skill (it is: {kind}).",
-        "manifest_unreadable": "Codeg's record of the skills it installed from SRN Harness cannot be read (or a newer Codeg wrote it), so nothing is installed, to keep that record intact.",
+        "manifest_unreadable": "SCode's record of the skills it installed from SRN Harness cannot be read (or a newer SCode wrote it), so nothing is installed, to keep that record intact.",
         "nothing_to_install": "SRN Harness gives neither a copy of this skill's files nor a source to fetch them from.",
-        "unsafe_path": "The package lists a file at a path Codeg does not write to: <code>{path}</code>.",
+        "unsafe_path": "The package lists a file at a path SCode does not write to: <code>{path}</code>.",
         "duplicate_path": "The package lists <code>{path}</code> twice (ignoring case), or as both a file and a folder.",
         "too_many_files": "The package has {count, number} files; at most {limit} are allowed.",
         "file_too_large": "<code>{path}</code> is {size}; a file may be at most {limit}.",
@@ -10103,22 +10103,22 @@
         "source_file_unavailable": "GitHub has no <code>{path}</code> at that commit.",
         "skill_md_invalid": "SKILL.md could not be read or safely changed.",
         "name_invalid": "<code>{name}</code> cannot be a skill's install name.",
-        "name_reserved": "<code>{name}</code> belongs to Codeg's {pack} pack.",
+        "name_reserved": "<code>{name}</code> belongs to SCode's {pack} pack.",
         "name_taken": "<code>{name}</code> is taken:",
         "installed_under_other_name": "It is already installed as <code>{name}</code>. Update it under that name, or uninstall it first.",
-        "agent_unsupported": "{agent} has no skills folder Codeg knows.",
+        "agent_unsupported": "{agent} has no skills folder SCode knows.",
         "acknowledgement_required": "Linking it to {agent} changes what other agents see, and needs your confirmation.",
         "effects_changed": "Linking it to {agent} does not do what was shown any more.",
-        "allowed_tools": "SKILL.md lets agents use tools without asking (<code>{tools}</code>). Codeg removes this unless you keep it.",
+        "allowed_tools": "SKILL.md lets agents use tools without asking (<code>{tools}</code>). SCode removes this unless you keep it.",
         "fetched_from_source": "SRN Harness has no copy of its files: they are fetched from GitHub (<code>{repository}</code> at <code>{commit}</code>), each checked against its SHA-256.",
-        "files_changed_locally": "{count, plural, one {# file was} other {# files were}} changed or added here; the installed folder is kept in Codeg's backups.",
-        "files_unreadable": "The installed folder cannot be compared with what was installed; an update keeps it whole in Codeg's backups.",
+        "files_changed_locally": "{count, plural, one {# file was} other {# files were}} changed or added here; the installed folder is kept in SCode's backups.",
+        "files_unreadable": "The installed folder cannot be compared with what was installed; an update keeps it whole in SCode's backups.",
         "io_error": "A file or folder could not be read, written or moved.",
-        "manifest_write_failed": "Codeg's record of its SRN Harness skills could not be written, so everything was put back.",
-        "rollback_failed": "Putting things back failed. Nothing was deleted; Codeg finishes it on its next start.",
+        "manifest_write_failed": "SCode's record of its SRN Harness skills could not be written, so everything was put back.",
+        "rollback_failed": "Putting things back failed. Nothing was deleted; SCode finishes it on its next start.",
         "unlink_failed": "A link could not be removed (<code>{path}</code>):",
         "lock_busy": "Another change to skills was in progress.",
-        "lock_held": "A lock file left behind is in the way. If no other Codeg is running, delete it."
+        "lock_held": "A lock file left behind is in the way. If no other SCode is running, delete it."
       },
       "phases": {
         "download": "Download",
@@ -10148,26 +10148,26 @@
           "reinstall": "Reinstalled."
         },
         "aborted": "This can no longer be installed. Nothing was written.",
-        "invalidPackage": "The package is not what SRN Harness lists, so nothing was installed; Codeg's store is as it was.",
+        "invalidPackage": "The package is not what SRN Harness lists, so nothing was installed; SCode's store is as it was.",
         "busy": "Another change to skills was in progress, so nothing was written. Try again.",
         "writeFailed": "Installing failed part-way. What was done was put back; each step says what happened.",
-        "unknown": "This Codeg cannot tell how the install went. The Skills section shows what is there now.",
+        "unknown": "This SCode cannot tell how the install went. The Skills section shows what is there now.",
         "nameRewritten": "SKILL.md's name was set to <code>{to}</code>.",
         "allowedToolsRemoved": "allowed-tools was removed from SKILL.md.",
         "allowedToolsKept": "allowed-tools was kept in SKILL.md: agents may use those tools without asking.",
         "linksPartial": "Some agents were not linked. The skill is installed; turn it on for them in Skills.",
         "skipped": "Not linked, because something is in the way (nothing there was overwritten):",
         "notLinked": "Not linked to any agent. Turn it on for agents in Skills.",
-        "copiesRefreshed": "Codeg's copies brought up to date:",
+        "copiesRefreshed": "SCode's copies brought up to date:",
         "copiesKept": "Copies changed on the agent's side keep the old version:",
         "copiesProblems": "Some copies could not be brought up to date:",
         "backup": "The old folder, with your changes, was kept in:",
-        "kept": "Left where it is (Codeg finishes it on its next start):",
+        "kept": "Left where it is (SCode finishes it on its next start):",
         "steps": "Steps"
       },
       "uninstall": {
         "title": "Uninstall <code>{name}</code>",
-        "description": "Codeg unlinks it from every agent, then takes it out of its store.",
+        "description": "SCode unlinks it from every agent, then takes it out of its store.",
         "checking": "Working out what uninstalling does…",
         "uninstalling": "Uninstalling…",
         "confirm": "Uninstall",
@@ -10179,17 +10179,17 @@
         "changedFiles": "Changed here:",
         "addedFiles": "Added here:",
         "missingFiles": "Already missing:",
-        "keepsFolder": "Its folder is kept in Codeg's backups (<code>.user-backups</code>), with your changes.",
+        "keepsFolder": "Its folder is kept in SCode's backups (<code>.user-backups</code>), with your changes.",
         "deletesFolder": "Its folder is deleted: nothing in it was changed here.",
-        "unreadable": "Its folder cannot be compared with what was installed, so it is kept whole in Codeg's backups.",
+        "unreadable": "Its folder cannot be compared with what was installed, so it is kept whole in SCode's backups.",
         "done": "Uninstalled.",
         "backup": "Its folder was kept in:",
-        "kept": "Left where it is (Codeg finishes it on its next start):",
-        "refused": "Codeg did not uninstall it:",
+        "kept": "Left where it is (SCode finishes it on its next start):",
+        "refused": "SCode did not uninstall it:",
         "changed": "What uninstalling does changed since it was shown. Nothing was removed. This is what it does now.",
         "busy": "Another change to skills was in progress, so nothing was removed. Try again.",
         "writeFailed": "Uninstalling failed part-way. Each step says what happened.",
-        "unknown": "This Codeg cannot tell how the uninstall went. The Skills section shows what is there now.",
+        "unknown": "This SCode cannot tell how the uninstall went. The Skills section shows what is there now.",
         "kinds": {
           "link": "Link",
           "copy": "Copy",
@@ -10209,16 +10209,16 @@
         "changedFiles": "Changed here:",
         "addedFiles": "Added here:",
         "missingFiles": "Missing:",
-        "changedNote": "An update or an uninstall keeps your changes in Codeg's backups.",
+        "changedNote": "An update or an uninstall keeps your changes in SCode's backups.",
         "missingNote": "Updating (or installing it again) puts the missing files back.",
         "allowedToolsKept": "allowed-tools was kept: agents may use its tools without asking.",
-        "folderGone": "Its folder is gone from Codeg's store. Update it to put it back, or uninstall it.",
+        "folderGone": "Its folder is gone from SCode's store. Update it to put it back, or uninstall it.",
         "update": "Update…",
         "uninstall": "Uninstall…",
         "catalogOff": "SRN Harness is switched off on this host: it can be uninstalled, not updated.",
         "missingList": "From SRN Harness, folder missing"
       },
-      "ownershipUnresolved": "Codeg could not read its record of the skills it installed from SRN Harness, so it cannot tell whether this one is SRN Harness's. It is left exactly as it is until the record can be read."
+      "ownershipUnresolved": "SCode could not read its record of the skills it installed from SRN Harness, so it cannot tell whether this one is SRN Harness's. It is left exactly as it is until the record can be read."
     },
     "pluginInstall": {
       "actions": {
@@ -10296,7 +10296,7 @@
         "installed": "Installed.",
         "busy": "Another change is in progress. Nothing was written.",
         "failed": "The install failed.",
-        "unknown": "This Codeg cannot tell how the install went.",
+        "unknown": "This SCode cannot tell how the install went.",
         "needsRepair": "Needs repair: {agents}",
         "problems": "Cleanup not finished:",
         "status": {
@@ -10329,11 +10329,11 @@
         "plugin_host_step_failed": "{agent}: “{step}” failed.",
         "plugin_needs_repair": "Needs repair: {agents}.",
         "plugin_up_to_date": "Already at revision #{revision}.",
-        "plugin_record_changed": "Codeg's plugin record has changed.",
+        "plugin_record_changed": "SCode's plugin record has changed.",
         "plugin_not_on_agent": "{agent} does not have this plugin.",
         "plugin_last_host": "{agent} is the only agent that has it.",
         "plugin_unchanged": "{agent} has it so already.",
-        "plugin_suspended": "Codeg switched it off for {agent}.",
+        "plugin_suspended": "SCode switched it off for {agent}.",
         "plugin_no_repair_needed": "{agent} needs no repair.",
         "plugin_reinstall_required": "{agent}: uninstall it and install it again.",
         "plugin_revision_modified": "Revision #{revision}'s files have been changed.",
@@ -10348,7 +10348,7 @@
         "plugin_host_command_failed": "<code>{command}</code> failed ({status}).",
         "plugin_host_command_timed_out": "<code>{command}</code> did not finish in {seconds, number} s.",
         "plugin_host_command_not_started": "<code>{command}</code> could not be started.",
-        "plugin_marketplace_unreadable": "Codeg's marketplace file cannot be read.",
+        "plugin_marketplace_unreadable": "SCode's marketplace file cannot be read.",
         "plugin_host_name_taken": "The host has another plugin named <code>{name}</code> (<code>{plugin}</code>).",
         "plugin_host_name_changed": "The host's name for it changed from <code>{from}</code> to <code>{to}</code>.",
         "plugin_revision_missing": "Revision #{revision} is not in the plugin store.",
@@ -10357,10 +10357,10 @@
         "plugin_entry_missing": "The plugin has no code for this host to load.",
         "plugin_host_settings_unreadable": "The host's settings cannot be read.",
         "plugin_host_not_installed": "The host does not have <code>{name}</code> installed.",
-        "plugin_marketplace_not_added": "The host does not know Codeg's marketplace.",
+        "plugin_marketplace_not_added": "The host does not know SCode's marketplace.",
         "plugin_marketplace_elsewhere": "The host's marketplace of that name is elsewhere: <code>{path}</code>.",
         "plugin_marketplace_elsewhere_unknown": "The host's marketplace of that name is elsewhere.",
-        "plugin_marketplace_entry_missing": "Codeg's marketplace has no entry for it.",
+        "plugin_marketplace_entry_missing": "SCode's marketplace has no entry for it.",
         "plugin_marketplace_source_mismatch": "The marketplace points at <code>{found}</code>, not <code>{expected}</code>.",
         "plugin_host_entry_mismatch": "The host's config lists <code>{found}</code>, not <code>{expected}</code>.",
         "plugin_host_cache_missing": "The host's copy of the plugin is missing.",
@@ -10457,24 +10457,24 @@
       }
     },
     "record": {
-      "mcp": "Codeg could not read its record of the MCP servers it installed from SRN Harness, so none is marked as from SRN Harness here. Until it can be read, nothing is installed or uninstalled from SRN Harness.",
-      "skills": "Codeg could not read its record of the skills it installed from SRN Harness, so none is marked as from SRN Harness here. Until it can be read, nothing is installed or uninstalled from SRN Harness, and skills that may be SRN Harness's are left exactly as they are.",
-      "plugins": "Codeg cannot read its plugin record."
+      "mcp": "SCode could not read its record of the MCP servers it installed from SRN Harness, so none is marked as from SRN Harness here. Until it can be read, nothing is installed or uninstalled from SRN Harness.",
+      "skills": "SCode could not read its record of the skills it installed from SRN Harness, so none is marked as from SRN Harness here. Until it can be read, nothing is installed or uninstalled from SRN Harness, and skills that may be SRN Harness's are left exactly as they are.",
+      "plugins": "SCode cannot read its plugin record."
     },
     "errors": {
-      "disabled": "Discover is switched off on this Codeg.",
+      "disabled": "Discover is switched off on this SCode.",
       "network": "SRN Harness could not be reached. Check the connection and try again.",
       "rateLimited": "Too many requests. Try again in {seconds, plural, one {# second} other {# seconds}}.",
       "notFound": "SRN Harness has no item at this address. It may have been renamed or removed.",
       "invalidRef": "That is not a SRN Harness address. An address looks like publisher/name.",
       "server": "SRN Harness answered with an error ({status}). Try again in a moment.",
-      "tooLarge": "The answer from SRN Harness is larger than Codeg accepts.",
-      "invalidResponse": "SRN Harness sent an answer this Codeg cannot read. Updating Codeg may help.",
-      "recordUnreadable": "Codeg's record of what it installed from SRN Harness could not be read.",
-      "resolveUnavailable": "Codeg cannot confirm this item's current state with SRN Harness right now, so nothing was installed. Try again later.",
-      "unsupported": "This Codeg is too old for SRN Harness. Update it to browse the catalog.",
-      "unsupportedRemote": "The Codeg on the remote host is too old for SRN Harness. Update it there to browse the catalog.",
-      "unsupportedWeb": "The Codeg server is too old for SRN Harness. Update the server to browse the catalog.",
+      "tooLarge": "The answer from SRN Harness is larger than SCode accepts.",
+      "invalidResponse": "SRN Harness sent an answer this SCode cannot read. Updating SCode may help.",
+      "recordUnreadable": "SCode's record of what it installed from SRN Harness could not be read.",
+      "resolveUnavailable": "SCode cannot confirm this item's current state with SRN Harness right now, so nothing was installed. Try again later.",
+      "unsupported": "This SCode is too old for SRN Harness. Update it to browse the catalog.",
+      "unsupportedRemote": "The SCode on the remote host is too old for SRN Harness. Update it there to browse the catalog.",
+      "unsupportedWeb": "The SCode server is too old for SRN Harness. Update the server to browse the catalog.",
       "unknown": "SRN Harness could not be loaded.",
       "retry": "Retry"
     }
@@ -13536,7 +13536,7 @@
     },
     "brief": {
       "title": "Morning brief",
-      "byCodeg": "codeg wrote this from its records — the assistant couldn't write it.",
+      "bySCode": "codeg wrote this from its records — the assistant couldn't write it.",
       "part": {
         "needs": "Needs you",
         "tonight": "Last night's work",
@@ -13621,7 +13621,7 @@
     "history": {
       "open": "Search history",
       "title": "Time machine",
-      "description": "Search what was said and done: the assistants' conversations, their messages, the conversations in Codeg and the board's tasks.",
+      "description": "Search what was said and done: the assistants' conversations, their messages, the conversations in SCode and the board's tasks.",
       "placeholder": "Why did we change X to Y…",
       "hint": "Every word must be there. One or two characters look through the last 90 days.",
       "none": "Nothing found.",
@@ -14045,10 +14045,10 @@
     },
     "errors": {
       "network": "SRN could not be reached.",
-      "rateLimited": "SRN asked Codeg to wait {seconds} s before trying again.",
+      "rateLimited": "SRN asked SCode to wait {seconds} s before trying again.",
       "server": "SRN answered with an error (HTTP {status}).",
       "invalidResponse": "SRN's answer could not be used.",
-      "clientRejected": "SRN does not recognise this Codeg client, or has turned it off.",
+      "clientRejected": "SRN does not recognise this SCode client, or has turned it off.",
       "exchangeFailed": "The sign-in could not be completed. Start it again.",
       "accessDenied": "The connection was declined in the browser.",
       "expired": "The sign-in expired before the browser came back. Start it again.",
@@ -14057,13 +14057,13 @@
       "keychainWrite": "The keychain did not keep the sign-in, so it did not complete.",
       "keychainDelete": "The keychain did not remove the sign-in, so nothing was signed out.",
       "keychainCleanup": "A sign-in that has ended is still in the keychain. Sign out to remove it.",
-      "credentialInvalid": "The sign-in stored in the keychain is not one this Codeg can read.",
+      "credentialInvalid": "The sign-in stored in the keychain is not one this SCode can read.",
       "revoked": "SRN ended this sign-in. Sign in again.",
       "signedOutLocally": "Signed out on this computer, but SRN did not confirm.",
       "alreadySignedIn": "Already signed in. Sign out first.",
       "noPendingSignIn": "No sign-in is waiting for the browser.",
       "openBrowser": "The browser could not be opened.",
-      "loopback": "Codeg could not listen for the browser's return on this computer.",
+      "loopback": "SCode could not listen for the browser's return on this computer.",
       "internal": "The sign-in could not start.",
       "notEnabled": "This server has not enabled SRN sign-in.",
       "originRefused": "Sign-in must start from this server's own address.",
@@ -14073,10 +14073,10 @@
       "sessionUnreadable": "This server could not read your saved sign-in. Sign in again.",
       "keyUnavailable": "The server could not open its sign-in key.",
       "storage": "The server's database did not answer.",
-      "signInOnComputer": "Sign in to SRN on the computer this Codeg runs on."
+      "signInOnComputer": "Sign in to SRN on the computer this SCode runs on."
     },
     "errorsPlain": {
-      "rateLimited": "SRN asked Codeg to wait before trying again.",
+      "rateLimited": "SRN asked SCode to wait before trying again.",
       "server": "SRN answered with an error."
     }
   },
@@ -14130,7 +14130,7 @@
     },
     "manageOnComputer": {
       "title": "Manage the SpaceRing account on the computer",
-      "text": "Signing in to or out of SpaceRing only works in Codeg opened directly (on the computer it runs on, or by direct access), not through a relay or a remote window."
+      "text": "Signing in to or out of SpaceRing only works in SCode opened directly (on the computer it runs on, or by direct access), not through a relay or a remote window."
     },
     "readOnly": {
       "signedOut": "This computer isn't signed in to SRN",
@@ -14148,7 +14148,7 @@
     "invalid": "This sign-in link is incomplete or has already been used. Start again from Settings.",
     "failed": "The sign-in could not be finished.",
     "backToSettings": "Back to settings",
-    "needsAccessToken": "Completing the sign-in from this browser needs this Codeg's access token. Start signing in again from Settings."
+    "needsAccessToken": "Completing the sign-in from this browser needs this SCode's access token. Start signing in again from Settings."
   },
   "UsageLimits": {
     "tabLimits": "Limits",
@@ -14258,7 +14258,7 @@
       },
       "panel": {
         "unavailable": "This panel is not available right now.",
-        "needsNewerCodeg": "This panel needs a newer version of Codeg."
+        "needsNewerSCode": "This panel needs a newer version of SCode."
       }
     },
     "FR": {
@@ -14271,14 +14271,14 @@
         "description": "On Windows, the desktop window cannot show this extension panel for a remote workspace yet. Open the workspace in a browser to use it."
       },
       "stalled": {
-        "title": "This panel has not connected to Codeg",
-        "description": "Its page has not opened its connection to Codeg within {seconds} seconds. A panel that does not use the connection can ignore this.",
-        "proxyHint": "If Codeg is behind an authenticating proxy (such as Cloudflare Access), the proxy may be blocking the panel's files. Let GET requests to {path} through without the proxy's sign-in: each one carries its own short-lived access token, and the responses are sandboxed.",
+        "title": "This panel has not connected to SCode",
+        "description": "Its page has not opened its connection to SCode within {seconds} seconds. A panel that does not use the connection can ignore this.",
+        "proxyHint": "If SCode is behind an authenticating proxy (such as Cloudflare Access), the proxy may be blocking the panel's files. Let GET requests to {path} through without the proxy's sign-in: each one carries its own short-lived access token, and the responses are sandboxed.",
         "dismiss": "Dismiss"
       },
       "openUrl": {
         "title": "Open this link?",
-        "description": "{name} wants to open this address outside Codeg:",
+        "description": "{name} wants to open this address outside SCode:",
         "always": "Always allow opening {origin}",
         "open": "Open",
         "cancel": "Cancel",
@@ -14318,7 +14318,7 @@
         "pick": "Select an extension to see its details",
         "loadFailed": "Couldn't read the extensions.",
         "refreshFailed": "Couldn't read the extensions again: {message}",
-        "unsupported": "This Codeg backend has no extensions yet. Update it to use them.",
+        "unsupported": "This SCode backend has no extensions yet. Update it to use them.",
         "retry": "Try again"
       },
       "row": {
@@ -14336,8 +14336,8 @@
       },
       "source": {
         "official": "Official extension center",
-        "approved": "Reviewed and approved by Codeg",
-        "notApproved": "Codeg withdrew its approval",
+        "approved": "Reviewed and approved by SCode",
+        "notApproved": "SCode withdrew its approval",
         "notReviewed": "Not officially reviewed",
         "npm": "From npm",
         "github": "From GitHub",
@@ -14356,14 +14356,14 @@
         "approvalWithdrawn": "The official center withdrew its approval",
         "consentMismatch": "Its permissions differ from the official listing",
         "advisory": "The official center advises switching it off (advisory {id})",
-        "shownOnly": "For your information: Codeg does not stop it"
+        "shownOnly": "For your information: SCode does not stop it"
       },
       "status": {
         "pendingCleanup": "Removing…",
         "switching": "Switching…",
         "switchingTo": "Updating to {version}…",
         "stopping": "Stopping…",
-        "needsNewerCodeg": "Needs Codeg {required}",
+        "needsNewerSCode": "Needs SCode {required}",
         "unsupportedPlatform": "Not available for this platform",
         "pausedForDevLink": "Paused · a development link runs instead",
         "disabled": "Off",
@@ -14429,7 +14429,7 @@
         "sessionOpen": "Before a session opens: can turn its MCP servers on or off and add instructions",
         "prompt": "Before a prompt is sent: can rewrite, add to or stop prompts, including the ones you type",
         "permission": "Permission requests: can allow or deny agent actions for you",
-        "hostTool": "Before files are written or terminals run: can stop what Codeg does for the agent",
+        "hostTool": "Before files are written or terminals run: can stop what SCode does for the agent",
         "worktreeCreate": "Before a worktree is created: can move it elsewhere or stop it",
         "workspaceOpen": "Before a folder is opened: can open another path or stop it",
         "conversationCreate": "Before a conversation is created: can give it a title"
@@ -14524,7 +14524,7 @@
           "settings": "{count, plural, one {# setting} other {# settings}}",
           "darkOnly": "Dark mode only",
           "lightOnly": "Light mode only",
-          "hint": "What it adds to Codeg"
+          "hint": "What it adds to SCode"
         },
         "data": "Data",
         "installedAt": "Installed",
@@ -14573,7 +14573,7 @@
           "title": "What you can write",
           "npm": "npm:@scope/pkg, npm:@scope/pkg@1.2.3, npm:pkg@next, or a bare package name",
           "github": "github:owner/repo[/subfolder][#ref], or a https://github.com/owner/repo/tree/… address",
-          "dir": "An absolute path on the machine Codeg's backend runs on; it is copied as a snapshot",
+          "dir": "An absolute path on the machine SCode's backend runs on; it is copied as a snapshot",
           "archive": "https://…/x.zip or .tgz (http works too), optionally with #sha256=…"
         }
       },
@@ -14603,7 +14603,7 @@
         "agreeAgain": "You need to agree again: the permissions or the code changed. If you don't, the current version stays.",
         "runsCode": {
           "title": "Runs code.",
-          "body": "It starts processes on the machine Codeg's backend runs on, as you. Codeg only answers its calls within the permissions below, but this is not a sandbox: its processes can reach whatever you can. Install only sources you trust."
+          "body": "It starts processes on the machine SCode's backend runs on, as you. SCode only answers its calls within the permissions below, but this is not a sandbox: its processes can reach whatever you can. Install only sources you trust."
         },
         "attention": "Needs attention",
         "changes": "Permission changes",
@@ -14634,13 +14634,13 @@
       },
       "settings": {
         "autoAnswer": "Answer permissions automatically",
-        "autoAnswerHint": "Lets this extension answer agents' permission requests for you (its hook and permissions/respond both count). Off: its answers never take effect and requests come to you as usual. Provided by Codeg.",
+        "autoAnswerHint": "Lets this extension answer agents' permission requests for you (its hook and permissions/respond both count). Off: its answers never take effect and requests come to you as usual. Provided by SCode.",
         "autoAnswerFailed": "Couldn't change automatic permission answers",
         "keepPages": "Keep pages open in the background",
         "keepPagesHint": "When you go to another page, this extension's pages stay as you left them. They keep running and using memory. Off: a page closes as soon as you leave it and loads again when you come back.",
         "keepPagesFailed": "Couldn't change whether pages stay open",
         "noOtherSettings": "It has no other settings.",
-        "fromCodeg": "Provided by Codeg"
+        "fromSCode": "Provided by SCode"
       },
       "logs": {
         "runtimeWithPid": "{runtime} · pid {pid}",
@@ -14656,7 +14656,7 @@
         "empty": "No log lines yet.",
         "gap": "Some lines were dropped before these: only the latest lines are kept.",
         "failed": "Couldn't read the logs.",
-        "retention": "The latest 500 lines (256 KB) are kept in memory and also written to Codeg's log."
+        "retention": "The latest 500 lines (256 KB) are kept in memory and also written to SCode's log."
       },
       "sources": {
         "title": "Extension sources",
@@ -14693,7 +14693,7 @@
           "clearToken": "Clear",
           "saveToken": "Save",
           "tokenFailed": "Couldn't change the token",
-          "hint": "A mirror may miss versions; switch back to the official registry if one can't be found. The token is kept in Codeg's own key store, not in any extension's."
+          "hint": "A mirror may miss versions; switch back to the official registry if one can't be found. The token is kept in SCode's own key store, not in any extension's."
         },
         "github": {
           "title": "GitHub",
@@ -14712,7 +14712,7 @@
         "placeholder": "/path/to/my-extension",
         "browse": "Choose a folder",
         "localHint": "A folder on this computer.",
-        "serverHint": "A path on the machine Codeg's backend runs on.",
+        "serverHint": "A path on the machine SCode's backend runs on.",
         "explain": "Loading a folder runs the code in it. It restarts as files change, without asking again; you are asked again only when its permissions change.",
         "next": "Continue",
         "reading": "Reading what the folder asks for…",
@@ -14745,13 +14745,13 @@
         "noMatch": "No extension in this index matches the search.",
         "loadFailed": "Couldn't read this index.",
         "switchOff": "Turn on “Experimental: Extensions” in Settings › General to install extensions.",
-        "catalogOff": "Only the official extension center is closed on this Codeg. Extensions from an index, npm, GitHub, a link or a local folder can still be installed.",
+        "catalogOff": "Only the official extension center is closed on this SCode. Extensions from an index, npm, GitHub, a link or a local folder can still be installed.",
         "searchLabel": "Search this index",
         "searchPlaceholder": "Search extensions in this index",
         "manage": "Manage"
       },
       "channel": {
-        "official": "Codeg's official extension center",
+        "official": "SCode's official extension center",
         "npm": "npm",
         "github": "GitHub",
         "directory": "A folder on this computer",
@@ -14772,7 +14772,7 @@
         "unknown": "Unknown",
         "disabled": "Off",
         "needsSettings": "Set up",
-        "needsNewerCodeg": "Update Codeg",
+        "needsNewerSCode": "Update SCode",
         "unsupported": "Unsupported",
         "paused": "Paused",
         "cleaning": "Cleaning up",
@@ -14910,14 +14910,14 @@
       "empty": "Nothing to show yet.",
       "problem": {
         "title": "This panel can't be shown",
-        "invalid": "Its layout is not one Codeg can draw.",
-        "invalidElement": "Its layout is not one Codeg can draw: element “{element}” is malformed or names an element that is not there.",
+        "invalid": "Its layout is not one SCode can draw.",
+        "invalidElement": "Its layout is not one SCode can draw: element “{element}” is malformed or names an element that is not there.",
         "forbidden": "It reaches into a protected property: {path}",
         "cycle": "Its elements contain each other in a loop.",
         "tooManyElements": "It has more than {max} elements.",
         "overBudget": "It would take too much work to draw (the limit is {max} steps).",
         "crashed": "It stopped with an error.",
-        "loadFailed": "The panel's code could not be loaded. If Codeg was just updated, reload the window.",
+        "loadFailed": "The panel's code could not be loaded. If SCode was just updated, reload the window.",
         "retry": "Try again",
         "reload": "Reload window"
       },
@@ -14953,8 +14953,8 @@
       },
       "darkOnly": "Dark only",
       "lightOnly": "Light only",
-      "darkOnlyHint": "{title} styles dark mode only. In light mode, Codeg's own colors are used.",
-      "lightOnlyHint": "{title} styles light mode only. In dark mode, Codeg's own colors are used.",
+      "darkOnlyHint": "{title} styles dark mode only. In light mode, SCode's own colors are used.",
+      "lightOnlyHint": "{title} styles light mode only. In dark mode, SCode's own colors are used.",
       "switchToDark": "Switch to dark mode",
       "switchToLight": "Switch to light mode"
     },
@@ -15015,11 +15015,11 @@
     "B5": {
       "openWith": "Open with",
       "openedWith": "Open with: {viewer}",
-      "codegView": "Codeg editor",
+      "codegView": "SCode editor",
       "fromExtension": "From the extension {name}",
       "loading": "Loading file…",
-      "unavailable": "This viewer is not available right now. Choose Codeg editor to keep working on the file.",
-      "loadFailed": "Codeg could not read or save this file, so the viewer cannot show it. Choose Codeg editor to see why."
+      "unavailable": "This viewer is not available right now. Choose SCode editor to keep working on the file.",
+      "loadFailed": "SCode could not read or save this file, so the viewer cannot show it. Choose SCode editor to see why."
     },
     "B6": {
       "fromExtension": "From extension {name}",
@@ -15042,9 +15042,9 @@
     "SK": {
       "authoringSkill": {
         "name": "Extension Authoring",
-        "description": "Teaches the agent to write Codeg extensions with the SDK, then check and load them with codeg-cli.",
+        "description": "Teaches the agent to write SCode extensions with the SDK, then check and load them with codeg-cli.",
         "usage": "Type /codeg-extension-authoring followed by what the extension should do, for example /codeg-extension-authoring a status bar item that counts today's blocked commands. In Codex, use $codeg-extension-authoring. The agent checks its work with codeg-cli extension validate and loads it with codeg-cli extension dev, which needs Command-line access on. An agent gets the skill in conversations started after you enable it.",
-        "nameTaken": "A skill of yours named codeg-extension-authoring is in the way. Rename it in Skills › Codeg-managed to use the built-in one."
+        "nameTaken": "A skill of yours named codeg-extension-authoring is in the way. Rename it in Skills › SCode-managed to use the built-in one."
       }
     }
   },
@@ -15196,7 +15196,7 @@
       "done": "Project"
     },
     "welcome": {
-      "title": "Welcome to Codeg",
+      "title": "Welcome to SCode",
       "tagline": "One workspace for all your coding agents.",
       "languageLabel": "Language",
       "languageSaveFailed": "Couldn't change the language: {message}",
@@ -15219,7 +15219,7 @@
     },
     "history": {
       "heading": "Bring in your history (optional)",
-      "description": "Codeg can read your agents' history and bring in the folders and conversations you've worked in.",
+      "description": "SCode can read your agents' history and bring in the folders and conversations you've worked in.",
       "hint": "You see what was found first, then choose what to bring in.",
       "lockedNoAgent": "Available once an agent is ready.",
       "findProjects": "Find my projects",
@@ -15272,7 +15272,7 @@
       "enable": "Turn on",
       "install": "Install",
       "installRuntime": "Install {runtime}",
-      "useManaged": "Use Codeg's copy",
+      "useManaged": "Use SCode's copy",
       "updateMine": "Update mine",
       "signIn": "Sign in",
       "repairSharedFolder": "Repair shared folder",
@@ -15283,7 +15283,7 @@
       "updateAvailable": "Update available: {version}",
       "heldBack": "Update to {version} held back",
       "rolledBack": "Rolled back from {from} to {to}",
-      "unusedInstall": "Version {version} is installed too, but Codeg starts {path}, which it finds first. Upgrading here has no effect until you remove or rename that program.",
+      "unusedInstall": "Version {version} is installed too, but SCode starts {path}, which it finds first. Upgrading here has no effect until you remove or rename that program.",
       "credentialExpiring": "Sign-in expires {at}"
     },
     "retry": "Retry",
@@ -15316,13 +15316,13 @@
   },
   "AgentAuth": {
     "title": "Sign in to {agent}",
-    "description": "Sign in so Codeg can run {agent} with your account.",
+    "description": "Sign in so SCode can run {agent} with your account.",
     "starting": "Starting sign-in…",
     "waiting": "Waiting for the sign-in…",
     "verifying": "Checking your sign-in…",
     "browser": {
       "body": "Finish signing in in your browser.",
-      "elsewhere": "This sign-in is open in the browser of the computer Codeg runs on. Finish it there, or sign in with a code.",
+      "elsewhere": "This sign-in is open in the browser of the computer SCode runs on. Finish it there, or sign in with a code.",
       "reopen": "Open the page again"
     },
     "deviceCode": {
@@ -15346,13 +15346,13 @@
     },
     "ownCommand": {
       "title": "Sign in with {agent}'s own command",
-      "body": "Codeg can't sign {agent} in for you. Do it in a terminal on the computer that runs Codeg. If {agent} takes an API key, you can add the key under Settings → Agents → {agent} → Advanced → Environment Variables instead.",
+      "body": "SCode can't sign {agent} in for you. Do it in a terminal on the computer that runs SCode. If {agent} takes an API key, you can add the key under Settings → Agents → {agent} → Advanced → Environment Variables instead.",
       "notYet": "It still reads as signed out. Finish signing in first, then try again.",
       "checkFailed": "Couldn’t check the sign-in: {error}"
     },
     "unknown": {
       "title": "This sign-in can't be shown here",
-      "body": "This version of Codeg doesn't know this sign-in method. You can close this window and sign in with the agent's own tools."
+      "body": "This version of SCode doesn't know this sign-in method. You can close this window and sign in with the agent's own tools."
     },
     "useTerminal": "Use a terminal instead",
     "succeeded": {
@@ -15366,9 +15366,9 @@
       "noDetail": "The agent didn't say why. Try again.",
       "still_signed_out": "{agent} still reads as signed out: maybe no account was chosen, or it was left half way.",
       "command_failed": "The sign-in command ended with an error. What it said is in the terminal below.",
-      "no_sign_in": "Codeg can't sign {agent} in. Sign in with its own tools instead.",
-      "needs_local_browser": "This sign-in needs a browser on the computer Codeg runs on. Sign in to {agent} there.",
-      "not_installed": "Codeg found no {agent} it can run. Install or update it in the agent settings, then try again.",
+      "no_sign_in": "SCode can't sign {agent} in. Sign in with its own tools instead.",
+      "needs_local_browser": "This sign-in needs a browser on the computer SCode runs on. Sign in to {agent} there.",
+      "not_installed": "SCode found no {agent} it can run. Install or update it in the agent settings, then try again.",
       "cannotTellTitle": "Did you sign in?",
       "cannot_tell": "{agent} ended without saying whether you signed in. If you did, say so here.",
       "timed_out": "It wasn’t finished within 15 minutes, so it was ended.",
@@ -15497,8 +15497,8 @@
     "decline": "Decline",
     "submitFailed": "The answer didn't go through. Try again.",
     "unknown": {
-      "title": "The agent is asking for something Codeg can't show",
-      "description": "This version of Codeg doesn't know this kind of request. You can decline it so the agent can go on."
+      "title": "The agent is asking for something SCode can't show",
+      "description": "This version of SCode doesn't know this kind of request. You can decline it so the agent can go on."
     },
     "form": {
       "title": "The agent needs some details",
@@ -15538,7 +15538,7 @@
     "copyLog": "Copy log",
     "install": {
       "title": "Install {agent}",
-      "description": "Codeg installs its own copy of {agent}. A copy you installed yourself is never changed.",
+      "description": "SCode installs its own copy of {agent}. A copy you installed yourself is never changed.",
       "loading": "Working out what to install…",
       "loadFailed": "Couldn't work out what to install: {message}",
       "reload": "Try again",
@@ -15575,28 +15575,28 @@
     },
     "choose": {
       "title": "Choose an installed binary",
-      "description": "Point Codeg at a copy of {agent} that's already installed. Codeg uses it instead of installing its own.",
+      "description": "Point SCode at a copy of {agent} that's already installed. SCode uses it instead of installing its own.",
       "label": "Path to the {agent} binary",
       "placeholder": "Full path to the program",
       "browse": "Choose a file",
       "use": "Use this binary",
       "cancel": "Cancel",
       "done": "Done",
-      "used": "Codeg will use this binary.",
-      "usedVersion": "Codeg will use {agent} {version} from this path.",
-      "tooOldNeeds": "This is version {version}, which is too old: Codeg needs {min} or later.",
-      "tooOld": "This version is too old for Codeg.",
-      "broken": "This version is known not to work with Codeg. Choose another one.",
-      "notFound": "Codeg couldn't run {agent} from this path.",
-      "refused": "Codeg didn't accept this path.",
+      "used": "SCode will use this binary.",
+      "usedVersion": "SCode will use {agent} {version} from this path.",
+      "tooOldNeeds": "This is version {version}, which is too old: SCode needs {min} or later.",
+      "tooOld": "This version is too old for SCode.",
+      "broken": "This version is known not to work with SCode. Choose another one.",
+      "notFound": "SCode couldn't run {agent} from this path.",
+      "refused": "SCode didn't accept this path.",
       "notExecutable": "{path} isn't a program that can be run."
     },
     "diagnostics": {
       "title": "{agent} binaries found",
-      "description": "In the order Codeg looks, with why each one was used or skipped.",
+      "description": "In the order SCode looks, with why each one was used or skipped.",
       "loading": "Looking for binaries…",
       "loadFailed": "Couldn't list the binaries: {message}",
-      "empty": "Codeg didn't find {agent} anywhere it looks.",
+      "empty": "SCode didn't find {agent} anywhere it looks.",
       "listLabel": "Binaries found",
       "noVersion": "Version unknown",
       "origin": {
@@ -15605,7 +15605,7 @@
         "login_shell": "Login shell's PATH",
         "vendor_dir": "Vendor's install folder",
         "version_manager": "Version manager",
-        "managed": "Codeg's copy",
+        "managed": "SCode's copy",
         "unknown": "Other place"
       },
       "verdict": {
@@ -15621,7 +15621,7 @@
       },
       "updateMine": {
         "title": "Update mine",
-        "description": "Codeg never changes a copy you installed yourself. This command updates it the way it was installed:",
+        "description": "SCode never changes a copy you installed yourself. This command updates it the way it was installed:",
         "run": "Run in terminal",
         "rechecking": "The update finished. Checking {agent} again…",
         "startFailed": "Couldn't open a terminal: {message}"
@@ -15633,12 +15633,12 @@
     "continuation": "Continuing where it stopped",
     "notice": {
       "requests_withdrawn": "{count, plural, one {# request was withdrawn} other {# requests were withdrawn}}",
-      "agent_restarted": "{agent} didn't respond to Stop, so Codeg restarted it. The conversation can go on.{count, plural, =0 {} one { # background task was stopped too.} other { # background tasks were stopped too.}}",
+      "agent_restarted": "{agent} didn't respond to Stop, so SCode restarted it. The conversation can go on.{count, plural, =0 {} one { # background task was stopped too.} other { # background tasks were stopped too.}}",
       "stop_waiting": "{agent} is still finishing this turn. Your next message goes out once it ends.",
       "background_work_stopped": "Stopped background work: {tasks}",
       "folder_config_skipped": "Skipped the folder's configuration at {path}",
       "shared_folder_repaired": "Repaired the shared folder: {moved}",
-      "request_declined": "{agent} asked for something this version of Codeg doesn't support ({name}), so it was declined. Updating Codeg may help.",
+      "request_declined": "{agent} asked for something this version of SCode doesn't support ({name}), so it was declined. Updating SCode may help.",
       "not_switched": "Couldn't switch to {name}, so the conversation stayed where it was: {error}",
       "not_kept_whole": "The whole conversation couldn't be kept: {name} continues with only the latest messages.",
       "history_unreadable": "Part of this conversation can no longer be read from the agent's files."
@@ -15702,7 +15702,7 @@
       "local": "On this machine",
       "localServer": "On the server",
       "localHint": "Recordings stay on this machine. {model}, {size} to download.",
-      "localServerHint": "Recordings go to your Codeg server and no further. {model}, {size} to download.",
+      "localServerHint": "Recordings go to your SCode server and no further. {model}, {size} to download.",
       "localReady": "{model} is ready.",
       "localMissing": "This installation has no speech engine.",
       "recommended": "Recommended",
@@ -15737,7 +15737,7 @@
     },
     "errors": {
       "not_configured": "Voice input is not set up yet.",
-      "engine_missing": "This installation has no speech engine. Use a cloud service, or update Codeg.",
+      "engine_missing": "This installation has no speech engine. Use a cloud service, or update SCode.",
       "engine_missing_dev": "This development build has no speech engine.",
       "model_missing": "The speech model is not downloaded.",
       "model_in_use": "The model is in use. Try again in a moment.",
@@ -15761,10 +15761,10 @@
       "polish_not_configured": "Choose an agent for polishing first.",
       "polish_failed": "Polishing failed.",
       "internal": "Voice input failed. See the logs for details.",
-      "mic_insecure": "Browsers do not allow the microphone on plain http pages. Open Codeg over HTTPS, through the relay, or in the mobile app.",
+      "mic_insecure": "Browsers do not allow the microphone on plain http pages. Open SCode over HTTPS, through the relay, or in the mobile app.",
       "mic_unsupported": "This browser cannot record.",
-      "mic_app_outdated": "Update the Codeg app to use the microphone.",
-      "mic_denied": "Codeg may not use the microphone. Allow it in the system or browser settings.",
+      "mic_app_outdated": "Update the SCode app to use the microphone.",
+      "mic_denied": "SCode may not use the microphone. Allow it in the system or browser settings.",
       "mic_missing": "No microphone was found.",
       "mic_busy": "The microphone could not be started. Another program may be using it.",
       "mic_silent": "Nothing was heard."
@@ -15786,7 +15786,7 @@
       "local": "On this machine",
       "localServer": "On the server",
       "localHint": "Recordings never leave this machine.",
-      "localServerHint": "Recordings go to your Codeg server and no further.",
+      "localServerHint": "Recordings go to your SCode server and no further.",
       "cloud": "Cloud",
       "cloudHint": "Recordings are sent to a model provider."
     },
@@ -15795,7 +15795,7 @@
       "engineMissing": "This installation has no speech engine.",
       "engineMissingDev": "This development build has no speech engine. Build it with “pnpm tauri:prepare-sidecars --speech”.",
       "recommended": "Recommended",
-      "nanoHint": "All-round choice: accurate, quick, and works in every language Codeg speaks.",
+      "nanoHint": "All-round choice: accurate, quick, and works in every language SCode speaks.",
       "qwenHint": "More accurate for Chinese and mixed speech, and knows your terms while listening. Best with a graphics card.",
       "senseHint": "Smallest and lightest on memory. For Chinese, English and Japanese.",
       "size": "{size}",
@@ -16219,7 +16219,7 @@
       "to": "The terminal will use {to}.",
       "written": "Its address, key and model are written to:",
       "takenOut": "The sign-in is used once the address and key are taken out of:",
-      "copies": "Settings in there that would override it are taken out too, the rest stays. Codeg keeps a copy of how it was before.",
+      "copies": "Settings in there that would override it are taken out too, the rest stays. SCode keeps a copy of how it was before.",
       "ownLeaves": "“{name}” leaves the list, because this one is what the terminal uses then.",
       "keep": {
         "as_provider": "To keep it, save it as a model provider first.",
@@ -16279,15 +16279,15 @@
       "other": "Can't be used right now"
     },
     "why": {
-      "in_order": "Codeg picked the first one in your list",
-      "last_used": "Codeg picked the one you used last",
-      "most_left": "Codeg picked the one with the most left",
-      "soonest_reset": "Codeg picked the one that resets first",
-      "take_turns": "Codeg uses them in turn",
+      "in_order": "SCode picked the first one in your list",
+      "last_used": "SCode picked the one you used last",
+      "most_left": "SCode picked the one with the most left",
+      "soonest_reset": "SCode picked the one that resets first",
+      "take_turns": "SCode uses them in turn",
       "fixed": "Set to always use this one",
       "as_parent": "Same as the conversation that started it",
-      "switched": "Codeg switched here when {from} couldn't be used",
-      "went_back": "Codeg went back to it once it could be used again"
+      "switched": "SCode switched here when {from} couldn't be used",
+      "went_back": "SCode went back to it once it could be used again"
     },
     "switching": "Switching to {name}…",
     "failed": "Couldn't switch to {name}",
@@ -16362,7 +16362,7 @@
     "remember": "Always do this from now on",
     "waiting": {
       "title": "Continues by itself at {time}",
-      "hint": "Not lost when Codeg is closed or the computer sleeps",
+      "hint": "Not lost when SCode is closed or the computer sleeps",
       "checking": "Checking whether it can go on…",
       "cancel": "Cancel"
     },
@@ -16505,7 +16505,7 @@
   },
   "AfterRestartSettings": {
     "title": "Continue conversations after a restart",
-    "description": "When Codeg starts again after an update, a crash or a restart of the computer, the agents that were working go on where they stopped. This uses your accounts as usual. Off: each conversation offers to continue.",
+    "description": "When SCode starts again after an update, a crash or a restart of the computer, the agents that were working go on where they stopped. This uses your accounts as usual. Off: each conversation offers to continue.",
     "saveFailed": "Failed to save: {message}"
   }
 }

@@ -42,7 +42,7 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  title: "codeg",
+  title: "SCode",
   description: "AI Coding Agent Conversation Manager",
   icons: {
     icon: [

@@ -1,6 +1,6 @@
 {
-  "name": "codeg",
-  "short_name": "codeg",
+  "name": "SCode",
+  "short_name": "SCode",
   "description": "AI Coding Agent Conversation Manager",
   "id": "/",
   "start_url": "/",

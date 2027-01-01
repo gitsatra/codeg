@@ -272,16 +272,16 @@
     "autostartSaveFailed": "開機自動啟動設定儲存失敗：{message}",
     "autostartUnavailable": "無法讀取本機的開機自動啟動狀態：{message}",
     "cliAccessTitle": "命令列存取",
-    "cliAccessDescription": "允許本機的 codeg-cli 指令透過 Codeg 執行提示詞，用於指令碼、CI 工作或 Codeg 內建的終端機。只有本機能連線，金鑰儲存在私有檔案中。",
+    "cliAccessDescription": "允許本機的 codeg-cli 指令透過 SCode 執行提示詞，用於指令碼、CI 工作或 SCode 內建的終端機。只有本機能連線，金鑰儲存在私有檔案中。",
     "cliAccessEndpointFile": "探索檔案：",
     "cliAccessExample": "範例：",
-    "cliAccessOff": "已關閉：本機的 codeg-cli 無法連線到 Codeg。",
+    "cliAccessOff": "已關閉：本機的 codeg-cli 無法連線到 SCode。",
     "cliAccessUnavailable": "命令列存取無法啟動：{message}",
     "cliAccessSaveFailed": "無法變更命令列存取：{message}",
     "cliToolInstall": "安裝命令列工具",
     "cliToolInstalled": "{command} 已在 PATH 上：",
     "cliToolPackage": "{command} 隨安裝套件提供，已在 PATH 上：",
-    "cliToolNotInstalled": "把 {command} 放到 PATH 上，Codeg 以外的終端機也能找到它。",
+    "cliToolNotInstalled": "把 {command} 放到 PATH 上，SCode 以外的終端機也能找到它。",
     "cliToolConflict": "保持不變：{message}",
     "cliToolNote": "注意：{message}",
     "cliToolInstalledToast": "{command} 已在 PATH 上。開啟新的終端機即可使用。",
@@ -855,7 +855,7 @@
     "hostTools": {
       "label": "由 Agent 自行處理檔案與指令",
       "description": "檔案與終端機操作使用 Agent 自身的權限。codeg 不提供沙箱，並會關閉委派。請僅在 Agent 已設定沙箱時開啟。",
-      "nativeDescription": "{agent} 一律自行處理檔案與指令。開啟後，Codeg 也不再提供委派工具和擴充功能工具給它，因為這些工具會在它的沙箱之外執行。"
+      "nativeDescription": "{agent} 一律自行處理檔案與指令。開啟後，SCode 也不再提供委派工具和擴充功能工具給它，因為這些工具會在它的沙箱之外執行。"
     },
     "nativeJsonConfig": "原生 JSON 配置",
     "multiAgent": {
@@ -1151,7 +1151,7 @@
       "autoCompactHint": "對話達到這麼多 token 時，Codex 會自動壓縮；最晚在上下文視窗的 90% 時壓縮。留空則由 Codex 決定。",
       "autoCompactError": "請填大於 0 的整數。",
       "configTomlNative": "config.toml（原生）",
-      "managedKeysHint": "Codeg 發布模型清單期間，model_catalog_json 和根鍵 model 由它寫入，請在「預設值」的模型清單裡修改。"
+      "managedKeysHint": "SCode 發布模型清單期間，model_catalog_json 和根鍵 model 由它寫入，請在「預設值」的模型清單裡修改。"
     },
     "gemini": {
       "viewAuthDoc": "查看認證文件",
@@ -1204,7 +1204,7 @@
         "noKeyMethod": "此供應商不使用 API 金鑰。請在終端機執行 opencode auth login 登入。",
         "getKey": "取得 API 金鑰",
         "apiKey": "API 金鑰",
-        "apiKeyHint": "存入 OpenCode 憑證庫，不寫進設定。Codeg 不會再顯示。",
+        "apiKeyHint": "存入 OpenCode 憑證庫，不寫進設定。SCode 不會再顯示。",
         "apiKeyEditHint": "留空則保留已存的金鑰；填入新金鑰會取代它。",
         "baseUrlOptional": "Base URL 覆寫（選填）",
         "providerId": "供應商 ID",
@@ -1287,7 +1287,7 @@
         "defaultAgent": "預設智慧體",
         "defaultAgentHint": "新工作階段使用哪個主要智慧體。留空或名稱無效時回落到 build。",
         "autoUpdate": "更新（TUI）",
-        "autoUpdateHint": "僅作用於 OpenCode 終端機應用程式；Codeg 執行的 OpenCode（opencode acp）從不自行更新。",
+        "autoUpdateHint": "僅作用於 OpenCode 終端機應用程式；SCode 執行的 OpenCode（opencode acp）從不自行更新。",
         "autoUpdateOn": "自動更新",
         "autoUpdateNotify": "僅提示",
         "autoUpdateOff": "永不",
@@ -1298,7 +1298,7 @@
         "backgroundCompaction": "背景壓縮",
         "backgroundCompactionHint": "預設開啟。在背景預先產生摘要；未用上的摘要同樣消耗 token。",
         "todo": "待辦清單工具",
-        "todoHint": "實驗性：為智慧體提供 todowrite 工具，Codeg 即可把它的計畫顯示為待辦清單。",
+        "todoHint": "實驗性：為智慧體提供 todowrite 工具，SCode 即可把它的計畫顯示為待辦清單。",
         "fields": {
           "subagentDepth": "子智慧體層數",
           "preserveRecentTokens": "保留原文的 token 數",
@@ -1426,7 +1426,7 @@
     },
     "errors": {
       "windowsFileLocked": "{name} 的程式檔案正被執行中的工作階段佔用，Windows 下無法替換。請先關閉所有 {name} 工作階段後重試。",
-      "otherCopyStarted": "新版本已經裝好，但 Codeg 先找到了這台電腦上另一個較舊的 {name}，啟動的仍是它。它的位置見智能體設定。",
+      "otherCopyStarted": "新版本已經裝好，但 SCode 先找到了這台電腦上另一個較舊的 {name}，啟動的仍是它。它的位置見智能體設定。",
       "nativeJsonMustBeObject": "原生 JSON 配置必須是物件",
       "nativeJsonInvalid": "原生 JSON 配置格式錯誤：{message}",
       "openCodeConfigUnreadable": "OpenCode 設定檔有語法錯誤，請先在原生 JSON 編輯器中修正。",
@@ -1461,7 +1461,7 @@
       "undetected": "未偵測到版本",
       "recommended": "建議：{version}",
       "localInstalled": "已安裝。",
-      "systemInstalled": "由官方安裝程式管理，Codeg 直接啟動。",
+      "systemInstalled": "由官方安裝程式管理，SCode 直接啟動。",
       "systemInstalledUpdatable": "官方安裝；「升級」會執行其內建更新程式。",
       "systemMissing": "本機未找到。請用官方安裝程式安裝後再重新整理。",
       "platformUnsupported": "目前平台不支援該 Agent。",
@@ -1565,7 +1565,7 @@
     "customAgentNameLabel": "顯示名稱",
     "customAgentVersionLabel": "版本",
     "customAgentSpecLabel": "啟動設定（JSON）",
-    "customAgentSpecHint": "Codeg 啟動此智慧體的方式：npx、uvx 或 binary，採用 ACP 註冊表的格式，也可整筆貼上註冊表條目。npx/uvx 的執行檔若與依套件名稱推導的預設值不同，請設定 cmd；binary 按平台鍵區分（本機 {platform}），cmd 為壓縮檔內路徑，sha256 可選。",
+    "customAgentSpecHint": "SCode 啟動此智慧體的方式：npx、uvx 或 binary，採用 ACP 註冊表的格式，也可整筆貼上註冊表條目。npx/uvx 的執行檔若與依套件名稱推導的預設值不同，請設定 cmd；binary 按平台鍵區分（本機 {platform}），cmd 為壓縮檔內路徑，sha256 可選。",
     "customAgentTemplateLabel": "範本",
     "customAgentKindLabel": "啟動方式",
     "customAgentInvalidJson": "不是合法的 JSON",
@@ -1616,7 +1616,7 @@
     "customAgentRemoveConfirm": "確定移除 {name}？既有會話會保留，但該智慧體將無法再啟動。",
     "customAgentRemoved": "已移除 {name}",
     "zcode": {
-      "runtimeHint": "Codeg 執行 ZCode 應用程式內附的 CLI。找不到時，用 ZCODE_BIN 指定 CLI、ZCODE_NODE 指定 Node.js。"
+      "runtimeHint": "SCode 執行 ZCode 應用程式內附的 CLI。找不到時，用 ZCODE_BIN 指定 CLI、ZCODE_NODE 指定 Node.js。"
     },
     "list": {
       "columns": {
@@ -1863,7 +1863,7 @@
   },
   "LoginPage": {
     "documentTitle": "登入 - codeg",
-    "brand": "Codeg",
+    "brand": "SCode",
     "subtitle": "輸入存取 Token 以連接到桌面端",
     "tokenPlaceholder": "Access Token",
     "connect": "連接",
@@ -2565,11 +2565,11 @@
         "viaRelay": "經 {relay}",
         "browsers": "{count} 個瀏覽器",
         "settings": "遠端存取設定",
-        "confirmDescription": "直接存取將監聽 {address}。同一網路中的任何裝置都能憑存取權杖連上 Codeg，包括其中的終端機和智能體。",
+        "confirmDescription": "直接存取將監聽 {address}。同一網路中的任何裝置都能憑存取權杖連上 SCode，包括其中的終端機和智能體。",
         "stopFailed": "停止直接存取失敗",
         "cancel": "取消",
         "confirmStart": "啟動",
-        "confirmTitle": "向區域網路開放 Codeg？",
+        "confirmTitle": "向區域網路開放 SCode？",
         "copyAddress": "複製位址",
         "status": {
           "anyNetwork": "任何網路都能存取",
@@ -3482,10 +3482,10 @@
           "turnFailedMaxTurnRequests": "{agent} 已達到此輪回覆允許的最大請求次數。",
           "turnFailedUnknown": "{agent} 以未知的停止原因結束了此輪回覆。",
           "turnFailedAuthRequired": "{agent} 需要你重新登入後才能執行本輪回覆。請在設定中登入，然後重新傳送這則訊息。",
-          "turnFailedAuthRequiredCustom": "{agent} 需要你重新登入後才能執行本輪回覆。Codeg 不能替它登入，請在執行 Codeg 的電腦上用 {agent} 自己的命令登入；如果它支援 API 金鑰，也可以填到 設定 → 智能體 → {agent} → 進階 → 環境變數。完成後重新傳送這則訊息。",
+          "turnFailedAuthRequiredCustom": "{agent} 需要你重新登入後才能執行本輪回覆。SCode 不能替它登入，請在執行 SCode 的電腦上用 {agent} 自己的命令登入；如果它支援 API 金鑰，也可以填到 設定 → 智能體 → {agent} → 進階 → 環境變數。完成後重新傳送這則訊息。",
           "agentAuthRequired": "{agent} 無法建立工作階段：沒有可用的登入憑證。請在 設定 → 智能體 → {agent} 中重新登入，然後重新開啟此對話。",
-          "agentAuthRequiredCustom": "{agent} 無法建立工作階段：沒有可用的登入憑證。Codeg 不能替它登入，請在執行 Codeg 的電腦上用 {agent} 自己的命令登入；如果它支援 API 金鑰，也可以填到 設定 → 智能體 → {agent} → 進階 → 環境變數。完成後重新開啟此對話。",
-          "agentRuntimeOutdated": "{agent} 版本過舊，無法搭配目前版本的 Codeg 使用。請更新後重新開啟此對話。",
+          "agentAuthRequiredCustom": "{agent} 無法建立工作階段：沒有可用的登入憑證。SCode 不能替它登入，請在執行 SCode 的電腦上用 {agent} 自己的命令登入；如果它支援 API 金鑰，也可以填到 設定 → 智能體 → {agent} → 進階 → 環境變數。完成後重新開啟此對話。",
+          "agentRuntimeOutdated": "{agent} 版本過舊，無法搭配目前版本的 SCode 使用。請更新後重新開啟此對話。",
           "workspaceTrustDeclined": "{agent} 未啟動：你選擇了不信任此資料夾（{path}）。",
           "cursorWorkspaceTrustRequired": "{agent} 不會開啟未受信任的資料夾，請先信任：{path}",
           "cursorWorkspaceTrustRequiredDetail": "信任後，{agent} 會載入該資料夾自帶的 .cursor 設定（規則、MCP 伺服器、CLI 設定），請只信任內容可靠的資料夾。在「全部放行 Run Everything」模式下，{agent} 會略過此檢查。",
@@ -3892,7 +3892,7 @@
         "showMore": "展開",
         "showLess": "收合",
         "resizeWidth": "拖曳調整聊天區域寬度 · 雙擊恢復預設",
-        "remoteTooOld": "遠端主機上的 Codeg 版本太舊，這裡無法顯示它的會話。請在那台主機上更新後，再重新載入。",
+        "remoteTooOld": "遠端主機上的 SCode 版本太舊，這裡無法顯示它的會話。請在那台主機上更新後，再重新載入。",
         "editMessageRestoreFiles": "同時將檔案恢復到這則訊息之前"
       },
       "liveTurnStats": {
@@ -4399,11 +4399,11 @@
         "collapse": "收合"
       },
       "cutOffTurn": {
-        "text": "Codeg 關閉時這一輪還沒結束。",
+        "text": "SCode 關閉時這一輪還沒結束。",
         "continue": "繼續",
-        "message": "Codeg 重新啟動了，上一輪被中斷。重複任何操作前，先檢查哪些已經生效，然後完成剩下的。如果當時在等回答或授權，請重新問。",
-        "textTasks": "Codeg 關閉時還有 {count} 個背景任務沒跑完。",
-        "messageTasks": "Codeg 重新啟動了，你留在背景的這些任務也跟著結束了：\n{tasks}\n\n先檢查它們已經做了什麼，把還需要的重新啟動，然後接著做等它們結果的事。",
+        "message": "SCode 重新啟動了，上一輪被中斷。重複任何操作前，先檢查哪些已經生效，然後完成剩下的。如果當時在等回答或授權，請重新問。",
+        "textTasks": "SCode 關閉時還有 {count} 個背景任務沒跑完。",
+        "messageTasks": "SCode 重新啟動了，你留在背景的這些任務也跟著結束了：\n{tasks}\n\n先檢查它們已經做了什麼，把還需要的重新啟動，然後接著做等它們結果的事。",
         "lostTasks": "一起結束的還有這些背景任務：\n{tasks}"
       },
       "collab": {
@@ -4592,7 +4592,7 @@
     "listSeparator": "、",
     "manageOnComputer": {
       "title": "請在電腦上管理",
-      "embedded": "你正在經中繼存取這個 Codeg。開關存取方式、配對或移除裝置，請不經中繼、直接開啟 Codeg 操作：在執行它的電腦上，或透過直接存取。",
+      "embedded": "你正在經中繼存取這個 SCode。開關存取方式、配對或移除裝置，請不經中繼、直接開啟 SCode 操作：在執行它的電腦上，或透過直接存取。",
       "elsewhere": "這個視窗連線的是另一台主機。它的遠端存取請在那台主機上管理。"
     },
     "dialogs": {
@@ -4660,7 +4660,7 @@
           "unreachable": "連不上這個位址。請確認中繼正在執行，且這台電腦能存取到它。",
           "certificate": "這個位址的憑證不受信任。自建中繼需要使用受信任的 HTTPS 憑證。",
           "not_a_relay": "這個位址不是 codeg-relay。",
-          "unsupported_version": "這個中繼的協定版本與目前的 Codeg 不相容，請升級中繼或 Codeg。",
+          "unsupported_version": "這個中繼的協定版本與目前的 SCode 不相容，請升級中繼或 SCode。",
           "no_access_key_mode": "這個中繼沒有開啟存取金鑰模式，不能作為自建中繼新增。",
           "key_rejected": "中繼拒絕了這個存取金鑰，請重新複製它印出的連結。",
           "duplicate": "這個中繼已經新增過了。",
@@ -4745,7 +4745,7 @@
         "srn_region_unknown": "這個 SpaceRing 地區已不再提供，請選擇其他地區。",
         "srn_region_retired": "這個 SpaceRing 地區即將下線，不能再選，請選擇其他地區。",
         "relay_unavailable": "中繼功能還在啟動，請稍後再試。",
-        "shared_token_required": "這個瀏覽器是以已加入的裝置身分登入的，不能變更誰可以連線。這需要存取權杖本身，或在執行 Codeg 的電腦上操作。",
+        "shared_token_required": "這個瀏覽器是以已加入的裝置身分登入的，不能變更誰可以連線。這需要存取權杖本身，或在執行 SCode 的電腦上操作。",
         "not_found": "它已經不在了，可能剛在別處被移除。",
         "identity_unavailable": "無法讀取這台電腦的中繼身分（鑰匙圈是否已鎖定？）。解鎖後重試。"
       },
@@ -4784,8 +4784,8 @@
       "listenServerHint": "由啟動參數 CODEG_PORT / CODEG_HOST 決定。",
       "saveConfigFailed": "儲存直接存取設定失敗",
       "stopFailed": "關閉直接存取失敗",
-      "confirmTitle": "向區域網路開放 Codeg？",
-      "confirmDescription": "直接存取將監聽 {address}。同一網路中的任何裝置都能憑存取權杖連上 Codeg，包括其中的終端機和智能體。",
+      "confirmTitle": "向區域網路開放 SCode？",
+      "confirmDescription": "直接存取將監聽 {address}。同一網路中的任何裝置都能憑存取權杖連上 SCode，包括其中的終端機和智能體。",
       "confirmStart": "開啟",
       "cancel": "取消",
       "copy": "複製",
@@ -4851,7 +4851,7 @@
       "loading": "正在讀取裝置…",
       "relayUnavailable": "讀不到掃碼配對的裝置。"
     },
-    "description": "在手機或其他電腦上使用這台電腦上的 Codeg。",
+    "description": "在手機或其他電腦上使用這台電腦上的 SCode。",
     "expand": "展開",
     "collapse": "收合",
     "methods": {
@@ -4863,7 +4863,7 @@
       "label": "遠端存取狀態",
       "add": "新增裝置",
       "offTitle": "還沒有開啟遠端存取",
-      "offDescription": "開啟後，可以在手機或其他電腦上繼續使用這台電腦上的 Codeg。推薦 SpaceRing 中繼：任何網路都能用，端對端加密，不用開放連接埠。",
+      "offDescription": "開啟後，可以在手機或其他電腦上繼續使用這台電腦上的 SCode。推薦 SpaceRing 中繼：任何網路都能用，端對端加密，不用開放連接埠。",
       "turnOnSrn": "用 SpaceRing 中繼開啟",
       "useDirect": "使用直接存取",
       "turnOnSrnShort": "開啟 SpaceRing 中繼",
@@ -4896,8 +4896,8 @@
     "spaceRing": "SpaceRing",
     "connect": {
       "title": "新增裝置",
-      "description": "用手機上的 Codeg App 掃碼，或在其他電腦的瀏覽器開啟，就能在那台裝置上使用這台電腦上的 Codeg。",
-      "appTitle": "下載 Codeg App",
+      "description": "用手機上的 SCode App 掃碼，或在其他電腦的瀏覽器開啟，就能在那台裝置上使用這台電腦上的 SCode。",
+      "appTitle": "下載 SCode App",
       "appDownload": "下載 {platform} 版",
       "tabRelay": "任何網路 · 掃碼配對",
       "tabDirect": "直接存取",
@@ -4922,7 +4922,7 @@
       "relayNoneOnlineDetail": "已開啟的中繼還沒連上，連上後這裡會顯示 QR 碼。",
       "relaySteps": {
         "scan": {
-          "title": "用 Codeg App 掃碼",
+          "title": "用 SCode App 掃碼",
           "detail": "沒裝 App 時，也可以用手機相機掃，在瀏覽器裡開啟"
         },
         "verify": {
@@ -4940,10 +4940,10 @@
       "relayChooser": "QR 碼經由的中繼",
       "via": "經 {relay}",
       "directOffTitle": "直接存取沒有開啟",
-      "directOffDetail": "開啟後，同一網路中的裝置可以用 Codeg App 或瀏覽器開啟這台電腦上的 Codeg。",
+      "directOffDetail": "開啟後，同一網路中的裝置可以用 SCode App 或瀏覽器開啟這台電腦上的 SCode。",
       "turnOn": "開啟",
-      "confirmStartTitle": "向區域網路開放 Codeg？",
-      "confirmStartDescription": "直接存取將監聽 {address}。同一網路中的任何裝置都能憑存取權杖連上 Codeg，包括其中的終端機和代理。",
+      "confirmStartTitle": "向區域網路開放 SCode？",
+      "confirmStartDescription": "直接存取將監聽 {address}。同一網路中的任何裝置都能憑存取權杖連上 SCode，包括其中的終端機和代理。",
       "cancel": "取消",
       "directSteps": {
         "network": {
@@ -4960,7 +4960,7 @@
         }
       },
       "addedTitle": "已新增 {device}",
-      "addedDescription": "之後在手機上直接開啟即可：用 Codeg App，或在新增它的瀏覽器裡開啟（建議「加入主畫面」）。隨時可以在「設定 → 遠端存取 → 裝置」中移除。",
+      "addedDescription": "之後在手機上直接開啟即可：用 SCode App，或在新增它的瀏覽器裡開啟（建議「加入主畫面」）。隨時可以在「設定 → 遠端存取 → 裝置」中移除。",
       "addAnother": "再新增一台",
       "finish": "完成",
       "qrPairingLabel": "配對裝置用的 QR 碼",
@@ -4968,7 +4968,7 @@
       "needsAccessToken": "需要輸入存取權杖確認",
       "directScanSteps": {
         "scan": {
-          "title": "用 Codeg App 掃碼",
+          "title": "用 SCode App 掃碼",
           "detail": "在手機上的 App 裡新增電腦，掃描這個 QR 碼"
         },
         "allow": {
@@ -4982,11 +4982,11 @@
       },
       "addManually": "手動新增",
       "scanInstead": "用 App 掃碼",
-      "qrDirectPairingLabel": "用 Codeg App 新增裝置的 QR 碼"
+      "qrDirectPairingLabel": "用 SCode App 新增裝置的 QR 碼"
     },
     "approval": {
       "title": "要新增這台裝置嗎？",
-      "description": "允許後，這台裝置可以像你在電腦前一樣使用 Codeg（檢視與修改程式碼、執行代理）。不是你本人操作就點「拒絕」。",
+      "description": "允許後，這台裝置可以像你在電腦前一樣使用 SCode（檢視與修改程式碼、執行代理）。不是你本人操作就點「拒絕」。",
       "checkCode": "核對手機上顯示的數字",
       "noCapacity": "中繼上的裝置名額已滿，現在無法允許新裝置。請先在「裝置」裡移除一台不用的裝置，再讓對方重新掃碼。",
       "manageDevices": "管理裝置",
@@ -5019,12 +5019,12 @@
     },
     "sharedToken": {
       "title": "輸入存取權杖以確認這項操作",
-      "description": "這個瀏覽器是透過直接存取加入的裝置，裝置不能自行管理遠端存取。輸入這個 Codeg 的存取權杖來確認。權杖只用於這一次操作，不會儲存。",
+      "description": "這個瀏覽器是透過直接存取加入的裝置，裝置不能自行管理遠端存取。輸入這個 SCode 的存取權杖來確認。權杖只用於這一次操作，不會儲存。",
       "label": "存取權杖",
       "confirm": "確認",
       "cancel": "取消",
       "wrongToken": "存取權杖不正確，請檢查後重試。",
-      "notSharedToken": "這是某台裝置的權杖，不是這個 Codeg 的存取權杖。"
+      "notSharedToken": "這是某台裝置的權杖，不是這個 SCode 的存取權杖。"
     }
   },
   "DirectoryBrowser": {
@@ -5074,7 +5074,7 @@
     "tokenRequired": "請輸入 Token。",
     "chatIdRequired": "請輸入 Chat ID。",
     "topicMode": "話題群模式",
-    "topicModeHint": "將 Telegram forum topics 路由為獨立 Codeg 對話。Bot 必須加入 forum supergroup，並擁有管理 topics 權限。",
+    "topicModeHint": "將 Telegram forum topics 路由為獨立 SCode 對話。Bot 必須加入 forum supergroup，並擁有管理 topics 權限。",
     "loadFailed": "載入頻道失敗。",
     "saveFailed": "儲存失敗。",
     "connectSuccess": "頻道已連線。",
@@ -5221,7 +5221,7 @@
       "global": "海外",
       "singapore": "新加坡",
       "europe": "歐洲",
-      "local": "執行 Codeg 的電腦"
+      "local": "執行 SCode 的電腦"
     },
     "getApiKey": "取得 API 金鑰",
     "showApiKey": "顯示 API 金鑰",
@@ -5510,9 +5510,9 @@
     "loading": "載入中…",
     "category": "生成式介面",
     "skillName": "介面渲染",
-    "skillDescription": "讓代理在 Codeg 的對話中用可互動的卡片、表格和圖表回覆。",
+    "skillDescription": "讓代理在 SCode 的對話中用可互動的卡片、表格和圖表回覆。",
     "usage": "在輸入框輸入 /ui-render 加上需求，例如 /ui-render 用表格列出這次變更的檔案；Codex 用 $ui-render。也可以直接請代理用卡片、表格或圖表呈現。啟用後新建的對話中才有這個技能。",
-    "conflict": "中央目錄中已有你自己的 ui-render 技能。請在「自訂」頁替它改名，才能使用 Codeg 內建的版本。",
+    "conflict": "中央目錄中已有你自己的 ui-render 技能。請在「自訂」頁替它改名，才能使用 SCode 內建的版本。",
     "notReadyHint": "你自己的 ui-render 技能佔用了這個名稱，請在「自訂」頁改名。",
     "badges": {
       "nameTaken": "名稱已被佔用"
@@ -6105,11 +6105,11 @@
     "proxySignInTitle": "登入已過期",
     "proxySignInDescription": "此伺服器前置代理的登入已過期。請重新載入頁面以再次登入。",
     "goToLogin": "前往登入",
-    "versionChangedTitle": "伺服器已執行 Codeg {version}",
+    "versionChangedTitle": "伺服器已執行 SCode {version}",
     "versionChangedDescription": "此頁面仍是 {version}，重新整理後即可使用伺服器上的版本。",
     "reloadPage": "重新整理",
     "relayRefusedTitle": "連線被拒絕",
-    "relayRefusedDescription": "電腦上的 Codeg 拒絕了此裝置。請重新整理後再連線；如果仍被拒絕，請在電腦上重新連線此裝置。",
+    "relayRefusedDescription": "電腦上的 SCode 拒絕了此裝置。請重新整理後再連線；如果仍被拒絕，請在電腦上重新連線此裝置。",
     "connecting": "正在連線…",
     "reconnecting": "正在重新連線…",
     "phoneOffline": "手機沒有網路",
@@ -6138,7 +6138,7 @@
     "permissionDismissed": "沒有取得通知權限。",
     "noServiceWorker": "這個頁面沒有可以接收推播的 Service Worker。請重新整理頁面後再試。",
     "eventsTitle": "推播哪些事件",
-    "eventsHint": "選擇要通知這台裝置的智能體事件。接入方式用不了、Codeg 問你怎麼繼續時，也算智慧代理提問。",
+    "eventsHint": "選擇要通知這台裝置的智能體事件。接入方式用不了、SCode 問你怎麼繼續時，也算智慧代理提問。",
     "hideContent": "隱藏通知內容",
     "hideContentHint": "通知只說明發生了什麼，不帶會話標題和智能體。",
     "testTitle": "測試推播",
@@ -6151,16 +6151,16 @@
     "lastFailure": "上次推播失敗：{time} · {reason}",
     "expired": "訂閱已失效，請重新開啟",
     "limitations": "iOS 需要 16.4 以上並先加入主畫面；Chrome 的推播走 FCM，電腦的網路要能存取它，中國大陸的網路下通常用不了。",
-    "homeScreenRequired": "在 iPhone 和 iPad 上，要先把這個頁面加入主畫面才能收推播：點「分享」→「加入主畫面」，再從主畫面開啟 Codeg（需要 iOS 16.4 以上）。",
+    "homeScreenRequired": "在 iPhone 和 iPad 上，要先把這個頁面加入主畫面才能收推播：點「分享」→「加入主畫面」，再從主畫面開啟 SCode（需要 iOS 16.4 以上）。",
     "unsupported": "這個瀏覽器收不到推播通知。",
-    "nativeDescription": "即使 Codeg App 已關閉或在背景，也能在這支手機上收到通知。",
+    "nativeDescription": "即使 SCode App 已關閉或在背景，也能在這支手機上收到通知。",
     "nativeExpired": "這支手機的推播註冊已過期。App 下次開啟這台電腦時會自動續上。",
-    "nativePermissionDenied": "系統設定中已關閉 Codeg 的通知。在那裡重新開啟後，推播會自動恢復。",
-    "nativeUnsupported": "這支手機沒有 Google 推播服務，Codeg 只能在 App 開啟時提醒你。",
+    "nativePermissionDenied": "系統設定中已關閉 SCode 的通知。在那裡重新開啟後，推播會自動恢復。",
+    "nativeUnsupported": "這支手機沒有 Google 推播服務，SCode 只能在 App 開啟時提醒你。",
     "nativeNoToken": "手機的推播服務還沒有回應，請稍後再試。",
-    "nativeRateLimited": "Codeg 推播服務要求稍候，請一分鐘後再試。",
-    "nativeGatewayFailed": "無法連線到 Codeg 推播服務，請稍後再試。",
-    "nativeLimitations": "推播經由 Codeg 推播服務及 Apple 或 Google 送達手機，內容全程加密，只有這支手機能解開。"
+    "nativeRateLimited": "SCode 推播服務要求稍候，請一分鐘後再試。",
+    "nativeGatewayFailed": "無法連線到 SCode 推播服務，請稍後再試。",
+    "nativeLimitations": "推播經由 SCode 推播服務及 Apple 或 Google 送達手機，內容全程加密，只有這支手機能解開。"
   },
   "LiveFeedback": {
     "placeholder": "在 {agent} 工作時給它留言…",
@@ -6246,21 +6246,21 @@
     "permissionDefault": "尚未請求",
     "permissionUnsupported": "不可用",
     "permissionManagedByOs": "由系統管理",
-    "permissionGrantedHint": "目前瀏覽器會顯示來自 Codeg 的通知。",
-    "permissionDeniedHint": "目前瀏覽器正在摞截 Codeg 的通知。只能在瀏覽器的網站設定裡重新開啟——網頁無法再次彈窗請求。",
+    "permissionGrantedHint": "目前瀏覽器會顯示來自 SCode 的通知。",
+    "permissionDeniedHint": "目前瀏覽器正在摞截 SCode 的通知。只能在瀏覽器的網站設定裡重新開啟——網頁無法再次彈窗請求。",
     "permissionDefaultHint": "還沒有向目前瀏覽器請求過權限。在你允許之前不會有任何通知。",
     "permissionUnsupportedHint": "通知需要安全上下文。請透過 HTTPS 或 localhost 存取該服務。",
-    "permissionManagedByOsHint": "桌面版透過系統通知中心發送，而系統不會告訴應用程式 Codeg 是否被允許。發一則測試通知即可確認。",
+    "permissionManagedByOsHint": "桌面版透過系統通知中心發送，而系統不會告訴應用程式 SCode 是否被允許。發一則測試通知即可確認。",
     "identityTitle": "投遞身分",
     "identityHint": "系統會把這些通知記在這個 App 名下，生效的是它自己的通知開關。",
-    "identityDegradedHint": "無法使用 Codeg 自己的識別碼，系統改以 {bundleId} 的身分投遞，生效的是那個 App 的通知開關。將 Codeg 安裝到「應用程式」資料夾即可恢復。",
+    "identityDegradedHint": "無法使用 SCode 自己的識別碼，系統改以 {bundleId} 的身分投遞，生效的是那個 App 的通知開關。將 SCode 安裝到「應用程式」資料夾即可恢復。",
     "requestPermission": "允許通知",
     "permissionGrantedToast": "通知已允許。",
     "permissionDeniedToast": "通知被拒絕。請在瀏覽器的網站設定裡重新開啟。",
     "openSystemSettings": "開啟系統設定",
     "openSystemSettingsFailed": "無法開啟系統通知設定。",
     "sendTest": "發送測試通知",
-    "testTitle": "Codeg",
+    "testTitle": "SCode",
     "testBody": "桌面通知已生效。",
     "testSent": "測試通知已發送。",
     "testFailed": "測試通知發送失敗。",
@@ -6272,10 +6272,10 @@
     "hideBody": "隱藏通知內容",
     "hideBodyHint": "用一句通用文案代替智慧體輸出。通知中心會把內容保留在應用程式之外，對話關掉了也還在。標題仍會顯示資料夾名稱，好讓你知道該回到哪個視窗。",
     "eventsTitle": "事件",
-    "eventsHint": "關掉不想被打斷的事件。同一事件在數秒內重複觸發時只通知一次。權限請求包含計畫核准。接入方式用不了、Codeg 問你怎麼繼續時，也算智慧代理提問。",
+    "eventsHint": "關掉不想被打斷的事件。同一事件在數秒內重複觸發時只通知一次。權限請求包含計畫核准。接入方式用不了、SCode 問你怎麼繼續時，也算智慧代理提問。",
     "eventBackgroundTask": "背景任務",
     "eventWorkTask": "待辦任務",
-    "nativeAppNote": "在 Codeg App 裡，提醒以 App 推播通知的形式送到這支手機，這裡不使用瀏覽器通知。"
+    "nativeAppNote": "在 SCode App 裡，提醒以 App 推播通知的形式送到這支手機，這裡不使用瀏覽器通知。"
   },
   "WindowAttentionSettings": {
     "title": "工作列 / Dock 提醒",
@@ -6283,7 +6283,7 @@
     "descriptionWindows": "視窗未取得焦點時，智慧體需要你就讓它的工作列按鈕閃爍。",
     "descriptionLinux": "視窗未取得焦點時，智慧體需要你就把它標記為緊急。實際效果取決於桌面環境。",
     "eventsTitle": "事件",
-    "eventsHintMac": "「短暫」讓圖示跳一下；「直到切回」會一直跳，直到你切回 Codeg。權限請求包含計畫核准。",
+    "eventsHintMac": "「短暫」讓圖示跳一下；「直到切回」會一直跳，直到你切回 SCode。權限請求包含計畫核准。",
     "eventsHintWindows": "「短暫」閃爍幾下後保持醒目；「直到切回」會一直閃爍，直到你切回視窗。權限請求包含計畫核准。",
     "eventsHintLinux": "Linux 只有一種緊急標記，兩檔效果相同：視窗會一直帶著標記，直到你切回。權限請求包含計畫核准。",
     "levelOff": "關閉",
@@ -6298,7 +6298,7 @@
     "preview": "試聽",
     "previewEvent": "試聽「{event}」提示音",
     "onlyWhenUnfocused": "僅在視窗未聚焦時播放",
-    "onlyWhenUnfocusedHint": "正在檢視 Codeg 時保持靜音。",
+    "onlyWhenUnfocusedHint": "正在檢視 SCode 時保持靜音。",
     "eventsTitle": "事件",
     "eventsHint": "為每個事件選擇一種音效，選擇「靜音」則不播放。同一事件在數秒內重複觸發時只播放一次。",
     "toneNone": "靜音",
@@ -7053,7 +7053,7 @@
     "threadCommentLabelSeveral": "任務完成後在每個議題下發評論",
     "threadCommentReplyLabel": "#{number} 的回覆",
     "threadCommentPlaceholder": "留空則只發布交付情況。",
-    "threadCommentHint": "由智慧體起草，公開前請檢查。Codeg 會在後面補一行交付情況；儲存庫設定裡開著落款時還會附上 Codeg 落款。",
+    "threadCommentHint": "由智慧體起草，公開前請檢查。SCode 會在後面補一行交付情況；儲存庫設定裡開著落款時還會附上 SCode 落款。",
     "completeSubmit": "完成",
     "settingsTitle": "任務設定",
     "settingsDescription": "{folder} 中任務的預設配置。",
@@ -8016,8 +8016,8 @@
     "settingsPrDefaultHint": "開啟 PR 或 MR 的處理對話框時預先選取的方式。",
     "settingsWritebackDefault": "預設回寫留言",
     "settingsWritebackDefaultHint": "處理對話框裡那個開關的初始狀態，每個項目仍可單獨調整。",
-    "settingsCommentFooter": "評論末尾附 Codeg 落款",
-    "settingsCommentFooterHint": "在 codeg 發出的每則評論末尾加上「🤖 Generated with Codeg」，並連結到 Codeg 儲存庫。",
+    "settingsCommentFooter": "評論末尾附 SCode 落款",
+    "settingsCommentFooterHint": "在 codeg 發出的每則評論末尾加上「🤖 Generated with SCode」，並連結到 SCode 儲存庫。",
     "settingsPromptsIntro": "常駐提示詞會接在所選情境的內建指令之後、你在處理對話框裡填的補充說明之前，內建指令不需在這裡重複。它只隨任務的第一輪送出；每一輪都要帶的內容請寫在待辦任務設定的提示詞裡。",
     "settingsPromptsLabel": "情境",
     "settingsPromptAll": "所有情境",
@@ -8038,7 +8038,7 @@
     "autoWebhookHint": "儲存庫平台通知有 Issue 或 PR 變更時立即掃描。",
     "autoWebhookUrl": "Payload URL",
     "autoWebhookUrlUnavailable": "桌面版只有在直接存取開啟時才能接收 Webhook——請先在 設定 → 遠端存取 中開啟。",
-    "autoWebhookUrlRelay": "經中繼存取時無法提供程式碼託管平台可以投遞 Webhook 的位址，請在電腦上的 Codeg 中複製。",
+    "autoWebhookUrlRelay": "經中繼存取時無法提供程式碼託管平台可以投遞 Webhook 的位址，請在電腦上的 SCode 中複製。",
     "autoWebhookSecret": "密鑰",
     "autoWebhookSecretPending": "儲存時會自動產生密鑰。",
     "autoWebhookShowSecret": "顯示密鑰",
@@ -8265,11 +8265,11 @@
         "network": "連不上 SRN Harness。",
         "rateLimited": "SRN Harness 要求稍後再試。",
         "server": "SRN Harness 傳回了錯誤（{status}）。",
-        "other": "SRN Harness 傳回的內容這個 Codeg 讀不了。"
+        "other": "SRN Harness 傳回的內容這個 SCode 讀不了。"
       }
     },
     "link": {
-      "discoverOff": "這個 Codeg 已關閉「探索」，所以無法在這裡開啟 {ref}。"
+      "discoverOff": "這個 SCode 已關閉「探索」，所以無法在這裡開啟 {ref}。"
     },
     "discover": {
       "search": {
@@ -8392,7 +8392,7 @@
           "low": "沒有發現需要提醒的地方。",
           "medium": "有些地方值得在安裝前看一看。",
           "high": "等待人工審核。",
-          "unknown": "這個版本的 Codeg 不認得這個風險等級，更新 Codeg 也許能解決。"
+          "unknown": "這個版本的 SCode 不認得這個風險等級，更新 SCode 也許能解決。"
         },
         "reviewed": "已人工審核",
         "notReviewed": "未經人工審核",
@@ -8555,12 +8555,12 @@
         "copyFailed": "無法複製到剪貼簿。",
         "copyErrors": {
           "notFound": "SRN Harness 沒有保存這份定義的副本。",
-          "tooLarge": "定義檔超過了 Codeg 能複製的大小（256 KB）。",
-          "invalidResponse": "定義檔不是 Codeg 能複製的文字。",
-          "invalidRef": "Codeg 無法取得這份定義：它的檔案雜湊無效。",
-          "unsupported": "這個版本的 Codeg 還不能複製定義，更新後即可複製。",
-          "unsupportedRemote": "遠端主機上的 Codeg 還不能複製定義，在那台主機上更新後即可複製。",
-          "unsupportedWeb": "Codeg 伺服器還不能複製定義，更新伺服器後即可複製。"
+          "tooLarge": "定義檔超過了 SCode 能複製的大小（256 KB）。",
+          "invalidResponse": "定義檔不是 SCode 能複製的文字。",
+          "invalidRef": "SCode 無法取得這份定義：它的檔案雜湊無效。",
+          "unsupported": "這個版本的 SCode 還不能複製定義，更新後即可複製。",
+          "unsupportedRemote": "遠端主機上的 SCode 還不能複製定義，在那台主機上更新後即可複製。",
+          "unsupportedWeb": "SCode 伺服器還不能複製定義，更新伺服器後即可複製。"
         }
       },
       "plugin": {
@@ -8653,14 +8653,14 @@
         "notFoundHint": "它可能已被重新命名或移除。清單顯示的是各智能體目前的設定。",
         "rename": "重新命名",
         "remove": "移除…",
-        "notEditable": "在設定了這個服務的智能體中，Codeg 都無法修改它；下方每個智能體都寫明了原因。",
-        "definitionNotEditable": "在持有這份定義的智能體中，Codeg 都無法修改它；下方每個智能體都寫明了原因。",
+        "notEditable": "在設定了這個服務的智能體中，SCode 都無法修改它；下方每個智能體都寫明了原因。",
+        "definitionNotEditable": "在持有這份定義的智能體中，SCode 都無法修改它；下方每個智能體都寫明了原因。",
         "definition": "定義",
         "definitions": "定義",
         "definitionLetter": "定義 {letter}",
         "edit": "編輯",
         "editLetter": "編輯 {letter}",
-        "noDefinition": "沒有哪個智能體的定義是 Codeg 能讀取的。下方每個智能體都寫明了項目的問題。",
+        "noDefinition": "沒有哪個智能體的定義是 SCode 能讀取的。下方每個智能體都寫明了項目的問題。",
         "agents": "智能體",
         "extra": "它自己的欄位，保持原樣：",
         "saving": "正在儲存…",
@@ -8678,7 +8678,7 @@
         "reserved": "內建服務的名稱，僅列出",
         "readOnly": "唯讀",
         "skipped": "在會話中會被略過",
-        "entryUnreadable": "Codeg 無法讀取這個條目"
+        "entryUnreadable": "SCode 無法讀取這個條目"
       },
       "agents": {
         "showAll": "顯示全部智能體（{count, number} 個未安裝）",
@@ -8698,18 +8698,18 @@
           "ok": "可以讀取",
           "missing": "尚未建立，第一次儲存時建立",
           "unreadable": "無法讀取",
-          "readOnly": "Codeg 不修改它",
+          "readOnly": "SCode 不修改它",
           "unknown": "狀態未知（{status}）"
         },
-        "unknownAgent": "這個 Codeg 不認得這個智能體。更新 Codeg 後才能管理它的服務。",
+        "unknownAgent": "這個 SCode 不認得這個智能體。更新 SCode 後才能管理它的服務。",
         "symlink": "這個路徑是一個連結：儲存時寫入它指向的檔案。",
         "commentsLost": "這個檔案裡有註解，儲存會移除它們。",
         "pluginGate": "外掛開關，會隨之一起修改：",
         "sessions": "會話",
         "deliveryFile": "智能體啟動時自行讀取這個檔案。",
-        "deliverySession": "會話開始時，Codeg 會把已啟用的服務傳送給智能體。",
-        "deliveryUnknown": "這個 Codeg 不知道這個智能體如何接收服務。",
-        "capsUnknown": "這個 Codeg 裡還沒有啟動過這個智能體的會話，所以還不知道它的會話會接收哪些遠端服務。",
+        "deliverySession": "會話開始時，SCode 會把已啟用的服務傳送給智能體。",
+        "deliveryUnknown": "這個 SCode 不知道這個智能體如何接收服務。",
+        "capsUnknown": "這個 SCode 裡還沒有啟動過這個智能體的會話，所以還不知道它的會話會接收哪些遠端服務。",
         "capsAll": "它最近一次會話（{when}）會接收 HTTP 和 SSE 服務。",
         "capsSkips": "它最近一次會話（{when}）沒有宣告支援 {transports}：這類服務在它的會話中會被略過。",
         "entries": "服務",
@@ -8722,12 +8722,12 @@
         "legacy": "舊位置",
         "skipped": "在會話中會被略過",
         "builtIn": "<code>codeg-mcp</code>（內建）",
-        "builtInNote": "Codeg 自己的協作服務。它不在這個檔案裡，請在 設定 › 協作 中開啟或關閉。",
+        "builtInNote": "SCode 自己的協作服務。它不在這個檔案裡，請在 設定 › 協作 中開啟或關閉。",
         "openCollaboration": "開啟設定"
       },
       "blocks": {
-        "unknownAgent": "這個 Codeg 不認得這個智能體；更新 Codeg 後才能管理它。",
-        "listedOnly": "Codeg 只列出這個智能體的服務，不修改它的檔案。"
+        "unknownAgent": "這個 SCode 不認得這個智能體；更新 SCode 後才能管理它。",
+        "listedOnly": "SCode 只列出這個智能體的服務，不修改它的檔案。"
       },
       "secrets": {
         "show": "顯示 {name}",
@@ -8742,7 +8742,7 @@
         "copyCommand": "複製命令"
       },
       "rowResult": {
-        "unsupported": "沒有儲存：這個 Codeg 版本太舊，請先更新。",
+        "unsupported": "沒有儲存：這個 SCode 版本太舊，請先更新。",
         "failed": "沒有儲存。",
         "changedElsewhere": "沒有儲存：讀取之後檔案被修改過了。現在顯示的是它目前的樣子；如果仍然需要，請再切換一次。",
         "busy": "沒有儲存：另一次儲存正在進行。",
@@ -8758,7 +8758,7 @@
         "manage": "管理智能體",
         "uninstall": "解除安裝…",
         "changedNote": "在這裡改過的項目，更新時會被取代；解除安裝時會保留，除非你在解除安裝時勾選它。",
-        "catalogOff": "更新它、把它加到更多智能體，都要詢問 SRN Harness，而這個 Codeg 已關閉 SRN Harness。解除安裝仍然可用。",
+        "catalogOff": "更新它、把它加到更多智能體，都要詢問 SRN Harness，而這個 SCode 已關閉 SRN Harness。解除安裝仍然可用。",
         "states": {
           "asInstalled": "與安裝時一致",
           "changedLocally": "本機改過",
@@ -8782,8 +8782,8 @@
         "createsFile": "新檔案",
         "pluginGate": "外掛開關",
         "backupCopy": "儲存前的副本在這裡：",
-        "unsupported": "這個 Codeg 版本太舊，無法執行這個操作。請先更新。",
-        "failed": "請求沒有送達 Codeg。",
+        "unsupported": "這個 SCode 版本太舊，無法執行這個操作。請先更新。",
+        "failed": "請求沒有送達 SCode。",
         "checking": "正在檢查將要寫入的內容…",
         "reread": "讀取之後有檔案被修改過。以下是現在會寫入的內容。",
         "ready": "以下是將要寫入的內容。確認之前不會儲存任何東西。",
@@ -8793,7 +8793,7 @@
         "saved": "已儲存。",
         "busySave": "另一次儲存正在進行，所以什麼都沒有寫入。請重試。",
         "writeFailed": "儲存中途失敗。已經寫入的檔案盡可能還原了；每個智能體都寫明了它的情況。",
-        "unknownOutcome": "這個 Codeg 無法判斷是否儲存成功。請重新讀取設定確認。",
+        "unknownOutcome": "這個 SCode 無法判斷是否儲存成功。請重新讀取設定確認。",
         "notSaved": "什麼都沒有儲存。每個智能體都寫明了原因。"
       },
       "status": {
@@ -8827,7 +8827,7 @@
         "willReplace": "現有的定義不同，將被取代",
         "staysOff": "保持停用",
         "commentsLost": "儲存會移除檔案中的註解",
-        "entryReadOnly": "已有同名項目，Codeg 不修改它"
+        "entryReadOnly": "已有同名項目，SCode 不修改它"
       },
       "dialog": {
         "close": "關閉",
@@ -8855,7 +8855,7 @@
         "name": "名稱",
         "keyRule": "字母、數字、- 和 _，最多 64 個字元：Claude Code 等智能體會用它組成工具名稱。",
         "keyEmpty": "請為服務取個名稱。",
-        "keyReserved": "<code>codeg-mcp</code> 是 Codeg 內建服務的名稱，請換一個。",
+        "keyReserved": "<code>codeg-mcp</code> 是 SCode 內建服務的名稱，請換一個。",
         "keyInvalid": "只能使用字母、數字、- 和 _，最多 64 個字元。",
         "renameElsewhere": "要修改名稱，請在服務詳情中使用「重新命名」。",
         "viewLabel": "編輯方式",
@@ -8892,7 +8892,7 @@
         "url": "網址",
         "urlRequired": "請輸入服務的網址。",
         "urlInsecure": "這個網址不是 HTTPS，傳給它的內容（包括請求標頭）都以未加密的方式傳輸。如果服務就在智能體所在的電腦上，這沒有問題。",
-        "urlUnreadable": "這看起來不像 Codeg 能辨識的網址。儲存前請檢查一下。",
+        "urlUnreadable": "這看起來不像 SCode 能辨識的網址。儲存前請檢查一下。",
         "applyTo": "套用到",
         "applyToCreate": "預設勾選：已安裝、並支援這種傳輸方式的智能體。",
         "applyToEdit": "預設勾選：目前使用這份定義的智能體。",
@@ -8927,7 +8927,7 @@
         "title": "移除 <code>{key}</code>",
         "intro": "從下方勾選的每個智能體的設定檔中刪除這個服務的項目。",
         "from": "從這些智能體移除",
-        "readOnly": "Codeg 無法修改這個項目",
+        "readOnly": "SCode 無法修改這個項目",
         "others": "沒有勾選的智能體會保留它。"
       },
       "rename": {
@@ -8936,7 +8936,7 @@
         "newName": "新名稱",
         "taken": "{agents} 中已經有名為 <code>{name}</code> 的服務。",
         "renamedIn": "將重新命名的智能體：{agents}",
-        "keptIn": "保留舊名稱：{agents}（Codeg 無法在那裡修改）。",
+        "keptIn": "保留舊名稱：{agents}（SCode 無法在那裡修改）。",
         "mergesWith": "{agents} 中也有名為 <code>{name}</code> 的服務；重新命名之後兩者會列在同一個名稱下。"
       },
       "confirm": {
@@ -8956,7 +8956,7 @@
       },
       "paste": {
         "title": "貼上設定",
-        "description": "Codeg 會辨識其中的服務；由你決定新增哪些、新增到哪裡。",
+        "description": "SCode 會辨識其中的服務；由你決定新增哪些、新增到哪裡。",
         "textLabel": "設定",
         "textHint": "README 或其他智能體檔案中的 <code>mcpServers</code> 片段、單一服務的項目，或 Codex 的 <code>mcp_servers</code> 表格。",
         "read": "辨識",
@@ -8975,15 +8975,15 @@
         "addTo": "新增到",
         "getsServers": "{count, plural, =0 {一個都不會新增} other {新增 # 個服務}}",
         "secretsPlain": "這些服務中的金鑰會以明文寫入每個勾選的智能體的設定檔。",
-        "unsupported": "這個 Codeg 版本太舊，無法辨識貼上的設定。請先更新。",
+        "unsupported": "這個 SCode 版本太舊，無法辨識貼上的設定。請先更新。",
         "failed": "無法辨識這段文字。"
       },
       "errors": {
-        "unsupported": "這個 Codeg 的版本太舊，無法使用 MCP 分區。請先更新，再在這裡管理 MCP 服務。",
-        "unsupportedRemote": "遠端主機上的 Codeg 版本太舊，無法使用 MCP 分區。請在那台主機上更新後，再管理 MCP 服務。",
-        "unsupportedWeb": "Codeg 伺服器的版本太舊，無法使用 MCP 分區。請先更新伺服器，再管理 MCP 服務。",
+        "unsupported": "這個 SCode 的版本太舊，無法使用 MCP 分區。請先更新，再在這裡管理 MCP 服務。",
+        "unsupportedRemote": "遠端主機上的 SCode 版本太舊，無法使用 MCP 分區。請在那台主機上更新後，再管理 MCP 服務。",
+        "unsupportedWeb": "SCode 伺服器的版本太舊，無法使用 MCP 分區。請先更新伺服器，再管理 MCP 服務。",
         "loadFailed": "無法讀取智能體的設定。",
-        "invalidResponse": "無法讀取這個 Codeg 傳回的結果。更新 Codeg 也許能解決。",
+        "invalidResponse": "無法讀取這個 SCode 傳回的結果。更新 SCode 也許能解決。",
         "refreshFailed": "無法重新讀取設定；以下是之前讀取的內容。",
         "retry": "重試"
       },
@@ -8993,22 +8993,22 @@
         "failed": "{agent} 中的 {key} 沒有變更。"
       },
       "issues": {
-        "io_permission_denied": "Codeg 沒有權限讀取這個檔案。",
+        "io_permission_denied": "SCode 沒有權限讀取這個檔案。",
         "io_error": "無法讀取這個檔案。",
         "not_utf8": "這個檔案不是 UTF-8 文字。",
         "invalid_json": "這個檔案不是有效的 JSON。",
         "invalid_toml": "這個檔案不是有效的 TOML。",
         "invalid_yaml": "這個檔案不是有效的 YAML。",
         "root_not_object": "這個檔案的最上層不是一個物件。",
-        "duplicate_key_file": "<code>{key}</code> 在這個檔案中出現了兩次，Codeg 無法判斷智能體使用的是哪一個。請手動修正這個檔案。",
-        "duplicate_key_related": "<code>{key}</code> 在 <code>{path}</code> 中出現了兩次，Codeg 無法判斷哪一個有效。請手動修正那個檔案。",
-        "container_invalid": "這個檔案中的 <code>{key}</code> 不是服務清單，所以 Codeg 不修改這個檔案。",
-        "managed_by_agent": "這個檔案由智能體自行管理；Codeg 只列出它的服務。",
+        "duplicate_key_file": "<code>{key}</code> 在這個檔案中出現了兩次，SCode 無法判斷智能體使用的是哪一個。請手動修正這個檔案。",
+        "duplicate_key_related": "<code>{key}</code> 在 <code>{path}</code> 中出現了兩次，SCode 無法判斷哪一個有效。請手動修正那個檔案。",
+        "container_invalid": "這個檔案中的 <code>{key}</code> 不是服務清單，所以 SCode 不修改這個檔案。",
+        "managed_by_agent": "這個檔案由智能體自行管理；SCode 只列出它的服務。",
         "file_not_writable": "這個檔案是唯讀的。",
         "related_file_unreadable": "<code>{path}</code> 需要一起修改，但它無法讀取或修改。",
         "entry_not_an_object": "這個項目不是一個物件。",
         "missing_command_or_url": "這個項目既沒有指令也沒有網址。",
-        "unsupported_type": "它的類型 <code>{word}</code> 不是 Codeg 認得的。",
+        "unsupported_type": "它的類型 <code>{word}</code> 不是 SCode 認得的。",
         "command_and_url": "這個項目同時有指令和網址。",
         "invalid_command": "指令缺失、為空或不是文字。",
         "invalid_url": "網址缺失或為空。",
@@ -9019,16 +9019,16 @@
         "unsupported_transport": "這個智能體無法執行 {transport} 服務，所以不使用這個項目。",
         "rejected_by_agent": "智能體不接受這種形式的項目。",
         "legacy_location": "它位於智能體舊版本存放服務的位置；編輯時會移到目前的位置。",
-        "reserved_key": "<code>codeg-mcp</code> 是 Codeg 內建服務的名稱。使用這個名稱的項目只會列出，不會傳給任何會話。",
-        "duplicate_key_entry": "這個名稱在檔案中出現了兩次。在手動修正檔案之前，Codeg 不會修改它。",
-        "duplicate_key_field": "<code>{field}</code> 在這個項目中出現了兩次。在手動修正檔案之前，Codeg 不會修改它。",
-        "agent_read_only": "Codeg 只列出這個智能體的服務，不修改它的檔案。",
+        "reserved_key": "<code>codeg-mcp</code> 是 SCode 內建服務的名稱。使用這個名稱的項目只會列出，不會傳給任何會話。",
+        "duplicate_key_entry": "這個名稱在檔案中出現了兩次。在手動修正檔案之前，SCode 不會修改它。",
+        "duplicate_key_field": "<code>{field}</code> 在這個項目中出現了兩次。在手動修正檔案之前，SCode 不會修改它。",
+        "agent_read_only": "SCode 只列出這個智能體的服務，不修改它的檔案。",
         "file_read_only": "這個檔案是唯讀的。",
-        "basis_required": "Codeg 儲存之前沒有讀取過這個檔案。",
-        "basis_mismatch": "Codeg 讀取之後，這個檔案被修改過了。",
+        "basis_required": "SCode 儲存之前沒有讀取過這個檔案。",
+        "basis_mismatch": "SCode 讀取之後，這個檔案被修改過了。",
         "key_invalid": "這個名稱含有新服務名稱不能使用的字元。",
         "key_invalid_rename": "新名稱含有服務名稱不能使用的字元。",
-        "key_reserved": "<code>codeg-mcp</code> 保留給 Codeg 的內建服務。",
+        "key_reserved": "<code>codeg-mcp</code> 保留給 SCode 的內建服務。",
         "key_exists": "這裡已經有名為 <code>{name}</code> 的服務了。",
         "key_structural": "在這個檔案中，<code>mcpServers</code> 不能用作服務名稱。",
         "entry_not_found": "這個檔案中沒有這個服務。",
@@ -9040,22 +9040,22 @@
         "env_name_required": "有一個環境變數沒有名稱。",
         "header_name_required": "有一個請求標頭沒有名稱。",
         "disable_unsupported": "這個智能體沒有停用服務的設定。",
-        "edit_failed": "Codeg 無法直接修改這個檔案。",
+        "edit_failed": "SCode 無法直接修改這個檔案。",
         "lock_busy": "另一次儲存佔用智能體設定的鎖太久了。",
         "lock_held": "上一次未完成的儲存留下的鎖檔擋住了這次儲存：<code>{path}</code>。",
         "codex_lock_busy": "Codex 的設定正被另一次修改佔用。",
         "codex_lock_held": "一次未完成的 Codex 設定修改留下的鎖檔擋住了這次儲存。",
         "codex_repair_needed": "一次中斷的 Codex 設定修改需要先修復。",
-        "backup_failed": "Codeg 無法在寫入前保留這個檔案的副本，所以沒有寫入。",
+        "backup_failed": "SCode 無法在寫入前保留這個檔案的副本，所以沒有寫入。",
         "write_failed": "寫入檔案失敗。",
-        "changed_after_write": "Codeg 寫入之後，有其他程式修改了 <code>{file}</code>，所以保留了它目前的樣子。",
-        "restore_failed": "Codeg 無法把 <code>{file}</code> 還原。",
+        "changed_after_write": "SCode 寫入之後，有其他程式修改了 <code>{file}</code>，所以保留了它目前的樣子。",
+        "restore_failed": "SCode 無法把 <code>{file}</code> 還原。",
         "outside_mcp_servers": "這次修改會涉及 Codex 的 MCP 服務以外的內容，所以被拒絕了。",
         "yaml_comments_lost": "儲存會移除這個檔案中的註解。",
         "fields_dropped": "只有另一類服務才使用的欄位已被移除：<code>{fields}</code>。",
         "snippet_empty": "沒有可以辨識的內容。",
-        "snippet_unrecognized": "Codeg 在這段文字中沒有找到 MCP 服務。",
-        "unknown": "這個 Codeg 不認得的問題：<code>{name}</code>。"
+        "snippet_unrecognized": "SCode 在這段文字中沒有找到 MCP 服務。",
+        "unknown": "這個 SCode 不認得的問題：<code>{name}</code>。"
       },
       "local": {
         "suggestedChromeNote": "把表單填成 Google 官方的 chrome-devtools-mcp——registry 裡有同名的仿冒套件，這裡釘死的是真的那個。它驅動的是另一個 Chrome，codeg 管不到：你會拿到內建瀏覽器工具沒有的網路與效能資料，也拿不到它們的那套防護——沒有按分頁分享、沒有活動列、沒有逐段程式碼確認。<code>npx</code> 會在第一次執行時從 npm 下載這個套件。"
@@ -9141,7 +9141,7 @@
       },
       "options": {
         "title": "執行方式",
-        "package": "由 Codeg 啟動的套件",
+        "package": "由 SCode 啟動的套件",
         "remote": "託管的服務",
         "notSelectable": "無法使用",
         "run": "將執行的內容",
@@ -9174,7 +9174,7 @@
         "disagree": "已安裝它的智能體在這一項上的值不一致（{agents}）。輸入要保留的值，或採用其中一個。",
         "useValue": "使用 {agent} 的值",
         "disagreeSettled": "各智能體在這一項上的值不一致；這裡是你設定的值。",
-        "lost": "Codeg 無法讀回 {agents} 原本在這裡的值。如果仍然需要，請重新輸入。"
+        "lost": "SCode 無法讀回 {agents} 原本在這裡的值。如果仍然需要，請重新輸入。"
       },
       "key": {
         "title": "名稱",
@@ -9193,8 +9193,8 @@
         "hasOther": "已有名為 <code>{key}</code> 的服務（{owner}）：在下方勾選即可取代",
         "newer": "已有來自 SRN Harness 的較新版本（{version}）",
         "unreadable": "它的設定檔無法讀取。",
-        "readOnly": "Codeg 不修改這個智能體的檔案。",
-        "notWritten": "Codeg 只列出這個智能體的服務。",
+        "readOnly": "SCode 不修改這個智能體的檔案。",
+        "notWritten": "SCode 只列出這個智能體的服務。",
         "holdsName": "已有名為 <code>{key}</code> 的服務（{owner}）",
         "owner": {
           "this_item": "來自這個項目",
@@ -9211,10 +9211,10 @@
         "ownerThisChanged": "從這個項目安裝，之後在這裡改過：這些變更會遺失",
         "ownerOther": "從另一個 SRN Harness 項目安裝：<code>{ref}</code>",
         "ownerElsewhere": "不是來自 SRN Harness：手動加入，或由其他程式加入",
-        "ownerUnknown": "Codeg 無法判斷它的來源",
+        "ownerUnknown": "SCode 無法判斷它的來源",
         "off": "在那裡已停用",
         "overwrites": "將被取代的內容：",
-        "undescribed": "Codeg 無法讀取這個項目。"
+        "undescribed": "SCode 無法讀取這個項目。"
       },
       "missing": {
         "title": "安裝之前，還需要：",
@@ -9231,10 +9231,10 @@
       },
       "notices": {
         "changedElsewhere": "開啟之後，有智能體的設定被修改過。以下是現在會寫入的內容；請檢查後再次確認。",
-        "refused": "Codeg 沒有安裝它，也沒有寫入任何內容：",
-        "unsupported": "這個 Codeg 版本太舊，無法從 SRN Harness 安裝。請先更新。",
-        "unsupportedRemote": "遠端主機上的 Codeg 版本太舊，無法從 SRN Harness 安裝。請在那台主機上更新。",
-        "unsupportedWeb": "Codeg 伺服器的版本太舊，無法從 SRN Harness 安裝。請先更新伺服器。"
+        "refused": "SCode 沒有安裝它，也沒有寫入任何內容：",
+        "unsupported": "這個 SCode 版本太舊，無法從 SRN Harness 安裝。請先更新。",
+        "unsupportedRemote": "遠端主機上的 SCode 版本太舊，無法從 SRN Harness 安裝。請在那台主機上更新。",
+        "unsupportedWeb": "SCode 伺服器的版本太舊，無法從 SRN Harness 安裝。請先更新伺服器。"
       },
       "changes": {
         "title": "開啟之後，SRN Harness 對這個版本的說法有了變化",
@@ -9257,7 +9257,7 @@
         "install_script_added": "<code>{identifier}</code> 現在安裝時會執行指令碼。",
         "install_script_removed": "<code>{identifier}</code> 安裝時不再執行指令碼。",
         "state_changed": "這個版本的其他情況有了變化。下方顯示的是它現在的狀態。",
-        "unknown": "有這個 Codeg 無法辨識的內容發生了變化（<code>{name}</code>）。"
+        "unknown": "有這個 SCode 無法辨識的內容發生了變化（<code>{name}</code>）。"
       },
       "status": {
         "ok": "可用",
@@ -9300,13 +9300,13 @@
         "item_unavailable_removed": "SRN Harness 已下架這個項目。",
         "revision_unavailable": "SRN Harness 上沒有這個項目的修訂版 {revision}。",
         "version_blocked": "SRN Harness 封鎖了這個版本。",
-        "version_status_unknown": "SRN Harness 給這個版本的狀態是這個 Codeg 不認得的，所以沒有安裝。更新 Codeg 也許能解決。",
+        "version_status_unknown": "SRN Harness 給這個版本的狀態是這個 SCode 不認得的，所以沒有安裝。更新 SCode 也許能解決。",
         "snapshot_incomplete": "SRN Harness 的回覆缺少這個版本的{field}，而安裝需要它。",
-        "nothing_to_install": "這個項目裡沒有 Codeg 能安裝的內容：沒有可執行的套件，也沒有可連線的網址。",
+        "nothing_to_install": "這個項目裡沒有 SCode 能安裝的內容：沒有可執行的套件，也沒有可連線的網址。",
         "server_unreadable": "無法讀取服務的定義（server.json）。",
-        "record_unreadable": "無法讀取 Codeg 從 SRN Harness 安裝內容的紀錄。為了保持這份紀錄完整，什麼都沒有安裝。",
+        "record_unreadable": "無法讀取 SCode 從 SRN Harness 安裝內容的紀錄。為了保持這份紀錄完整，什麼都沒有安裝。",
         "registry_unsupported": "不執行來自 <code>{registry}</code> 的套件：只執行 npm 和 PyPI 的套件。",
-        "runtime_unsupported": "這個套件要求用 <code>{runtime}</code> 啟動，而 Codeg 執行 <code>{registry}</code> 的套件時不用它。",
+        "runtime_unsupported": "這個套件要求用 <code>{runtime}</code> 啟動，而 SCode 執行 <code>{registry}</code> 的套件時不用它。",
         "identifier_has_version": "套件名稱 <code>{identifier}</code> 自帶版本，所以無法套用 SRN Harness 核對過的版本。",
         "runtime_arguments_unsupported": "<code>{identifier}</code> 為執行它的程式聲明了選項（<code>{argument}</code>）。這些選項可能讓它執行的不是核對過的套件，所以不提供這種方式。",
         "runner_environment_unsupported": "這個套件設定了 <code>{name}</code>，會改變執行它的程式的行為，所以不提供這種方式。",
@@ -9314,7 +9314,7 @@
         "package_version_inexact": "SRN Harness 提供的 <code>{identifier}</code> 版本不是一個確切的版本（{version}）。",
         "package_version_inexact_none": "SRN Harness 沒有 <code>{identifier}</code> 的確切版本。",
         "package_missing": "<code>{identifier}@{version}</code> 不在它的登錄庫裡。",
-        "package_verification_unknown": "SRN Harness 核對 <code>{identifier}@{version}</code> 的方式是這個 Codeg 不認得的，所以不使用它。",
+        "package_verification_unknown": "SRN Harness 核對 <code>{identifier}@{version}</code> 的方式是這個 SCode 不認得的，所以不使用它。",
         "remote_not_public": "這個網址不是公開的 HTTPS 網址。",
         "remote_not_public_host": "這個網址不是公開的 HTTPS 網址（<code>{host}</code>）。",
         "secret_in_query": "金鑰 <code>{name}</code> 只能放在網址裡傳送，所以不提供這種方式。",
@@ -9323,18 +9323,18 @@
         "secret_not_sent": "略過了選填金鑰 <code>{name}</code>：它只能放在網址裡傳送。",
         "yanked": "作者已撤回這個版本。",
         "key_invalid": "<code>{key}</code> 不能當作服務名稱。請使用字母、數字、- 和 _，最多 64 個字元。",
-        "key_reserved": "<code>{key}</code> 是 Codeg 內建服務的名稱。",
+        "key_reserved": "<code>{key}</code> 是 SCode 內建服務的名稱。",
         "no_targets": "沒有勾選任何智能體。",
         "replace_not_target": "{agent} 標示為要取代，但沒有勾選。",
-        "basis_required": "Codeg 之前沒有讀取 {agent} 的設定檔。請重新檢查。",
+        "basis_required": "SCode 之前沒有讀取 {agent} 的設定檔。請重新檢查。",
         "option_not_found": "這個版本沒有這種執行方式（<code>{option}</code>）。",
         "parameter_required": "<code>{name}</code> 為必填。",
         "replace_required": "{agent} 裡已經有名為 <code>{key}</code> 的服務。請勾選取代它，或取消勾選 {agent}。",
         "yanked_not_accepted": "作者已撤回這個版本：請確認仍要安裝。",
         "installed_under_other_key": "它已經以 <code>{key}</code> 這個名稱安裝。請用這個名稱更新，或先解除安裝。",
-        "conversion_failed": "Codeg 無法根據這個版本產生服務的定義。",
+        "conversion_failed": "SCode 無法根據這個版本產生服務的定義。",
         "not_installed": "沒有紀錄顯示這個項目安裝過任何內容。",
-        "unknown": "有這個 Codeg 無法辨識的原因阻止了它（<code>{name}</code>）。"
+        "unknown": "有這個 SCode 無法辨識的原因阻止了它（<code>{name}</code>）。"
       },
       "outcome": {
         "done": {
@@ -9346,19 +9346,19 @@
         "busy": "另一項對智能體檔案的修改正在進行，所以什麼都沒有寫入。請重試。",
         "invalid": "什麼都沒有寫入：有些智能體無法接受它。每個智能體都寫明了原因。",
         "writeFailed": "寫入中途失敗。已經寫入的檔案盡可能還原了；每個智能體都寫明了它的情況。",
-        "unknown": "這個 Codeg 無法判斷安裝結果。MCP 分區會顯示各智能體現在的設定。"
+        "unknown": "這個 SCode 無法判斷安裝結果。MCP 分區會顯示各智能體現在的設定。"
       },
       "record": {
-        "failed": "服務已經寫入，但 Codeg 無法把它們記錄為來自 SRN Harness，所以它們沒有 SRN Harness 標示。",
-        "uninstallFailed": "服務已經移除，但 Codeg 無法更新關於它們的紀錄。下次讀取安裝狀況時，它會補上。",
+        "failed": "服務已經寫入，但 SCode 無法把它們記錄為來自 SRN Harness，所以它們沒有 SRN Harness 標示。",
+        "uninstallFailed": "服務已經移除，但 SCode 無法更新關於它們的紀錄。下次讀取安裝狀況時，它會補上。",
         "record_unreadable": "無法讀取這份紀錄。",
         "record_write_failed": "無法寫入這份紀錄。",
         "record_conflict": "這份紀錄被意外修改了。",
-        "unknown": "Codeg 沒有說明原因。"
+        "unknown": "SCode 沒有說明原因。"
       },
       "uninstall": {
         "title": "解除安裝 <code>{key}</code>",
-        "description": "只從你勾選的智能體中移除。Codeg 會先檢查每個智能體的檔案。",
+        "description": "只從你勾選的智能體中移除。SCode 會先檢查每個智能體的檔案。",
         "from": "從這些智能體移除",
         "checking": "正在檢查每個智能體的檔案…",
         "uninstalling": "正在解除安裝…",
@@ -9366,18 +9366,18 @@
         "removeChanged": "仍然移除，連同在這裡做的變更",
         "nothing": "什麼都不會改變。請勾選一個智能體，或允許移除在這裡改過的項目。",
         "done": "已解除安裝。",
-        "refused": "Codeg 沒有解除安裝它：",
+        "refused": "SCode 沒有解除安裝它：",
         "changedElsewhere": "檢查之後，有智能體的檔案被修改過。以下是現在解除安裝會做的事。",
         "blocked": "現在無法從其中一些智能體中移除它。每個智能體都寫明了原因。",
         "busy": "另一項對智能體檔案的修改正在進行，所以什麼都沒有移除。請重試。",
         "invalid": "什麼都沒有移除：有些智能體無法修改。每個智能體都寫明了原因。",
         "writeFailed": "移除中途失敗。已經寫入的檔案盡可能還原了；每個智能體都寫明了它的情況。",
-        "unknown": "這個 Codeg 無法判斷解除安裝的結果。MCP 分區會顯示各智能體現在的設定。",
+        "unknown": "這個 SCode 無法判斷解除安裝的結果。MCP 分區會顯示各智能體現在的設定。",
         "actions": {
           "remove": "將被移除",
           "keep_changed": "保留，除非在下方勾選它",
           "keep_unknown": "保留，並仍在紀錄中",
-          "forget": "已經不在了；Codeg 只刪除紀錄",
+          "forget": "已經不在了；SCode 只刪除紀錄",
           "not_requested": "未勾選，保持原樣",
           "unknown": "未知"
         }
@@ -9394,7 +9394,7 @@
       "listSeparator": "、",
       "views": {
         "label": "檢視",
-        "managed": "Codeg 管理的",
+        "managed": "SCode 管理的",
         "agent": "依智能體"
       },
       "search": {
@@ -9415,26 +9415,26 @@
       "add": {
         "label": "新增",
         "newCustom": "新增自訂技能",
-        "newCustomHint": "在 Codeg 的儲存庫裡寫一個 SKILL.md，之後可為任何智能體啟用。",
+        "newCustomHint": "在 SCode 的儲存庫裡寫一個 SKILL.md，之後可為任何智能體啟用。",
         "newForAgent": "為 {agent} 新增技能",
         "newForAgentHint": "在這個智能體自己的資料夾裡寫一個 SKILL.md。",
         "newForAgentCustomHint": "{agent} 沒有自己的技能資料夾：將作為自訂技能建立，並為 {agent} 啟用。",
         "import": "匯入資料夾",
-        "importHint": "含 SKILL.md 的資料夾，複製進 Codeg 的儲存庫，成為自訂技能。",
+        "importHint": "含 SKILL.md 的資料夾，複製進 SCode 的儲存庫，成為自訂技能。",
         "importTitle": "選擇要匯入的技能資料夾",
         "importFailed": "資料夾沒有匯入。",
         "harness": "從 SRN Harness 探索",
         "harnessHint": "瀏覽 SRN Harness 上的技能。"
       },
       "list": {
-        "label": "Codeg 管理的技能",
-        "none": "Codeg 還沒有管理你的任何技能。",
-        "noneHint": "可以新增自訂技能、匯入資料夾，或在「依智能體」檢視裡把智能體內建的技能移入 Codeg。",
+        "label": "SCode 管理的技能",
+        "none": "SCode 還沒有管理你的任何技能。",
+        "noneHint": "可以新增自訂技能、匯入資料夾，或在「依智能體」檢視裡把智能體內建的技能移入 SCode。",
         "noMatch": "沒有符合的技能。",
         "clearFilters": "清除搜尋和篩選",
         "deleteTicked": "刪除…",
         "orphans": "指向已刪除技能的失效連結",
-        "problems": "Codeg 在技能存放區中發現了需要留意的地方",
+        "problems": "SCode 在技能存放區中發現了需要留意的地方",
         "pluginSkills": "外掛的技能"
       },
       "marks": {
@@ -9480,7 +9480,7 @@
         "off": "未啟用",
         "blocked": "被同名的資料夾佔用",
         "elsewhere": "被指向別處的同名連結佔用",
-        "broken": "名稱被 Codeg 建立的失效連結佔用",
+        "broken": "名稱被 SCode 建立的失效連結佔用",
         "brokenOther": "被同名的失效連結佔用",
         "unknown": "未知狀態（{state}）"
       },
@@ -9510,15 +9510,15 @@
       },
       "issues": {
         "lock_busy": "另一項技能變更正在進行，所以什麼都沒做。請再試一次。",
-        "lock_held": "有一個遺留的鎖定檔擋著。如果沒有其他 Codeg 在執行，請刪除它。",
+        "lock_held": "有一個遺留的鎖定檔擋著。如果沒有其他 SCode 在執行，請刪除它。",
         "io_error": "有檔案或資料夾無法讀取、建立或移動。",
         "skill_invalid": "技能不能使用這個名稱。",
-        "skill_not_found": "Codeg 的儲存庫裡沒有這個名稱的技能。",
-        "agent_unsupported": "Codeg 不知道這個智能體的技能資料夾。",
+        "skill_not_found": "SCode 的儲存庫裡沒有這個名稱的技能。",
+        "agent_unsupported": "SCode 不知道這個智能體的技能資料夾。",
         "name_taken": "已有別的技能在使用這個名稱。",
         "id_taken": "已經有一個同名的技能。",
-        "id_reserved": "這個名稱屬於 Codeg 的某個技能包。",
-        "id_reserved_harness": "此技能由 SRN Harness 安裝，Codeg 會保持其原樣。如需修改，請複製為自訂技能。",
+        "id_reserved": "這個名稱屬於 SCode 的某個技能包。",
+        "id_reserved_harness": "此技能由 SRN Harness 安裝，SCode 會保持其原樣。如需修改，請複製為自訂技能。",
         "target_occupied": "有同名的資料夾或檔案擋著。",
         "target_linked_elsewhere": "有指向別處的同名連結擋著。",
         "target_broken": "有同名的失效連結擋著。請先修復或刪除它。",
@@ -9532,50 +9532,50 @@
         "link_failed": "既無法建立連結，也無法複製。",
         "copy_failed": "無法複製或核對副本。",
         "remove_failed": "有內容無法刪除。",
-        "record_write_failed": "無法寫入 Codeg 的連結紀錄，所以一切都已還原。",
+        "record_write_failed": "無法寫入 SCode 的連結紀錄，所以一切都已還原。",
         "rollback_failed": "在這裡還原失敗。",
-        "kept": "沒有刪除任何內容。以下內容留在原處（Codeg 下次啟動時會放回暫存的原件）：",
+        "kept": "沒有刪除任何內容。以下內容留在原處（SCode 下次啟動時會放回暫存的原件）：",
         "path_outside_agent_dirs": "它不在任何智能體的技能資料夾裡。",
-        "not_codeg_link": "這個失效連結不是 Codeg 建立的。",
+        "not_codeg_link": "這個失效連結不是 SCode 建立的。",
         "not_broken": "這個連結現在是好的。",
         "not_found": "那裡已經沒有東西了。",
         "already_visible": "該代理已能看到此技能，位於：",
         "shared_directory": "連結會放進共用資料夾，{agents} 也會讀取它。",
         "disabled_together": "{agents} 讀取同一個資料夾，所以也會失去它。",
-        "copied": "無法建立連結，所以 Codeg 複製了一份。它不會自動同步。",
+        "copied": "無法建立連結，所以 SCode 複製了一份。它不會自動同步。",
         "copy_modified_kept": "在智能體那邊改過的副本維持原樣。",
         "name_also_elsewhere": "智能體讀取的另一個資料夾裡還有同名的東西。",
         "no_copy": "沒有可以更新的副本。",
-        "store_link_read_only": "這是 Codeg 的技能，從儲存庫連結到這裡。要修改，請先複製為自訂技能。",
+        "store_link_read_only": "這是 SCode 的技能，從儲存庫連結到這裡。要修改，請先複製為自訂技能。",
         "read_only_skill": "這項技能是智能體內建的，不能修改。",
         "not_own_skill": "這是一個連結，不是智能體自己的技能。",
         "verify_failed": "副本與原件不一致，所以什麼都沒有移動。",
         "invalid_source": "它既不是含 SKILL.md 的資料夾，也不是 .md 檔案。",
         "backup_not_found": "那個備份已經不在了。",
         "backup_linked": "仍有智能體透過連結在使用這個備份：{agents}。",
-        "manifest_unreadable": "無法讀取 Codeg 的某個技能紀錄。",
-        "ownership_unresolved": "Codeg 無法讀取「{pack}」技能包的記錄，因此無法判斷這個資料夾是否屬於該包。它原樣保留了這個資料夾，作為你的自訂技能：可以保留，也可以刪除它以取得技能包裡的版本。",
+        "manifest_unreadable": "無法讀取 SCode 的某個技能紀錄。",
+        "ownership_unresolved": "SCode 無法讀取「{pack}」技能包的記錄，因此無法判斷這個資料夾是否屬於該包。它原樣保留了這個資料夾，作為你的自訂技能：可以保留，也可以刪除它以取得技能包裡的版本。",
         "officecli_not_installed": "OfficeCLI 沒有安裝。",
         "command_failed": "OfficeCLI 無法寫出某項技能。",
-        "unknown": "這個 Codeg 回報了 <code>{name}</code>，這個頁面不認得它。"
+        "unknown": "這個 SCode 回報了 <code>{name}</code>，這個頁面不認得它。"
       },
       "errors": {
-        "unsupported": "這個 Codeg 的版本太舊，無法使用技能分區。請先更新，再在這裡管理技能。",
-        "unsupportedRemote": "遠端主機上的 Codeg 版本太舊，無法使用技能分區。請在那台主機上更新後，再管理它的技能。",
-        "unsupportedWeb": "Codeg 伺服器的版本太舊，無法使用技能分區。請先更新伺服器，再管理它的技能。",
+        "unsupported": "這個 SCode 的版本太舊，無法使用技能分區。請先更新，再在這裡管理技能。",
+        "unsupportedRemote": "遠端主機上的 SCode 版本太舊，無法使用技能分區。請在那台主機上更新後，再管理它的技能。",
+        "unsupportedWeb": "SCode 伺服器的版本太舊，無法使用技能分區。請先更新伺服器，再管理它的技能。",
         "loadFailed": "無法讀取技能。",
-        "invalidResponse": "無法讀取這個 Codeg 傳回的結果。更新 Codeg 也許能解決。",
+        "invalidResponse": "無法讀取這個 SCode 傳回的結果。更新 SCode 也許能解決。",
         "refreshFailed": "無法重新讀取技能；以下是之前讀取的內容。",
         "retry": "重試",
-        "failed": "請求沒有送達 Codeg。",
-        "commandUnsupported": "這個 Codeg 的版本太舊，做不了這件事。請更新它。"
+        "failed": "請求沒有送達 SCode。",
+        "commandUnsupported": "這個 SCode 的版本太舊，做不了這件事。請更新它。"
       },
       "preview": {
         "onlyMetadata": "這項技能只有中繼資料。",
         "empty": "這項技能是空的。"
       },
       "grid": {
-        "noDirectory": "這個智能體沒有 Codeg 可以連結進去的資料夾",
+        "noDirectory": "這個智能體沒有 SCode 可以連結進去的資料夾",
         "notReady": "無法啟用",
         "onFor": "{total, plural, =0 {沒有顯示任何智能體} other {已為 {count, number} / # 個智能體啟用}}",
         "onIn": "已為 {agents} 啟用。",
@@ -9610,9 +9610,9 @@
         "pointsTo": "指向：",
         "sharedWith": "{agents} 讀取同一個資料夾，也看得到它。",
         "entries": {
-          "codeg_link": "這裡還有 Codeg 的連結：",
-          "codeg_copy": "這裡還有 Codeg 的副本：",
-          "codeg_broken": "這裡還有 Codeg 建立的失效連結：",
+          "codeg_link": "這裡還有 SCode 的連結：",
+          "codeg_copy": "這裡還有 SCode 的副本：",
+          "codeg_broken": "這裡還有 SCode 建立的失效連結：",
           "link": "這裡還有指向別處的連結：",
           "broken_link": "這裡還有失效的連結：",
           "folder": "這裡還有同名的資料夾：",
@@ -9620,7 +9620,7 @@
           "unreadable": "這裡還有無法讀取的東西：",
           "other": "這裡還有同名的東西："
         },
-        "copyChangedAsk": "保留智能體那邊改過的副本，還是先備份再換成 Codeg 的？",
+        "copyChangedAsk": "保留智能體那邊改過的副本，還是先備份再換成 SCode 的？",
         "keep": "保留",
         "replace": "備份並取代…",
         "kept": "已保留：這個智能體繼續使用它自己改過的副本。",
@@ -9655,20 +9655,20 @@
         "pickSkill": "選擇一項技能，檢視它在哪些智能體裡啟用。"
       },
       "broken": {
-        "title": "Codeg 建立的失效連結",
+        "title": "SCode 建立的失效連結",
         "pointedAt": "原先指向：",
         "readBy": "在 {agents} 讀取的資料夾裡。",
         "repoint": "修復",
         "remove": "刪除",
         "orphanTitle": "指向 <code>{skill}</code> 的失效連結",
-        "orphanBody": "這個連結是 Codeg 建立的，指向的技能已不在儲存庫裡。它哪裡也不指向，只能刪除。"
+        "orphanBody": "這個連結是 SCode 建立的，指向的技能已不在儲存庫裡。它哪裡也不指向，只能刪除。"
       },
       "backups": {
         "title": "備份",
         "kinds": {
           "update": "你的變更，在更新前保留",
           "copy": "{agent} 改過的副本，在被取代時保留",
-          "legacy": "舊版 Codeg 留下的備份",
+          "legacy": "舊版 SCode 留下的備份",
           "unknown": "備份（{kind}）"
         },
         "linkedBy": "{agents} 仍透過連結在使用。",
@@ -9727,15 +9727,15 @@
         },
         "about": {
           "only": "連結會移進 {agent} 自己的資料夾。讀取共用資料夾的智能體將不再看到這項技能。",
-          "replace": "Codeg 先把改過的副本備份到它的備份裡，再換成儲存庫裡現在的技能。",
-          "refresh": "副本會換成 Codeg 儲存庫裡現在的技能。",
+          "replace": "SCode 先把改過的副本備份到它的備份裡，再換成儲存庫裡現在的技能。",
+          "refresh": "副本會換成 SCode 儲存庫裡現在的技能。",
           "backupLinks": "這些智能體將不再看到這份舊備份，之後就可以刪除它。"
         },
         "result": {
           "busy": "另一項技能變更正在進行，所以什麼都沒有變更。請再試一次。",
           "writeFailed": "變更中途失敗。已做的部分盡可能還原了；每一項都寫明了結果。",
           "invalid": "什麼都沒有變更。每一項都寫明了原因。",
-          "unknown": "這個 Codeg 無法確認變更是否完成。已重新讀取技能，顯示現在的狀態。"
+          "unknown": "這個 SCode 無法確認變更是否完成。已重新讀取技能，顯示現在的狀態。"
         }
       },
       "announce": {
@@ -9756,35 +9756,35 @@
         "pickFolder": "選擇資料夾",
         "noFolders": "在工作區裡開啟一個資料夾，才能檢視它的專案技能。",
         "pickFolderHint": "選擇一個專案資料夾，檢視它的技能。",
-        "unsupported": "這個智能體沒有 Codeg 可以管理的技能資料夾。",
+        "unsupported": "這個智能體沒有 SCode 可以管理的技能資料夾。",
         "none": "這個智能體在這裡沒有技能。",
         "pickSkill": "選擇一項技能，檢視它屬於誰、能對它做什麼。",
         "listLabel": "智能體的技能",
         "copyMark": "副本",
         "systemMark": "系統",
-        "editCustom": "在 Codeg 中編輯",
+        "editCustom": "在 SCode 中編輯",
         "copyAsCustom": "複製為自訂技能…",
         "edit": "編輯",
-        "adopt": "移入 Codeg…",
+        "adopt": "移入 SCode…",
         "turnOff": "為 {agent} 停用…",
         "repair": "修復",
         "removeLink": "刪除連結",
         "delete": "刪除…",
         "deleteLink": "刪除連結…",
-        "showManaged": "在 Codeg 管理的技能中檢視",
+        "showManaged": "在 SCode 管理的技能中檢視",
         "showPack": "在技能包中檢視",
         "pointsTo": "指向：",
         "sharedFolder": "這個資料夾是共用的：{agents} 也讀取它。",
         "nothingToShow": "失效的連結哪裡也不指向，沒有可顯示的內容。",
         "about": {
           "system": "這項技能是智能體內建的，在這裡只能檢視，不能修改。",
-          "readOnly": "這項技能是 Codeg 從它的儲存庫連結到這裡的，在這裡唯讀，以免變更經連結波及所有智能體；要修改，請先複製為自訂技能。",
-          "custom": "你的一項自訂技能，從 Codeg 的儲存庫連結到這裡。在 Codeg 中編輯，所有用到它的智能體都會得到變更。",
-          "agent": "智能體自己的技能，在原處編輯；移入 Codeg 後，也可以為其他智能體啟用。",
-          "linkedElsewhere": "指向 Codeg 儲存庫之外某個資料夾的連結。編輯它會變更它指向的檔案。",
-          "brokenCodeg": "Codeg 建立的連結，哪裡也不指向。可以修復或刪除。",
-          "brokenOther": "不是 Codeg 建立的連結，哪裡也不指向。可以刪除。",
-          "unknown": "這個 Codeg 沒有說明這項技能是誰的。"
+          "readOnly": "這項技能是 SCode 從它的儲存庫連結到這裡的，在這裡唯讀，以免變更經連結波及所有智能體；要修改，請先複製為自訂技能。",
+          "custom": "你的一項自訂技能，從 SCode 的儲存庫連結到這裡。在 SCode 中編輯，所有用到它的智能體都會得到變更。",
+          "agent": "智能體自己的技能，在原處編輯；移入 SCode 後，也可以為其他智能體啟用。",
+          "linkedElsewhere": "指向 SCode 儲存庫之外某個資料夾的連結。編輯它會變更它指向的檔案。",
+          "brokenSCode": "SCode 建立的連結，哪裡也不指向。可以修復或刪除。",
+          "brokenOther": "不是 SCode 建立的連結，哪裡也不指向。可以刪除。",
+          "unknown": "這個 SCode 沒有說明這項技能是誰的。"
         },
         "showPlugin": "檢視外掛"
       },
@@ -9793,9 +9793,9 @@
         "editCustom": "編輯 <code>{id}</code>",
         "newAgent": "為 {agent} 新增技能",
         "editAgent": "編輯 <code>{id}</code> · {agent}",
-        "customAbout": "自訂技能存放在 Codeg 的儲存庫裡，可為任何智能體啟用。",
+        "customAbout": "自訂技能存放在 SCode 的儲存庫裡，可為任何智能體啟用。",
         "agentAbout": "這項技能存放在智能體自己的資料夾裡。",
-        "enableFor": "儲存後，Codeg 會為 {agent} 啟用它，並先顯示還有誰會看到它。",
+        "enableFor": "儲存後，SCode 會為 {agent} 啟用它，並先顯示還有誰會看到它。",
         "loadFailed": "無法讀取這項技能。",
         "drifted": "你開啟之後，這項技能在別處被改過。可以載入新版本，或保留你的版本並覆蓋新版本儲存。",
         "takeTheirs": "載入新版本",
@@ -9814,19 +9814,19 @@
         "preview": "預覽",
         "loading": "正在讀取技能…",
         "notSaved": "沒有儲存。",
-        "noOwnDirectory": "改為建立自訂技能：儲存後，Codeg 會先顯示還有誰會看到它，再為 {agent} 啟用。",
+        "noOwnDirectory": "改為建立自訂技能：儲存後，SCode 會先顯示還有誰會看到它，再為 {agent} 啟用。",
         "makeCustom": "改為自訂技能"
       },
       "copy": {
         "title": "把 <code>{id}</code> 複製為自訂技能",
         "titleDuplicate": "複製一份 <code>{id}</code>",
-        "about": "Codeg 會把整個技能資料夾複製成一項新的自訂技能，之後你可以修改它。在你啟用之前，副本不會給任何智能體使用；原技能維持不變。",
+        "about": "SCode 會把整個技能資料夾複製成一項新的自訂技能，之後你可以修改它。在你啟用之前，副本不會給任何智能體使用；原技能維持不變。",
         "confirm": "複製"
       },
       "delete": {
         "titleCustom": "刪除 <code>{id}</code>？",
         "titleCustomMany": "刪除 {count, number} 項自訂技能？",
-        "customReach": "{count, plural, other {Codeg 會為所有智能體停用，並從它的儲存庫中刪除。}}",
+        "customReach": "{count, plural, other {SCode 會為所有智能體停用，並從它的儲存庫中刪除。}}",
         "losers": "將失去它的智能體：{agents}。",
         "noLosers": "現在沒有智能體啟用它。",
         "changedCopiesKept": "在智能體那邊改過的副本會維持原樣。",
@@ -9835,7 +9835,7 @@
         "titleLink": "從 {agent} 刪除連結 <code>{id}</code>？",
         "titleAgent": "從 {agent} 刪除 <code>{id}</code>？",
         "checking": "正在檢查會刪除什麼…",
-        "checkFailed": "Codeg 無法檢查會刪除什麼，因此沒有刪除任何內容。",
+        "checkFailed": "SCode 無法檢查會刪除什麼，因此沒有刪除任何內容。",
         "changed": "自顯示以來，要刪除的內容已經變了。以下是現在會刪除的內容；還沒有刪除任何東西。",
         "linkReach": "只刪除連結，不動它指向的內容。",
         "agentReach": "會刪除這項技能的資料夾或檔案：",
@@ -9847,24 +9847,24 @@
         "confirm": "刪除"
       },
       "adopt": {
-        "title": "把 <code>{id}</code> 移入 Codeg？",
-        "about": "Codeg 會接管 {agent} 的這項技能，之後也可以為其他智能體啟用：",
-        "step1": "複製進 Codeg 的儲存庫，並核對副本。",
+        "title": "把 <code>{id}</code> 移入 SCode？",
+        "about": "SCode 會接管 {agent} 的這項技能，之後也可以為其他智能體啟用：",
+        "step1": "複製進 SCode 的儲存庫，並核對副本。",
         "step2": "成為你的一項自訂技能。",
         "step3": "原位置換成連結，{agent} 照常看得到它。",
         "safe": "任何一步失敗，都會恢復原樣。",
         "from": "從",
         "to": "到",
-        "shared": "{agents} 讀取同一個資料夾，會繼續看到它，只是改為經 Codeg 的連結。",
-        "done": "已移入。它現在是自訂技能，{agent} 經 Codeg 的連結看到它。",
+        "shared": "{agents} 讀取同一個資料夾，會繼續看到它，只是改為經 SCode 的連結。",
+        "done": "已移入。它現在是自訂技能，{agent} 經 SCode 的連結看到它。",
         "doneCopy": "已移入。它現在是自訂技能；由於無法建立連結，{agent} 看到的是一份副本。",
         "busy": "另一項技能變更正在進行，所以什麼都沒做。請再試一次。",
         "failedRestored": "沒能移入，一切都已恢復原樣。",
         "failedNotRestored": "沒能移入，而且沒能全部恢復。原件的位置寫在下面。",
         "refused": "無法移入。",
-        "nowAt": "現在位於 Codeg 的儲存庫：",
+        "nowAt": "現在位於 SCode 的儲存庫：",
         "show": "檢視",
-        "confirm": "移入 Codeg"
+        "confirm": "移入 SCode"
       },
       "restore": {
         "title": "把備份還原為自訂技能",
@@ -9908,21 +9908,21 @@
       "empty": "這個技能包沒有技能。",
       "noMatch": "這個技能包裡沒有符合的技能。",
       "notFoundHint": "它已不在這個技能包裡。",
-      "nameTaken": "你已有一項同名的技能，所以技能包不會動它。把你的技能改名（技能 › Codeg 管理的）後，才能使用這一項。",
-      "notInStore": "還不在 Codeg 的儲存庫裡。",
+      "nameTaken": "你已有一項同名的技能，所以技能包不會動它。把你的技能改名（技能 › SCode 管理的）後，才能使用這一項。",
+      "notInStore": "還不在 SCode 的儲存庫裡。",
       "userModified": "你對這項技能的變更在上次更新時被保留，在「備份」裡。",
-      "readOnly": "這項技能由 Codeg 保持更新，所以是唯讀的。要修改，請先複製為自訂技能。",
-      "unresolved": "Codeg 無法讀取這個技能包的記錄，無法判斷你同名的資料夾是否屬於該包，因此原樣保留了它。可以作為自訂技能保留，也可以刪除它（技能 › Codeg 管理的）以取得技能包裡的版本。",
+      "readOnly": "這項技能由 SCode 保持更新，所以是唯讀的。要修改，請先複製為自訂技能。",
+      "unresolved": "SCode 無法讀取這個技能包的記錄，無法判斷你同名的資料夾是否屬於該包，因此原樣保留了它。可以作為自訂技能保留，也可以刪除它（技能 › SCode 管理的）以取得技能包裡的版本。",
       "copyAsCustom": "複製為自訂技能…",
       "hideNotInstalled": "隱藏未安裝的智能體",
       "showAll": "顯示全部智能體（{count, number} 個未安裝）",
       "ui": {
-        "nameTaken": "你有一項名為 ui-render 的技能擋著。在 技能 › Codeg 管理的 中把它改名後，才能使用內建的這一項。"
+        "nameTaken": "你有一項名為 ui-render 的技能擋著。在 技能 › SCode 管理的 中把它改名後，才能使用內建的這一項。"
       },
       "errors": {
-        "unsupported": "這個 Codeg 的版本太舊，無法使用技能包分區。請先更新，再在這裡管理技能包。",
-        "unsupportedRemote": "遠端主機上的 Codeg 版本太舊，無法使用技能包分區。請在那台主機上更新後，再管理它的技能包。",
-        "unsupportedWeb": "Codeg 伺服器的版本太舊，無法使用技能包分區。請先更新伺服器，再管理它的技能包。"
+        "unsupported": "這個 SCode 的版本太舊，無法使用技能包分區。請先更新，再在這裡管理技能包。",
+        "unsupportedRemote": "遠端主機上的 SCode 版本太舊，無法使用技能包分區。請在那台主機上更新後，再管理它的技能包。",
+        "unsupportedWeb": "SCode 伺服器的版本太舊，無法使用技能包分區。請先更新伺服器，再管理它的技能包。"
       },
       "office": {
         "label": "OfficeCLI",
@@ -9937,7 +9937,7 @@
         "synced": "已寫入 {synced, number} 項技能。",
         "syncPartial": "已寫入 {synced, number} 項，{failed} 項失敗。",
         "uninstallTitle": "解除安裝 OfficeCLI？",
-        "uninstallBody": "這會移除 OfficeCLI 程式，為所有智能體停用辦公技能，並從 Codeg 的儲存庫中刪除它們。在智能體那邊改過的副本會維持原樣。",
+        "uninstallBody": "這會移除 OfficeCLI 程式，為所有智能體停用辦公技能，並從 SCode 的儲存庫中刪除它們。在智能體那邊改過的副本會維持原樣。",
         "keep": "保留"
       }
     },
@@ -9958,7 +9958,7 @@
         },
         "loading": "正在向 SRN Harness 查詢這個版本…",
         "updateFromTo": "從版本 <code>{from}</code> 更新到 <code>{to}</code>。",
-        "reinstallNote": "這個版本已經安裝。再次安裝會把它的檔案還原成發布時的樣子；你改過的檔案會保留在 Codeg 的備份裡。",
+        "reinstallNote": "這個版本已經安裝。再次安裝會把它的檔案還原成發布時的樣子；你改過的檔案會保留在 SCode 的備份裡。",
         "working": {
           "install": "正在下載並安裝…",
           "update": "正在下載並更新…",
@@ -9979,7 +9979,7 @@
       "notices": {
         "effectsChanged": "連結的影響已經和之前顯示的不同了。什麼都沒有寫入。以下是它現在的影響；請檢查後再次確認。",
         "stateMoved": "開啟期間，SRN Harness 對這個版本的說法有了變化。下方顯示的是它現在的說法。",
-        "refused": "Codeg 沒有安裝它，也沒有寫入任何內容："
+        "refused": "SCode 沒有安裝它，也沒有寫入任何內容："
       },
       "warnings": {
         "title": "值得留意"
@@ -9999,7 +9999,7 @@
       "name": {
         "title": "安裝名稱",
         "label": "安裝名稱",
-        "rule": "只能使用小寫字母、數字和連字號（不能連續），最多 64 個字元，不能以連字號開頭或結尾。它會用作這項技能在 Codeg 儲存庫和各智能體技能資料夾裡的資料夾名稱。",
+        "rule": "只能使用小寫字母、數字和連字號（不能連續），最多 64 個字元，不能以連字號開頭或結尾。它會用作這項技能在 SCode 儲存庫和各智能體技能資料夾裡的資料夾名稱。",
         "fixed": "它以這個名稱安裝。要改用其他名稱，請先解除安裝。",
         "renamed": "<code>{name}</code> 已被佔用，所以改用 <code>{default}</code> 安裝。佔用它的是：",
         "takenNow": "<code>{name}</code> 已被佔用，佔用它的是：",
@@ -10007,22 +10007,22 @@
         "rewrite": "SKILL.md 裡的名稱會改為 <code>{name}</code>，智能體會用這個名稱呼叫它。"
       },
       "taken": {
-        "reserved": "Codeg「{pack}」技能包裡的技能",
-        "pack": "Codeg 儲存庫裡「{pack}」技能包的技能",
-        "custom": "Codeg 儲存庫裡你的自訂技能",
+        "reserved": "SCode「{pack}」技能包裡的技能",
+        "pack": "SCode 儲存庫裡「{pack}」技能包的技能",
+        "custom": "SCode 儲存庫裡你的自訂技能",
         "harness": "來自 SRN Harness 的另一項技能（<code>{ref}</code>）",
-        "store": "Codeg 儲存庫裡的一個資料夾",
-        "codeg_link": "{agents} 技能資料夾裡 Codeg 建立的連結",
-        "codeg_linkAt": "Codeg 在 <code>{path}</code> 建立的連結",
+        "store": "SCode 儲存庫裡的一個資料夾",
+        "codeg_link": "{agents} 技能資料夾裡 SCode 建立的連結",
+        "codeg_linkAt": "SCode 在 <code>{path}</code> 建立的連結",
         "agent_dir": "{agents} 技能資料夾裡已有的同名內容",
         "agent_dirAt": "<code>{path}</code> 處已有的內容",
-        "unknown": "這個 Codeg 無法辨識的內容（<code>{name}</code>）"
+        "unknown": "這個 SCode 無法辨識的內容（<code>{name}</code>）"
       },
       "allowedTools": {
         "title": "允許的工具",
         "body": "SKILL.md 允許智能體在使用這項技能時，不經詢問就使用這些工具：",
         "keep": "保留 allowed-tools",
-        "off": "關閉：Codeg 會從 SKILL.md 中刪除這一行，智能體會照常詢問你。",
+        "off": "關閉：SCode 會從 SKILL.md 中刪除這一行，智能體會照常詢問你。",
         "on": "開啟：智能體可以不經詢問就使用這些工具。",
         "keptBefore": "上次安裝時你保留了它。"
       },
@@ -10038,11 +10038,11 @@
         "cannotLink": "無法連結",
         "showAll": "顯示全部智能體（{count, number} 個未安裝）",
         "hideNotInstalled": "隱藏未安裝的智能體",
-        "none": "沒有勾選任何智能體：它只會放進 Codeg 的儲存庫。之後可以在「技能」裡為智能體啟用。",
+        "none": "沒有勾選任何智能體：它只會放進 SCode 的儲存庫。之後可以在「技能」裡為智能體啟用。",
         "checking": "正在計算連結會變更什麼…",
         "blocked": "有些智能體無法連結。技能仍會安裝，這些智能體維持原樣；每個智能體都寫明了原因。",
         "others": "連結也會改變其他智能體看到的內容。確認時也一併確認這一點。",
-        "otherName": "以 <code>{name}</code> 連結會有什麼影響，要到你確認時才計算。如果會波及其他智能體，Codeg 會先讓你看過，在你再次確認之前不會寫入任何內容。"
+        "otherName": "以 <code>{name}</code> 連結會有什麼影響，要到你確認時才計算。如果會波及其他智能體，SCode 會先讓你看過，在你再次確認之前不會寫入任何內容。"
       },
       "update": {
         "title": "這次更新",
@@ -10050,8 +10050,8 @@
         "changedFiles": "本機改過：",
         "addedFiles": "本機新增：",
         "missingFiles": "本機遺失（會補回）：",
-        "backupNote": "已安裝的資料夾連同這些變更，會保留在 Codeg 的備份裡（<code>.user-backups</code>），不會被刪除。",
-        "unreadable": "無法把已安裝的資料夾與安裝時的內容比對，所以會把它完整保留在 Codeg 的備份裡。",
+        "backupNote": "已安裝的資料夾連同這些變更，會保留在 SCode 的備份裡（<code>.user-backups</code>），不會被刪除。",
+        "unreadable": "無法把已安裝的資料夾與安裝時的內容比對，所以會把它完整保留在 SCode 的備份裡。",
         "grownChecking": "正在與已安裝的版本比對…",
         "grownTitle": "新版本比已安裝的版本多要求了這些：",
         "grownNone": "新版本沒有提出已安裝版本之外的要求，風險也沒有更高。",
@@ -10064,7 +10064,7 @@
         "name": "請為它取一個可用的安裝名稱。",
         "nameTaken": "選一個沒有被佔用的安裝名稱。",
         "nameFixed": "保留它目前安裝用的名稱。",
-        "links": "等 Codeg 算出連結的影響。",
+        "links": "等 SCode 算出連結的影響。",
         "yanked": "確認安裝已撤回的版本。",
         "state": "SRN Harness 沒有提供這個版本可供確認的狀態。"
       },
@@ -10076,9 +10076,9 @@
       },
       "reasons": {
         "not_a_skill": "這不是技能（它是：{kind}）。",
-        "manifest_unreadable": "無法讀取 Codeg 從 SRN Harness 安裝技能的紀錄（或者它是較新版本的 Codeg 寫入的）。為了保持這份紀錄完整，什麼都沒有安裝。",
+        "manifest_unreadable": "無法讀取 SCode 從 SRN Harness 安裝技能的紀錄（或者它是較新版本的 SCode 寫入的）。為了保持這份紀錄完整，什麼都沒有安裝。",
         "nothing_to_install": "SRN Harness 既沒有提供這項技能檔案的副本，也沒有提供取得它們的來源。",
-        "unsafe_path": "套件裡列出的檔案位於 Codeg 不會寫入的路徑：<code>{path}</code>。",
+        "unsafe_path": "套件裡列出的檔案位於 SCode 不會寫入的路徑：<code>{path}</code>。",
         "duplicate_path": "套件裡把 <code>{path}</code> 列了兩次（不區分大小寫），或者既列為檔案又列為資料夾。",
         "too_many_files": "套件裡有 {count, number} 個檔案，最多允許 {limit} 個。",
         "file_too_large": "<code>{path}</code> 大小為 {size}，單一檔案最大 {limit}。",
@@ -10103,22 +10103,22 @@
         "source_file_unavailable": "GitHub 上這個提交裡沒有 <code>{path}</code>。",
         "skill_md_invalid": "無法讀取 SKILL.md，或無法安全地修改它。",
         "name_invalid": "<code>{name}</code> 不能當作技能的安裝名稱。",
-        "name_reserved": "<code>{name}</code> 屬於 Codeg 的「{pack}」技能包。",
+        "name_reserved": "<code>{name}</code> 屬於 SCode 的「{pack}」技能包。",
         "name_taken": "<code>{name}</code> 已被佔用：",
         "installed_under_other_name": "它已經以 <code>{name}</code> 這個名稱安裝。請用這個名稱更新，或先解除安裝。",
-        "agent_unsupported": "Codeg 不知道 {agent} 的技能資料夾。",
+        "agent_unsupported": "SCode 不知道 {agent} 的技能資料夾。",
         "acknowledgement_required": "連結到 {agent} 會改變其他智能體看到的內容，需要你確認。",
         "effects_changed": "連結到 {agent} 的影響已經和顯示時不同了。",
-        "allowed_tools": "SKILL.md 允許智能體不經詢問就使用工具（<code>{tools}</code>）。除非你選擇保留，Codeg 會刪除這一項。",
+        "allowed_tools": "SKILL.md 允許智能體不經詢問就使用工具（<code>{tools}</code>）。除非你選擇保留，SCode 會刪除這一項。",
         "fetched_from_source": "SRN Harness 沒有它的檔案副本：檔案從 GitHub 取得（<code>{repository}</code>，提交 <code>{commit}</code>），每個都按它的 SHA-256 核對。",
-        "files_changed_locally": "{count, plural, other {本機有 # 個檔案被改過或新增}}；已安裝的資料夾會保留在 Codeg 的備份裡。",
-        "files_unreadable": "無法把已安裝的資料夾與安裝時的內容比對；更新時會把它完整保留在 Codeg 的備份裡。",
+        "files_changed_locally": "{count, plural, other {本機有 # 個檔案被改過或新增}}；已安裝的資料夾會保留在 SCode 的備份裡。",
+        "files_unreadable": "無法把已安裝的資料夾與安裝時的內容比對；更新時會把它完整保留在 SCode 的備份裡。",
         "io_error": "有檔案或資料夾無法讀取、寫入或移動。",
-        "manifest_write_failed": "無法寫入 Codeg 的 SRN Harness 技能紀錄，所以一切都已還原。",
-        "rollback_failed": "還原失敗。沒有刪除任何內容；Codeg 下次啟動時會完成還原。",
+        "manifest_write_failed": "無法寫入 SCode 的 SRN Harness 技能紀錄，所以一切都已還原。",
+        "rollback_failed": "還原失敗。沒有刪除任何內容；SCode 下次啟動時會完成還原。",
         "unlink_failed": "有一個連結無法刪除（<code>{path}</code>）：",
         "lock_busy": "另一項技能變更正在進行。",
-        "lock_held": "有一個遺留的鎖定檔擋著。如果沒有其他 Codeg 在執行，請刪除它。"
+        "lock_held": "有一個遺留的鎖定檔擋著。如果沒有其他 SCode 在執行，請刪除它。"
       },
       "phases": {
         "download": "下載",
@@ -10148,26 +10148,26 @@
           "reinstall": "已重新安裝。"
         },
         "aborted": "現在已經無法安裝。什麼都沒有寫入。",
-        "invalidPackage": "套件與 SRN Harness 列出的不符，所以什麼都沒有安裝；Codeg 的儲存庫維持原樣。",
+        "invalidPackage": "套件與 SRN Harness 列出的不符，所以什麼都沒有安裝；SCode 的儲存庫維持原樣。",
         "busy": "另一項技能變更正在進行，所以什麼都沒有寫入。請重試。",
         "writeFailed": "安裝中途失敗。已做的部分已經還原；每一步都寫明了結果。",
-        "unknown": "這個 Codeg 無法判斷安裝結果。技能分區會顯示現在的狀況。",
+        "unknown": "這個 SCode 無法判斷安裝結果。技能分區會顯示現在的狀況。",
         "nameRewritten": "SKILL.md 裡的名稱已改為 <code>{to}</code>。",
         "allowedToolsRemoved": "已從 SKILL.md 中刪除 allowed-tools。",
         "allowedToolsKept": "SKILL.md 中保留了 allowed-tools：智能體可以不經詢問就使用這些工具。",
         "linksPartial": "有些智能體沒有連結。技能已安裝；可以在「技能」裡為它們啟用。",
         "skipped": "沒有連結，因為有東西擋著（那裡的內容沒有被覆蓋）：",
         "notLinked": "沒有連結到任何智能體。可以在「技能」裡為智能體啟用。",
-        "copiesRefreshed": "已更新的 Codeg 副本：",
+        "copiesRefreshed": "已更新的 SCode 副本：",
         "copiesKept": "在智能體那邊改過的副本仍是舊版本：",
         "copiesProblems": "有些副本無法更新：",
         "backup": "舊資料夾連同你的變更，保留在：",
-        "kept": "留在原處（Codeg 下次啟動時會完成後續處理）：",
+        "kept": "留在原處（SCode 下次啟動時會完成後續處理）：",
         "steps": "步驟"
       },
       "uninstall": {
         "title": "解除安裝 <code>{name}</code>",
-        "description": "Codeg 會先從每個智能體移除連結，再把它從儲存庫中移除。",
+        "description": "SCode 會先從每個智能體移除連結，再把它從儲存庫中移除。",
         "checking": "正在計算解除安裝會變更什麼…",
         "uninstalling": "正在解除安裝…",
         "confirm": "解除安裝",
@@ -10179,17 +10179,17 @@
         "changedFiles": "本機改過：",
         "addedFiles": "本機新增：",
         "missingFiles": "已經遺失：",
-        "keepsFolder": "它的資料夾連同你的變更，會保留在 Codeg 的備份裡（<code>.user-backups</code>）。",
+        "keepsFolder": "它的資料夾連同你的變更，會保留在 SCode 的備份裡（<code>.user-backups</code>）。",
         "deletesFolder": "它的資料夾會被刪除：裡面沒有在這裡改過的內容。",
-        "unreadable": "無法把它的資料夾與安裝時的內容比對，所以會把它完整保留在 Codeg 的備份裡。",
+        "unreadable": "無法把它的資料夾與安裝時的內容比對，所以會把它完整保留在 SCode 的備份裡。",
         "done": "已解除安裝。",
         "backup": "它的資料夾保留在：",
-        "kept": "留在原處（Codeg 下次啟動時會完成後續處理）：",
-        "refused": "Codeg 沒有解除安裝它：",
+        "kept": "留在原處（SCode 下次啟動時會完成後續處理）：",
+        "refused": "SCode 沒有解除安裝它：",
         "changed": "自顯示以來，解除安裝的影響已經變了。什麼都沒有移除。以下是它現在的影響。",
         "busy": "另一項技能變更正在進行，所以什麼都沒有移除。請重試。",
         "writeFailed": "解除安裝中途失敗。每一步都寫明了結果。",
-        "unknown": "這個 Codeg 無法判斷解除安裝的結果。技能分區會顯示現在的狀況。",
+        "unknown": "這個 SCode 無法判斷解除安裝的結果。技能分區會顯示現在的狀況。",
         "kinds": {
           "link": "連結",
           "copy": "副本",
@@ -10209,16 +10209,16 @@
         "changedFiles": "本機改過：",
         "addedFiles": "本機新增：",
         "missingFiles": "遺失：",
-        "changedNote": "更新或解除安裝時，你的變更會保留在 Codeg 的備份裡。",
+        "changedNote": "更新或解除安裝時，你的變更會保留在 SCode 的備份裡。",
         "missingNote": "更新（或重新安裝）會補回遺失的檔案。",
         "allowedToolsKept": "保留了 allowed-tools：智能體可以不經詢問就使用它的工具。",
-        "folderGone": "它的資料夾已不在 Codeg 的儲存庫裡。更新即可補回，也可以解除安裝。",
+        "folderGone": "它的資料夾已不在 SCode 的儲存庫裡。更新即可補回，也可以解除安裝。",
         "update": "更新…",
         "uninstall": "解除安裝…",
         "catalogOff": "這台主機已關閉 SRN Harness：可以解除安裝，但無法更新。",
         "missingList": "來自 SRN Harness，資料夾遺失"
       },
-      "ownershipUnresolved": "Codeg 無法讀取它從 SRN Harness 安裝技能的紀錄，因此無法判斷這項技能是否來自 SRN Harness。在能讀取這份紀錄之前，會原樣保留它。"
+      "ownershipUnresolved": "SCode 無法讀取它從 SRN Harness 安裝技能的紀錄，因此無法判斷這項技能是否來自 SRN Harness。在能讀取這份紀錄之前，會原樣保留它。"
     },
     "pluginInstall": {
       "actions": {
@@ -10296,7 +10296,7 @@
         "installed": "已安裝。",
         "busy": "另一項變更正在進行，未寫入任何內容。",
         "failed": "安裝失敗。",
-        "unknown": "這個 Codeg 無法判斷安裝結果。",
+        "unknown": "這個 SCode 無法判斷安裝結果。",
         "needsRepair": "需修復：{agents}",
         "problems": "未完成的清理：",
         "status": {
@@ -10329,11 +10329,11 @@
         "plugin_host_step_failed": "{agent}：「{step}」失敗。",
         "plugin_needs_repair": "需修復：{agents}。",
         "plugin_up_to_date": "已是修訂 #{revision}。",
-        "plugin_record_changed": "Codeg 的外掛紀錄已有變化。",
+        "plugin_record_changed": "SCode 的外掛紀錄已有變化。",
         "plugin_not_on_agent": "{agent} 沒有這個外掛。",
         "plugin_last_host": "{agent} 是唯一裝了它的智能體。",
         "plugin_unchanged": "{agent} 已經是這樣。",
-        "plugin_suspended": "Codeg 已為 {agent} 停用它。",
+        "plugin_suspended": "SCode 已為 {agent} 停用它。",
         "plugin_no_repair_needed": "{agent} 不需要修復。",
         "plugin_reinstall_required": "{agent}：需要解除安裝後重新安裝。",
         "plugin_revision_modified": "修訂 #{revision} 的檔案已被改動。",
@@ -10348,7 +10348,7 @@
         "plugin_host_command_failed": "<code>{command}</code> 失敗（{status}）。",
         "plugin_host_command_timed_out": "<code>{command}</code> 超過 {seconds, number} 秒沒有完成。",
         "plugin_host_command_not_started": "無法啟動 <code>{command}</code>。",
-        "plugin_marketplace_unreadable": "無法讀取 Codeg 的外掛市集檔案。",
+        "plugin_marketplace_unreadable": "無法讀取 SCode 的外掛市集檔案。",
         "plugin_host_name_taken": "宿主裡已有名為 <code>{name}</code> 的外掛（<code>{plugin}</code>）。",
         "plugin_host_name_changed": "它在宿主裡的名稱從 <code>{from}</code> 改成了 <code>{to}</code>。",
         "plugin_revision_missing": "外掛儲存庫裡沒有修訂 #{revision}。",
@@ -10357,10 +10357,10 @@
         "plugin_entry_missing": "外掛裡沒有這個宿主能載入的程式碼。",
         "plugin_host_settings_unreadable": "無法讀取宿主的設定。",
         "plugin_host_not_installed": "宿主裡沒有安裝 <code>{name}</code>。",
-        "plugin_marketplace_not_added": "宿主裡沒有 Codeg 的外掛市集。",
+        "plugin_marketplace_not_added": "宿主裡沒有 SCode 的外掛市集。",
         "plugin_marketplace_elsewhere": "宿主裡同名的外掛市集在別處：<code>{path}</code>。",
         "plugin_marketplace_elsewhere_unknown": "宿主裡同名的外掛市集在別處。",
-        "plugin_marketplace_entry_missing": "Codeg 的外掛市集裡沒有它。",
+        "plugin_marketplace_entry_missing": "SCode 的外掛市集裡沒有它。",
         "plugin_marketplace_source_mismatch": "外掛市集指向 <code>{found}</code>，而不是 <code>{expected}</code>。",
         "plugin_host_entry_mismatch": "宿主設定列出的是 <code>{found}</code>，而不是 <code>{expected}</code>。",
         "plugin_host_cache_missing": "宿主裡沒有這個外掛的副本。",
@@ -10457,24 +10457,24 @@
       }
     },
     "record": {
-      "mcp": "Codeg 無法讀取它從 SRN Harness 安裝 MCP 服務的紀錄，所以這裡沒有任何服務標示為來自 SRN Harness。在能讀取這份紀錄之前，不會從 SRN Harness 安裝或解除安裝任何內容。",
-      "skills": "Codeg 無法讀取它從 SRN Harness 安裝技能的紀錄，所以這裡沒有任何技能標示為來自 SRN Harness。在能讀取這份紀錄之前，不會從 SRN Harness 安裝或解除安裝任何內容，可能來自 SRN Harness 的技能也會原樣保留。",
+      "mcp": "SCode 無法讀取它從 SRN Harness 安裝 MCP 服務的紀錄，所以這裡沒有任何服務標示為來自 SRN Harness。在能讀取這份紀錄之前，不會從 SRN Harness 安裝或解除安裝任何內容。",
+      "skills": "SCode 無法讀取它從 SRN Harness 安裝技能的紀錄，所以這裡沒有任何技能標示為來自 SRN Harness。在能讀取這份紀錄之前，不會從 SRN Harness 安裝或解除安裝任何內容，可能來自 SRN Harness 的技能也會原樣保留。",
       "plugins": "無法讀取外掛的紀錄。"
     },
     "errors": {
-      "disabled": "這個 Codeg 已關閉「探索」。",
+      "disabled": "這個 SCode 已關閉「探索」。",
       "network": "無法連上 SRN Harness。請檢查網路後再試一次。",
       "rateLimited": "請求太頻繁了，請在 {seconds, number} 秒後再試。",
       "notFound": "SRN Harness 裡沒有這個位址的項目，它可能已改名或被移除。",
       "invalidRef": "這不是 SRN Harness 的位址。位址的寫法是「發布者/名稱」。",
       "server": "SRN Harness 傳回了錯誤（{status}），請稍後再試。",
-      "tooLarge": "SRN Harness 傳回的內容超過了 Codeg 接受的大小。",
-      "invalidResponse": "這個版本的 Codeg 讀不懂 SRN Harness 傳回的內容，更新 Codeg 也許能解決。",
-      "recordUnreadable": "無法讀取 Codeg 從 SRN Harness 安裝內容的紀錄。",
-      "resolveUnavailable": "Codeg 暫時無法向 SRN Harness 確認這個項目的目前狀態，因此沒有安裝任何內容。請稍後再試。",
-      "unsupported": "這個 Codeg 的版本太舊，無法使用 SRN Harness。請先更新，再瀏覽目錄。",
-      "unsupportedRemote": "遠端主機上的 Codeg 版本太舊，無法使用 SRN Harness。請先在那台主機上更新，再瀏覽目錄。",
-      "unsupportedWeb": "Codeg 伺服器的版本太舊，無法使用 SRN Harness。請先更新伺服器，再瀏覽目錄。",
+      "tooLarge": "SRN Harness 傳回的內容超過了 SCode 接受的大小。",
+      "invalidResponse": "這個版本的 SCode 讀不懂 SRN Harness 傳回的內容，更新 SCode 也許能解決。",
+      "recordUnreadable": "無法讀取 SCode 從 SRN Harness 安裝內容的紀錄。",
+      "resolveUnavailable": "SCode 暫時無法向 SRN Harness 確認這個項目的目前狀態，因此沒有安裝任何內容。請稍後再試。",
+      "unsupported": "這個 SCode 的版本太舊，無法使用 SRN Harness。請先更新，再瀏覽目錄。",
+      "unsupportedRemote": "遠端主機上的 SCode 版本太舊，無法使用 SRN Harness。請先在那台主機上更新，再瀏覽目錄。",
+      "unsupportedWeb": "SCode 伺服器的版本太舊，無法使用 SRN Harness。請先更新伺服器，再瀏覽目錄。",
       "unknown": "SRN Harness 無法載入。",
       "retry": "重試"
     }
@@ -13536,7 +13536,7 @@
     },
     "brief": {
       "title": "晨報",
-      "byCodeg": "這份由 codeg 依記錄寫成——助手沒能寫。",
+      "bySCode": "這份由 codeg 依記錄寫成——助手沒能寫。",
       "part": {
         "needs": "需要你",
         "tonight": "昨晚做的",
@@ -13621,7 +13621,7 @@
     "history": {
       "open": "搜尋歷史",
       "title": "時光機",
-      "description": "搜之前說過、做過的：各助手的對話、助手之間的訊息、Codeg 裡的對話和看板任務。",
+      "description": "搜之前說過、做過的：各助手的對話、助手之間的訊息、SCode 裡的對話和看板任務。",
       "placeholder": "例如：為什麼把 X 改成 Y",
       "hint": "每個詞都要出現。一兩個字只搜最近 90 天。",
       "none": "沒有找到。",
@@ -14045,10 +14045,10 @@
     },
     "errors": {
       "network": "無法連線到 SRN。",
-      "rateLimited": "SRN 要求 Codeg 等 {seconds} 秒後再試。",
+      "rateLimited": "SRN 要求 SCode 等 {seconds} 秒後再試。",
       "server": "SRN 回傳了錯誤（HTTP {status}）。",
       "invalidResponse": "SRN 的回應無法使用。",
-      "clientRejected": "SRN 沒有登記這個 Codeg 用戶端，或已將它停用。",
+      "clientRejected": "SRN 沒有登記這個 SCode 用戶端，或已將它停用。",
       "exchangeFailed": "登入未能完成，請重新開始。",
       "accessDenied": "已在瀏覽器中拒絕連線。",
       "expired": "瀏覽器返回前登入已逾時，請重新開始。",
@@ -14057,13 +14057,13 @@
       "keychainWrite": "鑰匙圈未能儲存登入，所以登入沒有完成。",
       "keychainDelete": "鑰匙圈未能刪除登入，所以沒有登出任何帳號。",
       "keychainCleanup": "一個已結束的登入仍儲存在鑰匙圈中。登出即可刪除它。",
-      "credentialInvalid": "鑰匙圈中儲存的登入不是這個 Codeg 能讀取的格式。",
+      "credentialInvalid": "鑰匙圈中儲存的登入不是這個 SCode 能讀取的格式。",
       "revoked": "SRN 已結束這次登入，請重新登入。",
       "signedOutLocally": "已在本機登出，SRN 未確認。",
       "alreadySignedIn": "已經登入了，請先登出。",
       "noPendingSignIn": "沒有等待瀏覽器授權的登入。",
       "openBrowser": "無法開啟瀏覽器。",
-      "loopback": "Codeg 無法在本機監聽瀏覽器的返回。",
+      "loopback": "SCode 無法在本機監聽瀏覽器的返回。",
       "internal": "登入無法開始。",
       "notEnabled": "這個服務沒有開啟 SRN 登入。",
       "originRefused": "登入必須從這個服務自己的網址發起。",
@@ -14073,10 +14073,10 @@
       "sessionUnreadable": "這個服務讀不出你儲存的登入，請重新登入。",
       "keyUnavailable": "服務無法開啟它的登入金鑰。",
       "storage": "服務的資料庫沒有回應。",
-      "signInOnComputer": "請在執行這台 Codeg 的電腦上登入 SRN。"
+      "signInOnComputer": "請在執行這台 SCode 的電腦上登入 SRN。"
     },
     "errorsPlain": {
-      "rateLimited": "SRN 要求 Codeg 稍後再試。",
+      "rateLimited": "SRN 要求 SCode 稍後再試。",
       "server": "SRN 回傳了錯誤。"
     }
   },
@@ -14130,7 +14130,7 @@
     },
     "manageOnComputer": {
       "title": "SpaceRing 帳號請在電腦上管理",
-      "text": "登入、登出 SpaceRing 只能在直接開啟的 Codeg 裡操作（在執行它的電腦上，或透過直接存取），經中繼或遠端視窗存取時無法使用。"
+      "text": "登入、登出 SpaceRing 只能在直接開啟的 SCode 裡操作（在執行它的電腦上，或透過直接存取），經中繼或遠端視窗存取時無法使用。"
     },
     "readOnly": {
       "signedOut": "這台電腦未登入 SRN",
@@ -14148,7 +14148,7 @@
     "invalid": "這個登入連結不完整或已被使用，請從設定中重新開始。",
     "failed": "登入未能完成。",
     "backToSettings": "返回設定",
-    "needsAccessToken": "在這個瀏覽器上完成登入需要這個 Codeg 的存取權杖。請回到設定重新登入。"
+    "needsAccessToken": "在這個瀏覽器上完成登入需要這個 SCode 的存取權杖。請回到設定重新登入。"
   },
   "UsageLimits": {
     "tabLimits": "額度",
@@ -14252,13 +14252,13 @@
         "description": "仍在開發中的功能，之後的版本可能會調整或移除。",
         "extensions": {
           "title": "擴充",
-          "description": "安裝擴充，為 Codeg 增加面板、命令、鉤子和智慧體工具。預設開啟；關閉後所有擴充都會停止。"
+          "description": "安裝擴充，為 SCode 增加面板、命令、鉤子和智慧體工具。預設開啟；關閉後所有擴充都會停止。"
         },
         "saveFailed": "設定沒有儲存"
       },
       "panel": {
         "unavailable": "這個面板現在無法使用。",
-        "needsNewerCodeg": "這個面板需要較新版本的 Codeg。"
+        "needsNewerSCode": "這個面板需要較新版本的 SCode。"
       }
     },
     "FR": {
@@ -14271,14 +14271,14 @@
         "description": "在 Windows 上，桌面視窗暫時無法為遠端工作區顯示這個擴充面板。請在瀏覽器中開啟此工作區來使用它。"
       },
       "stalled": {
-        "title": "此面板還沒有連上 Codeg",
-        "description": "它的頁面在 {seconds} 秒內沒有開啟與 Codeg 的連線。不使用這個連線的面板可以忽略此提示。",
-        "proxyHint": "如果 Codeg 前面有認證代理（例如 Cloudflare Access），代理可能擋下了面板的檔案。請讓代理對 {path} 的 GET 請求免登入放行：每個請求都帶著自己的短期存取權杖，回應也是沙箱化的。",
+        "title": "此面板還沒有連上 SCode",
+        "description": "它的頁面在 {seconds} 秒內沒有開啟與 SCode 的連線。不使用這個連線的面板可以忽略此提示。",
+        "proxyHint": "如果 SCode 前面有認證代理（例如 Cloudflare Access），代理可能擋下了面板的檔案。請讓代理對 {path} 的 GET 請求免登入放行：每個請求都帶著自己的短期存取權杖，回應也是沙箱化的。",
         "dismiss": "關閉提示"
       },
       "openUrl": {
         "title": "開啟這個連結？",
-        "description": "{name} 想在 Codeg 之外開啟這個位址：",
+        "description": "{name} 想在 SCode 之外開啟這個位址：",
         "always": "總是允許開啟 {origin}",
         "open": "開啟",
         "cancel": "取消",
@@ -14318,7 +14318,7 @@
         "pick": "選一個擴充查看詳情",
         "loadFailed": "讀取擴充清單失敗。",
         "refreshFailed": "重新讀取擴充清單失敗：{message}",
-        "unsupported": "這個 Codeg 後端還不支援擴充，更新後才能使用。",
+        "unsupported": "這個 SCode 後端還不支援擴充，更新後才能使用。",
         "retry": "重試"
       },
       "row": {
@@ -14356,14 +14356,14 @@
         "approvalWithdrawn": "官方已撤回核准",
         "consentMismatch": "權限與官方登記的不一致",
         "advisory": "官方建議停用此修訂（公告 {id}）",
-        "shownOnly": "僅作提示：Codeg 不會因此停用它"
+        "shownOnly": "僅作提示：SCode 不會因此停用它"
       },
       "status": {
         "pendingCleanup": "正在清理…",
         "switching": "正在切換…",
         "switchingTo": "正在更新到 {version}…",
         "stopping": "正在停止…",
-        "needsNewerCodeg": "需要 Codeg {required}",
+        "needsNewerSCode": "需要 SCode {required}",
         "unsupportedPlatform": "不支援這個平台",
         "pausedForDevLink": "已暫停 · 本機開發連結中",
         "disabled": "已停用",
@@ -14429,7 +14429,7 @@
         "sessionOpen": "對話開啟之前：可以啟用、停用它的 MCP，追加指令",
         "prompt": "提示詞送出之前：可以改寫、追加或攔下提示詞，包括你親手輸入的",
         "permission": "權限請求：可以替你允許或拒絕智慧體的操作",
-        "hostTool": "寫入檔案、開啟終端機之前：可以攔下 Codeg 代智慧體執行的操作",
+        "hostTool": "寫入檔案、開啟終端機之前：可以攔下 SCode 代智慧體執行的操作",
         "worktreeCreate": "建立工作樹之前：可以換個位置或攔下",
         "workspaceOpen": "開啟資料夾之前：可以換個路徑或攔下",
         "conversationCreate": "新建對話之前：可以替它命名"
@@ -14573,7 +14573,7 @@
           "title": "支援的寫法",
           "npm": "npm:@scope/pkg、npm:@scope/pkg@1.2.3、npm:pkg@next，不帶前綴的套件名稱也認得",
           "github": "github:owner/repo[/子目錄][#ref]，或貼上 https://github.com/owner/repo/tree/…",
-          "dir": "Codeg 後端那台機器上的絕對路徑，會複製成快照",
+          "dir": "SCode 後端那台機器上的絕對路徑，會複製成快照",
           "archive": "https://…/x.zip 或 .tgz（http 也可以），可帶 #sha256=…"
         }
       },
@@ -14603,7 +14603,7 @@
         "agreeAgain": "需要你重新同意：權限或程式碼有變化。不同意就保持現在的版本。",
         "runsCode": {
           "title": "會執行程式碼。",
-          "body": "它在 Codeg 後端那台機器上以你的身分執行程序。Codeg 只依下面的範圍回應它的呼叫，但這不是隔離：它的程序能存取你能存取的檔案。請只安裝你信任的來源。"
+          "body": "它在 SCode 後端那台機器上以你的身分執行程序。SCode 只依下面的範圍回應它的呼叫，但這不是隔離：它的程序能存取你能存取的檔案。請只安裝你信任的來源。"
         },
         "attention": "需要留意",
         "changes": "權限變化",
@@ -14634,13 +14634,13 @@
       },
       "settings": {
         "autoAnswer": "自動回應權限",
-        "autoAnswerHint": "允許這個擴充替你回應智慧體的權限請求（鉤子和 permissions/respond 都算）。關掉後它的決定一律不生效，請求照常交給你。由 Codeg 提供。",
+        "autoAnswerHint": "允許這個擴充替你回應智慧體的權限請求（鉤子和 permissions/respond 都算）。關掉後它的決定一律不生效，請求照常交給你。由 SCode 提供。",
         "autoAnswerFailed": "變更自動回應權限失敗",
         "keepPages": "允許頁面在背景保留",
         "keepPagesHint": "切換到其他頁面後，這個擴充的頁面仍保持開啟，回來時和離開時一樣；它們會繼續執行並佔用記憶體。關掉後，離開頁面就立即關閉，回來時重新載入。",
         "keepPagesFailed": "變更頁面背景保留失敗",
         "noOtherSettings": "沒有其他設定項。",
-        "fromCodeg": "由 Codeg 提供"
+        "fromSCode": "由 SCode 提供"
       },
       "logs": {
         "runtimeWithPid": "{runtime} · pid {pid}",
@@ -14656,7 +14656,7 @@
         "empty": "還沒有日誌。",
         "gap": "這些行之前有一部分被捨棄了：只保留最近的行。",
         "failed": "讀取日誌失敗。",
-        "retention": "記憶體裡保留最近 500 行（256 KB），同時寫入 Codeg 日誌。"
+        "retention": "記憶體裡保留最近 500 行（256 KB），同時寫入 SCode 日誌。"
       },
       "sources": {
         "title": "擴充來源",
@@ -14693,7 +14693,7 @@
           "clearToken": "清除",
           "saveToken": "儲存",
           "tokenFailed": "變更權杖失敗",
-          "hint": "換成鏡像時可能缺版本，取不到請換回官方來源。權杖存在 Codeg 自己的金鑰庫，不放進擴充的金鑰空間。"
+          "hint": "換成鏡像時可能缺版本，取不到請換回官方來源。權杖存在 SCode 自己的金鑰庫，不放進擴充的金鑰空間。"
         },
         "github": {
           "title": "GitHub",
@@ -14712,7 +14712,7 @@
         "placeholder": "/path/to/my-extension",
         "browse": "選擇資料夾",
         "localHint": "這台電腦上的資料夾。",
-        "serverHint": "Codeg 後端那台機器上的路徑。",
+        "serverHint": "SCode 後端那台機器上的路徑。",
         "explain": "載入資料夾就會執行裡面的程式碼。檔案一變就重新啟動程序、重新整理面板，改程式碼不用重新確認；權限有變化會再問你。",
         "next": "繼續",
         "reading": "正在讀取這個資料夾要求的權限…",
@@ -14745,13 +14745,13 @@
         "noMatch": "這個索引裡沒有擴充符合搜尋。",
         "loadFailed": "讀取這個索引失敗。",
         "switchOff": "在 設定 › 一般 裡開啟「實驗性：擴充」後才能安裝擴充。",
-        "catalogOff": "這個 Codeg 上只關閉了官方擴充中心。索引、npm、GitHub、連結或本機目錄裡的擴充仍可安裝。",
+        "catalogOff": "這個 SCode 上只關閉了官方擴充中心。索引、npm、GitHub、連結或本機目錄裡的擴充仍可安裝。",
         "searchLabel": "在這個索引裡搜尋",
         "searchPlaceholder": "搜尋這個索引裡的擴充",
         "manage": "管理"
       },
       "channel": {
-        "official": "Codeg 官方擴充中心",
+        "official": "SCode 官方擴充中心",
         "npm": "npm",
         "github": "GitHub",
         "directory": "本機資料夾",
@@ -14772,7 +14772,7 @@
         "unknown": "未知",
         "disabled": "已停用",
         "needsSettings": "待設定",
-        "needsNewerCodeg": "需更新 Codeg",
+        "needsNewerSCode": "需更新 SCode",
         "unsupported": "不支援",
         "paused": "已暫停",
         "cleaning": "清理中",
@@ -14910,14 +14910,14 @@
       "empty": "暫時沒有內容。",
       "problem": {
         "title": "這個面板無法顯示",
-        "invalid": "它的版面不是 Codeg 能繪製的格式。",
-        "invalidElement": "它的版面不是 Codeg 能繪製的格式：元素「{element}」格式不對，或引用了不存在的元素。",
+        "invalid": "它的版面不是 SCode 能繪製的格式。",
+        "invalidElement": "它的版面不是 SCode 能繪製的格式：元素「{element}」格式不對，或引用了不存在的元素。",
         "forbidden": "它觸及了受保護的屬性：{path}",
         "cycle": "它的元素互相包含，形成了迴圈。",
         "tooManyElements": "它的元素超過了 {max} 個。",
         "overBudget": "繪製它的工作量太大（上限為 {max} 步）。",
         "crashed": "它執行出錯，已停止。",
-        "loadFailed": "面板的程式碼沒能載入。如果 Codeg 剛剛更新過，請重新載入視窗。",
+        "loadFailed": "面板的程式碼沒能載入。如果 SCode 剛剛更新過，請重新載入視窗。",
         "retry": "重試",
         "reload": "重新載入視窗"
       },
@@ -14953,8 +14953,8 @@
       },
       "darkOnly": "僅深色",
       "lightOnly": "僅淺色",
-      "darkOnlyHint": "「{title}」只有深色樣式，淺色模式下使用 Codeg 預設配色。",
-      "lightOnlyHint": "「{title}」只有淺色樣式，深色模式下使用 Codeg 預設配色。",
+      "darkOnlyHint": "「{title}」只有深色樣式，淺色模式下使用 SCode 預設配色。",
+      "lightOnlyHint": "「{title}」只有淺色樣式，深色模式下使用 SCode 預設配色。",
       "switchToDark": "切換到深色模式",
       "switchToLight": "切換到淺色模式"
     },
@@ -15015,11 +15015,11 @@
     "B5": {
       "openWith": "開啟方式",
       "openedWith": "開啟方式：{viewer}",
-      "codegView": "Codeg 編輯器",
+      "codegView": "SCode 編輯器",
       "fromExtension": "來自擴充 {name}",
       "loading": "正在載入檔案…",
-      "unavailable": "此檢視器暫時無法使用。選擇 Codeg 編輯器可以繼續編輯這個檔案。",
-      "loadFailed": "Codeg 無法讀取或儲存這個檔案，檢視器無法顯示它。選擇 Codeg 編輯器查看原因。"
+      "unavailable": "此檢視器暫時無法使用。選擇 SCode 編輯器可以繼續編輯這個檔案。",
+      "loadFailed": "SCode 無法讀取或儲存這個檔案，檢視器無法顯示它。選擇 SCode 編輯器查看原因。"
     },
     "B6": {
       "fromExtension": "來自擴充 {name}",
@@ -15042,9 +15042,9 @@
     "SK": {
       "authoringSkill": {
         "name": "撰寫擴充",
-        "description": "教代理用 SDK 撰寫 Codeg 擴充，再用 codeg-cli 檢查和載入。",
+        "description": "教代理用 SDK 撰寫 SCode 擴充，再用 codeg-cli 檢查和載入。",
         "usage": "在輸入框輸入 /codeg-extension-authoring 加上擴充要做的事，例如 /codeg-extension-authoring 在狀態列顯示今天攔截了幾條命令；Codex 用 $codeg-extension-authoring。代理會用 codeg-cli extension validate 檢查，用 codeg-cli extension dev 載入，後者需要開啟「命令列存取」。啟用後新建的對話中才有這個技能。",
-        "nameTaken": "你有一項名為 codeg-extension-authoring 的技能擋著。在 技能 › Codeg 管理的 中把它改名後，才能使用內建的這一項。"
+        "nameTaken": "你有一項名為 codeg-extension-authoring 的技能擋著。在 技能 › SCode 管理的 中把它改名後，才能使用內建的這一項。"
       }
     }
   },
@@ -15196,7 +15196,7 @@
       "done": "專案"
     },
     "welcome": {
-      "title": "歡迎使用 Codeg",
+      "title": "歡迎使用 SCode",
       "tagline": "一個工作區，匯集你所有的程式開發智能體。",
       "languageLabel": "語言",
       "languageSaveFailed": "無法變更語言：{message}",
@@ -15219,7 +15219,7 @@
     },
     "history": {
       "heading": "匯入歷史記錄（選填）",
-      "description": "Codeg 可以讀取智能體的歷史記錄，匯入你使用過的資料夾和會話。",
+      "description": "SCode 可以讀取智能體的歷史記錄，匯入你使用過的資料夾和會話。",
       "hint": "會先列出找到的內容，再由你選擇要匯入哪些。",
       "lockedNoAgent": "有智能體就緒後即可使用。",
       "findProjects": "尋找我的專案",
@@ -15272,7 +15272,7 @@
       "enable": "啟用",
       "install": "安裝",
       "installRuntime": "安裝 {runtime}",
-      "useManaged": "使用 Codeg 的版本",
+      "useManaged": "使用 SCode 的版本",
       "updateMine": "更新我的版本",
       "signIn": "登入",
       "repairSharedFolder": "修復共用資料夾",
@@ -15283,7 +15283,7 @@
       "updateAvailable": "有可用的更新：{version}",
       "heldBack": "暫緩更新到 {version}",
       "rolledBack": "已從 {from} 復原到 {to}",
-      "unusedInstall": "還裝有版本 {version}，但 Codeg 先找到並啟動的是 {path}。刪除或重新命名它之後，在這裡升級才會生效。",
+      "unusedInstall": "還裝有版本 {version}，但 SCode 先找到並啟動的是 {path}。刪除或重新命名它之後，在這裡升級才會生效。",
       "credentialExpiring": "登入將於 {at} 到期"
     },
     "retry": "重試",
@@ -15316,13 +15316,13 @@
   },
   "AgentAuth": {
     "title": "登入 {agent}",
-    "description": "登入後，Codeg 就能以你的帳號執行 {agent}。",
+    "description": "登入後，SCode 就能以你的帳號執行 {agent}。",
     "starting": "正在開始登入…",
     "waiting": "正在等待登入…",
     "verifying": "正在檢查登入狀態…",
     "browser": {
       "body": "在瀏覽器裡完成登入。",
-      "elsewhere": "這次登入開在執行 Codeg 的那台電腦的瀏覽器裡。請在那裡完成，或改用代碼登入。",
+      "elsewhere": "這次登入開在執行 SCode 的那台電腦的瀏覽器裡。請在那裡完成，或改用代碼登入。",
       "reopen": "重新開啟頁面"
     },
     "deviceCode": {
@@ -15346,13 +15346,13 @@
     },
     "ownCommand": {
       "title": "用 {agent} 自己的命令登入",
-      "body": "Codeg 不能替 {agent} 登入，請在執行 Codeg 的電腦上開啟終端機完成登入。如果 {agent} 支援 API 金鑰，也可以填到 設定 → 智能體 → {agent} → 進階 → 環境變數。",
+      "body": "SCode 不能替 {agent} 登入，請在執行 SCode 的電腦上開啟終端機完成登入。如果 {agent} 支援 API 金鑰，也可以填到 設定 → 智能體 → {agent} → 進階 → 環境變數。",
       "notYet": "仍顯示未登入。請先完成登入，再試一次。",
       "checkFailed": "無法檢查登入狀態：{error}"
     },
     "unknown": {
       "title": "無法在這裡顯示這種登入方式",
-      "body": "這個版本的 Codeg 不認得這種登入方式。你可以關閉這個視窗，改用智能體自己的工具登入。"
+      "body": "這個版本的 SCode 不認得這種登入方式。你可以關閉這個視窗，改用智能體自己的工具登入。"
     },
     "useTerminal": "改用終端機",
     "succeeded": {
@@ -15366,9 +15366,9 @@
       "noDetail": "智能體沒有說明原因，請再試一次。",
       "still_signed_out": "{agent} 仍顯示未登入，可能沒選帳號，或中途離開了。",
       "command_failed": "登入指令出錯結束，原因可以看下方終端機的輸出。",
-      "no_sign_in": "Codeg 無法替 {agent} 登入，請用它自己的工具登入。",
-      "needs_local_browser": "此登入需要使用執行 Codeg 的那台電腦上的瀏覽器，請在那台電腦上登入 {agent}。",
-      "not_installed": "Codeg 找不到可用的 {agent}。請先在智能體設定中安裝或更新，然後再試一次。",
+      "no_sign_in": "SCode 無法替 {agent} 登入，請用它自己的工具登入。",
+      "needs_local_browser": "此登入需要使用執行 SCode 的那台電腦上的瀏覽器，請在那台電腦上登入 {agent}。",
+      "not_installed": "SCode 找不到可用的 {agent}。請先在智能體設定中安裝或更新，然後再試一次。",
       "cannotTellTitle": "登入好了嗎？",
       "cannot_tell": "{agent} 已經結束，沒有說明是否登入成功。如果已經登入，按「我已登入」即可。",
       "timed_out": "15 分鐘沒有完成，已自動結束。",
@@ -15497,8 +15497,8 @@
     "decline": "拒絕",
     "submitFailed": "回答沒有送出，請再試一次。",
     "unknown": {
-      "title": "智能體提出了 Codeg 無法顯示的請求",
-      "description": "這個版本的 Codeg 不認得這類請求。你可以拒絕它，讓智能體繼續。"
+      "title": "智能體提出了 SCode 無法顯示的請求",
+      "description": "這個版本的 SCode 不認得這類請求。你可以拒絕它，讓智能體繼續。"
     },
     "form": {
       "title": "智能體需要你提供一些資訊",
@@ -15538,7 +15538,7 @@
     "copyLog": "複製日誌",
     "install": {
       "title": "安裝 {agent}",
-      "description": "Codeg 會安裝自己專用的 {agent}，絕不會更動你自行安裝的版本。",
+      "description": "SCode 會安裝自己專用的 {agent}，絕不會更動你自行安裝的版本。",
       "loading": "正在確認要安裝的內容…",
       "loadFailed": "無法確認要安裝的內容：{message}",
       "reload": "再試一次",
@@ -15575,28 +15575,28 @@
     },
     "choose": {
       "title": "選擇已安裝的執行檔",
-      "description": "指定一個已安裝好的 {agent}，Codeg 會直接使用它，不再另外安裝。",
+      "description": "指定一個已安裝好的 {agent}，SCode 會直接使用它，不再另外安裝。",
       "label": "{agent} 執行檔的路徑",
       "placeholder": "程式的完整路徑",
       "browse": "選擇檔案",
       "use": "使用此執行檔",
       "cancel": "取消",
       "done": "完成",
-      "used": "Codeg 將使用此執行檔。",
-      "usedVersion": "Codeg 將使用此路徑的 {agent} {version}。",
-      "tooOldNeeds": "這是 {version} 版，版本過舊：Codeg 需要 {min} 以上版本。",
-      "tooOld": "此版本對 Codeg 來說過舊。",
-      "broken": "已知此版本無法與 Codeg 搭配使用，請選擇其他版本。",
-      "notFound": "Codeg 無法從此路徑執行 {agent}。",
-      "refused": "Codeg 不接受此路徑。",
+      "used": "SCode 將使用此執行檔。",
+      "usedVersion": "SCode 將使用此路徑的 {agent} {version}。",
+      "tooOldNeeds": "這是 {version} 版，版本過舊：SCode 需要 {min} 以上版本。",
+      "tooOld": "此版本對 SCode 來說過舊。",
+      "broken": "已知此版本無法與 SCode 搭配使用，請選擇其他版本。",
+      "notFound": "SCode 無法從此路徑執行 {agent}。",
+      "refused": "SCode 不接受此路徑。",
       "notExecutable": "{path} 不是可以執行的程式。"
     },
     "diagnostics": {
       "title": "找到的 {agent} 執行檔",
-      "description": "依 Codeg 尋找的順序列出，並說明各個執行檔為何被採用或略過。",
+      "description": "依 SCode 尋找的順序列出，並說明各個執行檔為何被採用或略過。",
       "loading": "正在尋找執行檔…",
       "loadFailed": "無法列出執行檔：{message}",
-      "empty": "Codeg 在會尋找的位置都沒有找到 {agent}。",
+      "empty": "SCode 在會尋找的位置都沒有找到 {agent}。",
       "listLabel": "找到的執行檔",
       "noVersion": "版本不明",
       "origin": {
@@ -15605,7 +15605,7 @@
         "login_shell": "登入 shell 的 PATH",
         "vendor_dir": "官方安裝程式的資料夾",
         "version_manager": "版本管理工具",
-        "managed": "Codeg 的版本",
+        "managed": "SCode 的版本",
         "unknown": "其他位置"
       },
       "verdict": {
@@ -15621,7 +15621,7 @@
       },
       "updateMine": {
         "title": "更新我的版本",
-        "description": "Codeg 絕不會更動你自行安裝的版本。以下指令會依原本的安裝方式更新它：",
+        "description": "SCode 絕不會更動你自行安裝的版本。以下指令會依原本的安裝方式更新它：",
         "run": "在終端機中執行",
         "rechecking": "更新已完成，正在重新檢查 {agent}…",
         "startFailed": "無法開啟終端機：{message}"
@@ -15638,7 +15638,7 @@
       "background_work_stopped": "已停止背景工作：{tasks}",
       "folder_config_skipped": "已略過資料夾設定：{path}",
       "shared_folder_repaired": "已修復共用資料夾：{moved}",
-      "request_declined": "{agent} 請求了此版本 Codeg 不支援的功能（{name}），已拒絕。更新 Codeg 也許能解決。",
+      "request_declined": "{agent} 請求了此版本 SCode 不支援的功能（{name}），已拒絕。更新 SCode 也許能解決。",
       "not_switched": "無法換到 {name}，會話留在原來的接入方式上：{error}",
       "not_kept_whole": "無法保留完整對話，{name} 只帶了最近內容繼續。",
       "history_unreadable": "會話中有一部分已經無法從智能體的檔案裡讀到。"
@@ -15702,9 +15702,9 @@
       "local": "本機",
       "localServer": "伺服器",
       "localHint": "錄音只留在本機。{model}，需下載 {size}。",
-      "localServerHint": "錄音只會傳送到你的 Codeg 伺服器。{model}，需下載 {size}。",
+      "localServerHint": "錄音只會傳送到你的 SCode 伺服器。{model}，需下載 {size}。",
       "localReady": "{model} 已就緒。",
-      "localMissing": "目前安裝的 Codeg 不含語音引擎。",
+      "localMissing": "目前安裝的 SCode 不含語音引擎。",
       "recommended": "推薦",
       "download": "下載",
       "downloading": "正在下載 {received} / {total}",
@@ -15737,7 +15737,7 @@
     },
     "errors": {
       "not_configured": "尚未設定語音輸入。",
-      "engine_missing": "目前安裝的 Codeg 不含語音引擎。請改用雲端服務，或更新 Codeg。",
+      "engine_missing": "目前安裝的 SCode 不含語音引擎。請改用雲端服務，或更新 SCode。",
       "engine_missing_dev": "這個開發版沒有語音引擎。",
       "model_missing": "尚未下載語音模型。",
       "model_in_use": "模型正在使用中，請稍後重試。",
@@ -15761,10 +15761,10 @@
       "polish_not_configured": "請先選擇用於潤飾的智能體。",
       "polish_failed": "潤飾失敗。",
       "internal": "語音輸入失敗，詳情請查看日誌。",
-      "mic_insecure": "瀏覽器不允許一般 http 頁面使用麥克風。請透過 HTTPS、中繼或手機 App 開啟 Codeg。",
+      "mic_insecure": "瀏覽器不允許一般 http 頁面使用麥克風。請透過 HTTPS、中繼或手機 App 開啟 SCode。",
       "mic_unsupported": "這個瀏覽器不支援錄音。",
-      "mic_app_outdated": "請更新 Codeg App 後再使用麥克風。",
-      "mic_denied": "Codeg 沒有麥克風權限，請在系統設定或瀏覽器設定中允許。",
+      "mic_app_outdated": "請更新 SCode App 後再使用麥克風。",
+      "mic_denied": "SCode 沒有麥克風權限，請在系統設定或瀏覽器設定中允許。",
       "mic_missing": "找不到麥克風。",
       "mic_busy": "無法開啟麥克風，可能正被其他程式使用。",
       "mic_silent": "沒有聽到聲音。"
@@ -15786,16 +15786,16 @@
       "local": "本機",
       "localServer": "伺服器",
       "localHint": "錄音不會離開本機。",
-      "localServerHint": "錄音只會傳送到你的 Codeg 伺服器。",
+      "localServerHint": "錄音只會傳送到你的 SCode 伺服器。",
       "cloud": "雲端",
       "cloudHint": "錄音會傳送給模型供應商。"
     },
     "local": {
       "title": "語音模型",
-      "engineMissing": "目前安裝的 Codeg 不含語音引擎。",
+      "engineMissing": "目前安裝的 SCode 不含語音引擎。",
       "engineMissingDev": "這個開發版沒有語音引擎，請用「pnpm tauri:prepare-sidecars --speech」建置。",
       "recommended": "推薦",
-      "nanoHint": "綜合首選：準確、快速，Codeg 支援的介面語言都能辨識。",
+      "nanoHint": "綜合首選：準確、快速，SCode 支援的介面語言都能辨識。",
       "qwenHint": "辨識中文和中英夾雜更準確，聽寫時就能用上你的詞彙表。有顯示卡時效果最好。",
       "senseHint": "檔案最小、最省記憶體，適合中文、英文和日文。",
       "size": "{size}",
@@ -16219,7 +16219,7 @@
       "to": "終端機會改用 {to}。",
       "written": "會把它的位址、金鑰和模型寫進：",
       "takenOut": "會去掉這裡面的位址和金鑰，改用登入的帳號：",
-      "copies": "裡面會蓋過它的設定也會去掉，其他內容不變。Codeg 會把改之前的留一份備份。",
+      "copies": "裡面會蓋過它的設定也會去掉，其他內容不變。SCode 會把改之前的留一份備份。",
       "ownLeaves": "「{name}」會從清單移除，因為之後終端機用的就是這一條。",
       "keep": {
         "as_provider": "想留著它，先把它存成模型供應商。",
@@ -16279,15 +16279,15 @@
       "other": "暫時不能用"
     },
     "why": {
-      "in_order": "Codeg 按清單順序選的",
-      "last_used": "Codeg 選了上次用的",
-      "most_left": "Codeg 按剩餘額度選的",
-      "soonest_reset": "Codeg 按重設時間選的",
-      "take_turns": "Codeg 輪流選的",
+      "in_order": "SCode 按清單順序選的",
+      "last_used": "SCode 選了上次用的",
+      "most_left": "SCode 按剩餘額度選的",
+      "soonest_reset": "SCode 按重設時間選的",
+      "take_turns": "SCode 輪流選的",
       "fixed": "已設定固定用它",
       "as_parent": "和發起它的會話一樣",
-      "switched": "{from} 無法使用時，Codeg 換到了這裡",
-      "went_back": "可以用之後，Codeg 換了回來"
+      "switched": "{from} 無法使用時，SCode 換到了這裡",
+      "went_back": "可以用之後，SCode 換了回來"
     },
     "switching": "正在換到 {name}…",
     "failed": "無法換到 {name}",
@@ -16362,7 +16362,7 @@
     "remember": "以後都這樣",
     "waiting": {
       "title": "{time} 自動繼續",
-      "hint": "關掉 Codeg 或電腦睡眠也不會丟",
+      "hint": "關掉 SCode 或電腦睡眠也不會丟",
       "checking": "正在確認能不能繼續…",
       "cancel": "取消"
     },
@@ -16505,7 +16505,7 @@
   },
   "AfterRestartSettings": {
     "title": "重新啟動後接著做",
-    "description": "更新、當機或電腦重新開機後，Codeg 再次啟動時，當時在工作的智能體會從停下的地方接著做，照常使用你的帳號額度。關閉時，每個對話只顯示「繼續」按鈕。",
+    "description": "更新、當機或電腦重新開機後，SCode 再次啟動時，當時在工作的智能體會從停下的地方接著做，照常使用你的帳號額度。關閉時，每個對話只顯示「繼續」按鈕。",
     "saveFailed": "儲存失敗：{message}"
   }
 }

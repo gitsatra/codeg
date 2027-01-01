@@ -272,16 +272,16 @@
     "autostartSaveFailed": "Échec de l’enregistrement des paramètres de lancement au démarrage : {message}",
     "autostartUnavailable": "Impossible de lire l’entrée de démarrage de cet ordinateur : {message}",
     "cliAccessTitle": "Accès en ligne de commande",
-    "cliAccessDescription": "Permet à la commande codeg-cli de cet ordinateur d'exécuter des prompts via Codeg : depuis des scripts, des tâches CI ou les terminaux de Codeg. Seul cet ordinateur peut se connecter, avec une clé conservée dans un fichier privé.",
+    "cliAccessDescription": "Permet à la commande codeg-cli de cet ordinateur d'exécuter des prompts via SCode : depuis des scripts, des tâches CI ou les terminaux de SCode. Seul cet ordinateur peut se connecter, avec une clé conservée dans un fichier privé.",
     "cliAccessEndpointFile": "Fichier de connexion :",
     "cliAccessExample": "Exemple :",
-    "cliAccessOff": "Désactivé : codeg-cli sur cet ordinateur ne peut pas joindre Codeg.",
+    "cliAccessOff": "Désactivé : codeg-cli sur cet ordinateur ne peut pas joindre SCode.",
     "cliAccessUnavailable": "L'accès en ligne de commande n'a pas pu démarrer : {message}",
     "cliAccessSaveFailed": "Impossible de modifier l'accès en ligne de commande : {message}",
     "cliToolInstall": "Installer l'outil en ligne de commande",
     "cliToolInstalled": "{command} est dans votre PATH :",
     "cliToolPackage": "{command} est fourni avec le paquet, dans votre PATH :",
-    "cliToolNotInstalled": "Mettez {command} dans votre PATH pour qu'un terminal hors de Codeg le trouve.",
+    "cliToolNotInstalled": "Mettez {command} dans votre PATH pour qu'un terminal hors de SCode le trouve.",
     "cliToolConflict": "Laissé tel quel : {message}",
     "cliToolNote": "Remarque : {message}",
     "cliToolInstalledToast": "{command} est dans votre PATH. Ouvrez un nouveau terminal pour l'utiliser.",
@@ -855,7 +855,7 @@
     "hostTools": {
       "label": "Laisser l'agent gérer les fichiers et les commandes",
       "description": "Les opérations sur les fichiers et le terminal utilisent les propres permissions de l'agent. codeg n'ajoute aucun bac à sable et désactive la délégation. N'activez ceci que si un bac à sable est configuré pour l'agent.",
-      "nativeDescription": "{agent} gère toujours ses propres fichiers et commandes. Si cette option est activée, Codeg ne lui donne pas non plus d'outils de délégation ni d'extension, qui s'exécuteraient hors de son bac à sable."
+      "nativeDescription": "{agent} gère toujours ses propres fichiers et commandes. Si cette option est activée, SCode ne lui donne pas non plus d'outils de délégation ni d'extension, qui s'exécuteraient hors de son bac à sable."
     },
     "nativeJsonConfig": "Configuration JSON native",
     "multiAgent": {
@@ -1151,7 +1151,7 @@
       "autoCompactHint": "Codex compacte une conversation dès qu'elle atteint ce nombre de tokens, au plus tard à 90% de la fenêtre de contexte. Laissez vide pour que Codex décide.",
       "autoCompactError": "Saisissez un nombre entier supérieur à zéro.",
       "configTomlNative": "config.toml (natif)",
-      "managedKeysHint": "Tant que Codeg publie la liste de modèles, il écrit lui-même model_catalog_json et la clé racine model. Modifiez-les dans la liste de modèles, sous « Valeurs par défaut »."
+      "managedKeysHint": "Tant que SCode publie la liste de modèles, il écrit lui-même model_catalog_json et la clé racine model. Modifiez-les dans la liste de modèles, sous « Valeurs par défaut »."
     },
     "gemini": {
       "viewAuthDoc": "Voir la documentation d’authentification",
@@ -1204,7 +1204,7 @@
         "noKeyMethod": "Ce fournisseur n’utilise pas de clé d’API. Connectez-vous depuis un terminal : opencode auth login",
         "getKey": "Obtenir la clé API",
         "apiKey": "Clé API",
-        "apiKeyHint": "Conservée dans le magasin d’identifiants d’OpenCode, pas dans sa configuration. Codeg ne l’affiche plus.",
+        "apiKeyHint": "Conservée dans le magasin d’identifiants d’OpenCode, pas dans sa configuration. SCode ne l’affiche plus.",
         "apiKeyEditHint": "Laissez vide pour garder la clé enregistrée ; une nouvelle clé la remplace.",
         "baseUrlOptional": "Remplacer l''URL de base (facultatif)",
         "providerId": "ID du fournisseur",
@@ -1287,7 +1287,7 @@
         "defaultAgent": "Agent par défaut",
         "defaultAgentHint": "Agent principal utilisé par une nouvelle session. Vide ou inconnu retombe sur build.",
         "autoUpdate": "Mises à jour (TUI)",
-        "autoUpdateHint": "Pour l’application terminal d’OpenCode ; l’OpenCode lancé par Codeg (opencode acp) ne se met jamais à jour seul.",
+        "autoUpdateHint": "Pour l’application terminal d’OpenCode ; l’OpenCode lancé par SCode (opencode acp) ne se met jamais à jour seul.",
         "autoUpdateOn": "Mettre à jour automatiquement",
         "autoUpdateNotify": "Notifier seulement",
         "autoUpdateOff": "Jamais",
@@ -1298,7 +1298,7 @@
         "backgroundCompaction": "Compaction en arrière-plan",
         "backgroundCompactionHint": "Activé par défaut. Prépare des résumés en arrière-plan ; même inutilisés, ils consomment des jetons.",
         "todo": "Outil de liste de tâches",
-        "todoHint": "Expérimental : donne à l’agent l’outil todowrite, pour que Codeg affiche son plan sous forme de liste de tâches.",
+        "todoHint": "Expérimental : donne à l’agent l’outil todowrite, pour que SCode affiche son plan sous forme de liste de tâches.",
         "fields": {
           "subagentDepth": "Profondeur des sous-agents",
           "preserveRecentTokens": "Tokens conservés tels quels",
@@ -1426,7 +1426,7 @@
     },
     "errors": {
       "windowsFileLocked": "Les fichiers de {name} sont utilisés par une session en cours, Windows ne peut donc pas les remplacer. Fermez toutes les sessions {name}, puis réessayez.",
-      "otherCopyStarted": "La nouvelle version est installée, mais Codeg trouve d’abord une version plus ancienne de {name} sur cet ordinateur et continue de la lancer. Les paramètres de l’agent indiquent où elle se trouve.",
+      "otherCopyStarted": "La nouvelle version est installée, mais SCode trouve d’abord une version plus ancienne de {name} sur cet ordinateur et continue de la lancer. Les paramètres de l’agent indiquent où elle se trouve.",
       "nativeJsonMustBeObject": "La configuration JSON native doit être un objet",
       "nativeJsonInvalid": "Erreur de format de configuration JSON native : {message}",
       "openCodeConfigUnreadable": "Le fichier de configuration d’OpenCode contient une erreur de syntaxe. Corrigez-la d’abord dans l’éditeur JSON natif.",
@@ -1461,7 +1461,7 @@
       "undetected": "Version non détectée",
       "recommended": "Recommandée : {version}",
       "localInstalled": "Installé.",
-      "systemInstalled": "Géré par son propre programme d'installation ; Codeg le lance tel quel.",
+      "systemInstalled": "Géré par son propre programme d'installation ; SCode le lance tel quel.",
       "systemInstalledUpdatable": "Installation officielle ; Mettre à niveau lance son propre outil de mise à jour.",
       "systemMissing": "Introuvable sur cette machine. Installez-le avec le programme d'installation officiel, puis actualisez.",
       "platformUnsupported": "La plateforme actuelle ne prend pas en charge cet agent.",
@@ -1565,7 +1565,7 @@
     "customAgentNameLabel": "Nom affiché",
     "customAgentVersionLabel": "Version",
     "customAgentSpecLabel": "Paramètres de lancement (JSON)",
-    "customAgentSpecHint": "Comment Codeg lance l’agent : npx, uvx ou binary, au format du registre ACP, ou collez une entrée de registre complète. Pour npx/uvx, définissez cmd si l’exécutable diffère de la valeur par défaut déduite du paquet ; binary est organisé par clé de plateforme ({platform}), cmd étant le chemin dans l’archive et sha256 facultatif.",
+    "customAgentSpecHint": "Comment SCode lance l’agent : npx, uvx ou binary, au format du registre ACP, ou collez une entrée de registre complète. Pour npx/uvx, définissez cmd si l’exécutable diffère de la valeur par défaut déduite du paquet ; binary est organisé par clé de plateforme ({platform}), cmd étant le chemin dans l’archive et sha256 facultatif.",
     "customAgentTemplateLabel": "Modèles",
     "customAgentKindLabel": "Lancer via",
     "customAgentInvalidJson": "JSON invalide",
@@ -1616,7 +1616,7 @@
     "customAgentRemoveConfirm": "Supprimer {name} ? Les conversations existantes sont conservées, mais l'agent ne pourra plus être lancé.",
     "customAgentRemoved": "{name} supprimé",
     "zcode": {
-      "runtimeHint": "Codeg lance la CLI fournie avec l’application ZCode. Si elle est introuvable, définissez ZCODE_BIN (CLI) et ZCODE_NODE (Node.js)."
+      "runtimeHint": "SCode lance la CLI fournie avec l’application ZCode. Si elle est introuvable, définissez ZCODE_BIN (CLI) et ZCODE_NODE (Node.js)."
     },
     "list": {
       "columns": {
@@ -1863,7 +1863,7 @@
   },
   "LoginPage": {
     "documentTitle": "Connexion - codeg",
-    "brand": "Codeg",
+    "brand": "SCode",
     "subtitle": "Saisissez votre jeton d'accès pour vous connecter à l'application de bureau",
     "tokenPlaceholder": "Jeton d'accès",
     "connect": "Se connecter",
@@ -2565,11 +2565,11 @@
         "viaRelay": "via {relay}",
         "browsers": "{count, plural, one {# navigateur} other {# navigateurs}}",
         "settings": "Paramètres d’accès à distance",
-        "confirmDescription": "L’accès direct écoutera sur {address}. Tout appareil de votre réseau pourra alors accéder à Codeg — y compris ses terminaux et ses agents — avec le jeton d’accès.",
+        "confirmDescription": "L’accès direct écoutera sur {address}. Tout appareil de votre réseau pourra alors accéder à SCode — y compris ses terminaux et ses agents — avec le jeton d’accès.",
         "stopFailed": "Impossible d’arrêter l’accès direct",
         "cancel": "Annuler",
         "confirmStart": "Démarrer",
-        "confirmTitle": "Ouvrir Codeg à votre réseau ?",
+        "confirmTitle": "Ouvrir SCode à votre réseau ?",
         "copyAddress": "Copier l’adresse",
         "status": {
           "anyNetwork": "Accessible depuis n’importe quel réseau",
@@ -3482,10 +3482,10 @@
           "turnFailedMaxTurnRequests": "{agent} a atteint le nombre maximal de requêtes autorisées pour ce tour.",
           "turnFailedUnknown": "{agent} a terminé le tour avec une raison d'arrêt inconnue.",
           "turnFailedAuthRequired": "{agent} a besoin que vous vous reconnectiez avant de pouvoir exécuter ce tour. Connectez-vous depuis les Paramètres, puis renvoyez le message.",
-          "turnFailedAuthRequiredCustom": "{agent} a besoin que vous vous reconnectiez avant de pouvoir exécuter ce tour. Codeg ne peut pas le faire à votre place. Sur l’ordinateur où Codeg s’exécute, connectez-vous avec la commande propre à {agent} ou, s’il accepte une clé API, ajoutez-la dans Paramètres → Agents → {agent} → Avancé → Variables d’environnement. Renvoyez ensuite le message.",
+          "turnFailedAuthRequiredCustom": "{agent} a besoin que vous vous reconnectiez avant de pouvoir exécuter ce tour. SCode ne peut pas le faire à votre place. Sur l’ordinateur où SCode s’exécute, connectez-vous avec la commande propre à {agent} ou, s’il accepte une clé API, ajoutez-la dans Paramètres → Agents → {agent} → Avancé → Variables d’environnement. Renvoyez ensuite le message.",
           "agentAuthRequired": "{agent} n'a pas pu démarrer de session : aucun identifiant utilisable. Reconnecte-toi depuis Paramètres → Agents → {agent}, puis rouvre cette conversation.",
-          "agentAuthRequiredCustom": "{agent} n’a pas pu démarrer de session : aucun identifiant utilisable. Codeg ne peut pas se connecter à votre place. Sur l’ordinateur où Codeg s’exécute, connectez-vous avec la commande propre à {agent} ou, s’il accepte une clé API, ajoutez-la dans Paramètres → Agents → {agent} → Avancé → Variables d’environnement. Rouvrez ensuite cette conversation.",
-          "agentRuntimeOutdated": "{agent} est trop ancien pour cette version de Codeg. Mets-le à jour, puis rouvre cette conversation.",
+          "agentAuthRequiredCustom": "{agent} n’a pas pu démarrer de session : aucun identifiant utilisable. SCode ne peut pas se connecter à votre place. Sur l’ordinateur où SCode s’exécute, connectez-vous avec la commande propre à {agent} ou, s’il accepte une clé API, ajoutez-la dans Paramètres → Agents → {agent} → Avancé → Variables d’environnement. Rouvrez ensuite cette conversation.",
+          "agentRuntimeOutdated": "{agent} est trop ancien pour cette version de SCode. Mets-le à jour, puis rouvre cette conversation.",
           "workspaceTrustDeclined": "{agent} n’a pas démarré : vous avez choisi de ne pas faire confiance à ce dossier ({path}).",
           "cursorWorkspaceTrustRequired": "{agent} n’ouvrira pas ce dossier tant que tu ne lui fais pas confiance : {path}",
           "cursorWorkspaceTrustRequiredDetail": "Faire confiance au dossier permet à {agent} de charger sa propre configuration .cursor (règles, serveurs MCP, réglages de la CLI) : ne fais confiance qu’aux dossiers dont tu connais le contenu. En mode Tout exécuter, {agent} saute cette vérification.",
@@ -3892,7 +3892,7 @@
         "showMore": "Afficher plus",
         "showLess": "Afficher moins",
         "resizeWidth": "Faites glisser pour ajuster la largeur du chat · double-clic pour réinitialiser",
-        "remoteTooOld": "Le Codeg de l’hôte distant est trop ancien pour afficher ses conversations ici. Mettez-le à jour là-bas, puis rechargez.",
+        "remoteTooOld": "Le SCode de l’hôte distant est trop ancien pour afficher ses conversations ici. Mettez-le à jour là-bas, puis rechargez.",
         "editMessageRestoreFiles": "Rétablir aussi les fichiers tels qu'ils étaient avant ce message"
       },
       "liveTurnStats": {
@@ -4399,11 +4399,11 @@
         "collapse": "Replier"
       },
       "cutOffTurn": {
-        "text": "Codeg s’est fermé avant la fin de ce tour.",
+        "text": "SCode s’est fermé avant la fin de ce tour.",
         "continue": "Continuer",
-        "message": "Codeg a redémarré et le dernier tour a été interrompu. Avant de répéter quoi que ce soit, vérifie ce qui a déjà pris effet, puis termine le reste. Si tu attendais une réponse ou une autorisation, redemande.",
-        "textTasks": "{count, plural, one {Une tâche en arrière-plan était} other {# tâches en arrière-plan étaient}} encore en cours quand Codeg s’est fermé.",
-        "messageTasks": "Codeg a redémarré et ces tâches que tu avais laissées en arrière-plan se sont arrêtées avec lui :\n{tasks}\n\nVérifie ce qu’elles ont déjà fait, relance ce qui est encore nécessaire, puis poursuis ce qui les attendait.",
+        "message": "SCode a redémarré et le dernier tour a été interrompu. Avant de répéter quoi que ce soit, vérifie ce qui a déjà pris effet, puis termine le reste. Si tu attendais une réponse ou une autorisation, redemande.",
+        "textTasks": "{count, plural, one {Une tâche en arrière-plan était} other {# tâches en arrière-plan étaient}} encore en cours quand SCode s’est fermé.",
+        "messageTasks": "SCode a redémarré et ces tâches que tu avais laissées en arrière-plan se sont arrêtées avec lui :\n{tasks}\n\nVérifie ce qu’elles ont déjà fait, relance ce qui est encore nécessaire, puis poursuis ce qui les attendait.",
         "lostTasks": "Ces tâches en arrière-plan se sont arrêtées en même temps :\n{tasks}"
       },
       "collab": {
@@ -4592,7 +4592,7 @@
     "listSeparator": ", ",
     "manageOnComputer": {
       "title": "À gérer sur l’ordinateur",
-      "embedded": "Vous accédez à ce Codeg via un relais. Pour activer ou désactiver les méthodes d’accès, ou pour associer ou retirer des appareils, ouvrez Codeg directement plutôt que via un relais : sur l’ordinateur où il tourne, ou par l’accès direct.",
+      "embedded": "Vous accédez à ce SCode via un relais. Pour activer ou désactiver les méthodes d’accès, ou pour associer ou retirer des appareils, ouvrez SCode directement plutôt que via un relais : sur l’ordinateur où il tourne, ou par l’accès direct.",
       "elsewhere": "Cette fenêtre est connectée à un autre hôte. Gérez son accès à distance sur cet hôte."
     },
     "dialogs": {
@@ -4660,7 +4660,7 @@
           "unreachable": "Impossible de joindre cette adresse. Vérifiez que le relais tourne et qu’il est joignable depuis cet ordinateur.",
           "certificate": "Le certificat du relais n’est pas approuvé. Un relais auto-hébergé a besoin d’un certificat approuvé par les navigateurs.",
           "not_a_relay": "Cette adresse n’est pas un codeg-relay.",
-          "unsupported_version": "Ce relais utilise une version de protocole que ce Codeg ne prend pas en charge. Mettez à jour le relais ou Codeg.",
+          "unsupported_version": "Ce relais utilise une version de protocole que ce SCode ne prend pas en charge. Mettez à jour le relais ou SCode.",
           "no_access_key_mode": "Ce relais n’accepte pas les clés d’accès : il ne peut donc pas être ajouté comme relais auto-hébergé.",
           "key_rejected": "Le relais a refusé la clé d’accès. Copiez à nouveau le lien qu’il a affiché.",
           "duplicate": "Ce relais a déjà été ajouté.",
@@ -4745,7 +4745,7 @@
         "srn_region_unknown": "Cette région SpaceRing n’est plus proposée. Choisissez-en une autre.",
         "srn_region_retired": "Cette région SpaceRing va être retirée et ne peut plus être choisie. Choisissez-en une autre.",
         "relay_unavailable": "L’accès par relais démarre encore. Réessayez dans un instant.",
-        "shared_token_required": "Ce navigateur est connecté en tant qu’un des appareils, il ne peut donc pas changer qui peut se connecter. Il faut pour cela le jeton d’accès lui-même, ou Codeg sur l’ordinateur où il tourne.",
+        "shared_token_required": "Ce navigateur est connecté en tant qu’un des appareils, il ne peut donc pas changer qui peut se connecter. Il faut pour cela le jeton d’accès lui-même, ou SCode sur l’ordinateur où il tourne.",
         "not_found": "Cela n’existe plus ; c’était peut-être tout juste retiré ailleurs.",
         "identity_unavailable": "Impossible de lire l’identité de relais de cet ordinateur (trousseau verrouillé ?). Déverrouillez-le et réessayez."
       },
@@ -4784,8 +4784,8 @@
       "listenServerHint": "Défini par les paramètres de démarrage du serveur (CODEG_PORT / CODEG_HOST).",
       "saveConfigFailed": "Impossible d’enregistrer les paramètres de l’accès direct",
       "stopFailed": "Impossible de désactiver l’accès direct",
-      "confirmTitle": "Ouvrir Codeg au réseau local ?",
-      "confirmDescription": "L’accès direct écoutera sur {address}. Tout appareil du même réseau pourra accéder à Codeg avec le jeton d’accès, y compris ses terminaux et ses agents.",
+      "confirmTitle": "Ouvrir SCode au réseau local ?",
+      "confirmDescription": "L’accès direct écoutera sur {address}. Tout appareil du même réseau pourra accéder à SCode avec le jeton d’accès, y compris ses terminaux et ses agents.",
       "confirmStart": "Activer",
       "cancel": "Annuler",
       "copy": "Copier",
@@ -4812,7 +4812,7 @@
       "portDefault": "Par défaut : {port}",
       "tokenHint": "Un nouveau navigateur entre une fois avec lui, puis passe à son propre jeton d’appareil",
       "lockedWhileRunning": "Désactivez l’accès direct pour le modifier",
-      "stalePortHint": "Codeg ne peut pas l’utiliser tant qu’il n’est pas libre : choisissez un autre port ou arrêtez le processus qui l’occupe"
+      "stalePortHint": "SCode ne peut pas l’utiliser tant qu’il n’est pas libre : choisissez un autre port ou arrêtez le processus qui l’occupe"
     },
     "devices": {
       "title": "Appareils",
@@ -4851,7 +4851,7 @@
       "loading": "Chargement des appareils…",
       "relayUnavailable": "Impossible de lire les appareils appairés par QR."
     },
-    "description": "Utilisez le Codeg de cet ordinateur depuis votre téléphone ou un autre ordinateur.",
+    "description": "Utilisez le SCode de cet ordinateur depuis votre téléphone ou un autre ordinateur.",
     "expand": "Développer",
     "collapse": "Réduire",
     "methods": {
@@ -4863,7 +4863,7 @@
       "label": "État de l’accès à distance",
       "add": "Ajouter un appareil",
       "offTitle": "L’accès à distance n’est pas encore activé",
-      "offDescription": "Activez-le pour continuer à utiliser le Codeg de cet ordinateur depuis votre téléphone ou un autre ordinateur. Le relais SpaceRing est recommandé : il fonctionne sur tout réseau, est chiffré de bout en bout et n’exige aucun port ouvert.",
+      "offDescription": "Activez-le pour continuer à utiliser le SCode de cet ordinateur depuis votre téléphone ou un autre ordinateur. Le relais SpaceRing est recommandé : il fonctionne sur tout réseau, est chiffré de bout en bout et n’exige aucun port ouvert.",
       "turnOnSrn": "Activer avec le relais SpaceRing",
       "useDirect": "Utiliser l’accès direct",
       "turnOnSrnShort": "Activer le relais SpaceRing",
@@ -4896,8 +4896,8 @@
     "spaceRing": "SpaceRing",
     "connect": {
       "title": "Ajouter un appareil",
-      "description": "Scannez avec l’app Codeg de votre téléphone, ou ouvrez-le dans le navigateur d’un autre ordinateur, pour utiliser le Codeg de cet ordinateur sur cet appareil.",
-      "appTitle": "Télécharger l’app Codeg",
+      "description": "Scannez avec l’app SCode de votre téléphone, ou ouvrez-le dans le navigateur d’un autre ordinateur, pour utiliser le SCode de cet ordinateur sur cet appareil.",
+      "appTitle": "Télécharger l’app SCode",
       "appDownload": "Télécharger pour {platform}",
       "tabRelay": "N’importe quel réseau · Scanner pour associer",
       "tabDirect": "Accès direct",
@@ -4922,8 +4922,8 @@
       "relayNoneOnlineDetail": "Les relais activés ne sont pas encore connectés. Le code QR s’affichera ici dès que l’un d’eux le sera.",
       "relaySteps": {
         "scan": {
-          "title": "Scannez avec l’app Codeg",
-          "detail": "Pas encore l’app ? L’appareil photo du téléphone convient aussi et ouvre Codeg dans le navigateur"
+          "title": "Scannez avec l’app SCode",
+          "detail": "Pas encore l’app ? L’appareil photo du téléphone convient aussi et ouvre SCode dans le navigateur"
         },
         "verify": {
           "title": "Vérifiez les chiffres",
@@ -4940,10 +4940,10 @@
       "relayChooser": "Relais par lequel le code QR s’ouvre",
       "via": "Via {relay}",
       "directOffTitle": "L’accès direct est désactivé",
-      "directOffDetail": "Une fois activé, les appareils du même réseau peuvent ouvrir le Codeg de cet ordinateur dans l’app Codeg ou un navigateur.",
+      "directOffDetail": "Une fois activé, les appareils du même réseau peuvent ouvrir le SCode de cet ordinateur dans l’app SCode ou un navigateur.",
       "turnOn": "Activer",
-      "confirmStartTitle": "Ouvrir Codeg au réseau local ?",
-      "confirmStartDescription": "L’accès direct écoutera sur {address}. Tout appareil du même réseau pourra accéder à Codeg avec le jeton d’accès, y compris à ses terminaux et agents.",
+      "confirmStartTitle": "Ouvrir SCode au réseau local ?",
+      "confirmStartDescription": "L’accès direct écoutera sur {address}. Tout appareil du même réseau pourra accéder à SCode avec le jeton d’accès, y compris à ses terminaux et agents.",
       "cancel": "Annuler",
       "directSteps": {
         "network": {
@@ -4960,7 +4960,7 @@
         }
       },
       "addedTitle": "{device} ajouté",
-      "addedDescription": "Désormais, ouvrez-le sur le téléphone : dans l'app Codeg, ou dans le navigateur depuis lequel il a été ajouté (astuce : « Sur l'écran d'accueil »). Vous pouvez le retirer à tout moment dans Réglages → Accès à distance → Appareils.",
+      "addedDescription": "Désormais, ouvrez-le sur le téléphone : dans l'app SCode, ou dans le navigateur depuis lequel il a été ajouté (astuce : « Sur l'écran d'accueil »). Vous pouvez le retirer à tout moment dans Réglages → Accès à distance → Appareils.",
       "addAnother": "En ajouter un autre",
       "finish": "Terminé",
       "qrPairingLabel": "Code QR pour associer un appareil",
@@ -4968,7 +4968,7 @@
       "needsAccessToken": "une confirmation avec le jeton d’accès est nécessaire",
       "directScanSteps": {
         "scan": {
-          "title": "Scanner avec l'app Codeg",
+          "title": "Scanner avec l'app SCode",
           "detail": "Dans l'app sur votre téléphone, ajoutez un ordinateur et scannez ce code"
         },
         "allow": {
@@ -4982,11 +4982,11 @@
       },
       "addManually": "Ajouter manuellement",
       "scanInstead": "Scanner avec l'app",
-      "qrDirectPairingLabel": "Code QR pour ajouter un appareil avec l'app Codeg"
+      "qrDirectPairingLabel": "Code QR pour ajouter un appareil avec l'app SCode"
     },
     "approval": {
       "title": "Ajouter cet appareil ?",
-      "description": "Une fois autorisé, cet appareil peut utiliser Codeg comme si vous étiez devant cet ordinateur (lire et modifier le code, exécuter des agents). Si ce n’est pas vous, cliquez sur Refuser.",
+      "description": "Une fois autorisé, cet appareil peut utiliser SCode comme si vous étiez devant cet ordinateur (lire et modifier le code, exécuter des agents). Si ce n’est pas vous, cliquez sur Refuser.",
       "checkCode": "Vérifiez les chiffres affichés sur le téléphone",
       "noCapacity": "Les relais n’ont plus de place pour un autre appareil : il ne peut donc pas être autorisé maintenant. Retirez dans Appareils un appareil que vous n’utilisez plus, puis scannez à nouveau.",
       "manageDevices": "Gérer les appareils",
@@ -5019,12 +5019,12 @@
     },
     "sharedToken": {
       "title": "Saisissez le jeton d’accès pour confirmer cette action",
-      "description": "Ce navigateur a été ajouté comme appareil via l’accès direct, et un appareil ne peut pas gérer l’accès à distance lui-même. Saisissez le jeton d’accès de ce Codeg pour confirmer. Il ne sert qu’à cette action et n’est pas enregistré.",
+      "description": "Ce navigateur a été ajouté comme appareil via l’accès direct, et un appareil ne peut pas gérer l’accès à distance lui-même. Saisissez le jeton d’accès de ce SCode pour confirmer. Il ne sert qu’à cette action et n’est pas enregistré.",
       "label": "Jeton d’accès",
       "confirm": "Confirmer",
       "cancel": "Annuler",
       "wrongToken": "Ce jeton d’accès n’a pas été accepté. Vérifiez-le et réessayez.",
-      "notSharedToken": "C’est le jeton d’un appareil, pas le jeton d’accès de ce Codeg."
+      "notSharedToken": "C’est le jeton d’un appareil, pas le jeton d’accès de ce SCode."
     }
   },
   "DirectoryBrowser": {
@@ -5074,7 +5074,7 @@
     "tokenRequired": "Le token est requis.",
     "chatIdRequired": "Le Chat ID est requis.",
     "topicMode": "Mode groupe de sujets",
-    "topicModeHint": "Route les sujets de forum Telegram comme des sessions Codeg séparées. Le bot doit être dans un supergroupe forum et pouvoir gérer les sujets.",
+    "topicModeHint": "Route les sujets de forum Telegram comme des sessions SCode séparées. Le bot doit être dans un supergroupe forum et pouvoir gérer les sujets.",
     "loadFailed": "Échec du chargement des canaux.",
     "saveFailed": "Échec de l'enregistrement.",
     "connectSuccess": "Canal connecté.",
@@ -5221,7 +5221,7 @@
       "global": "International",
       "singapore": "Singapour",
       "europe": "Europe",
-      "local": "là où tourne Codeg"
+      "local": "là où tourne SCode"
     },
     "getApiKey": "Obtenir une clé API",
     "showApiKey": "Afficher la clé API",
@@ -5510,7 +5510,7 @@
     "loading": "Chargement…",
     "category": "Interface générative",
     "skillName": "Rendu d'interface",
-    "skillDescription": "Permet à l'agent de répondre avec des cartes, des tableaux et des graphiques interactifs dans le chat de Codeg.",
+    "skillDescription": "Permet à l'agent de répondre avec des cartes, des tableaux et des graphiques interactifs dans le chat de SCode.",
     "usage": "Tapez /ui-render suivi de votre demande, par exemple /ui-render présente dans un tableau les fichiers modifiés. Dans Codex, utilisez $ui-render. Vous pouvez aussi simplement demander à l'agent de présenter le résultat en cartes, en tableau ou en graphique. La compétence est disponible dans les conversations démarrées après l'activation.",
     "conflict": "Votre dossier central contient déjà une compétence personnelle nommée ui-render. Renommez-la dans l'onglet Personnalisées pour utiliser la version intégrée.",
     "notReadyHint": "Une compétence personnelle nommée ui-render occupe ce nom. Renommez-la dans l'onglet Personnalisées.",
@@ -6105,11 +6105,11 @@
     "proxySignInTitle": "Connexion expirée",
     "proxySignInDescription": "Votre connexion au proxy placé devant ce serveur a expiré. Rechargez la page pour vous reconnecter.",
     "goToLogin": "Aller à la connexion",
-    "versionChangedTitle": "Le serveur exécute désormais Codeg {version}",
+    "versionChangedTitle": "Le serveur exécute désormais SCode {version}",
     "versionChangedDescription": "Cette page est encore en version {version}. Rechargez-la pour utiliser la version du serveur.",
     "reloadPage": "Recharger",
     "relayRefusedTitle": "Connexion refusée",
-    "relayRefusedDescription": "Codeg sur l’ordinateur a refusé cet appareil. Rechargez pour vous reconnecter ; s’il refuse toujours, connectez de nouveau cet appareil depuis l’ordinateur.",
+    "relayRefusedDescription": "SCode sur l’ordinateur a refusé cet appareil. Rechargez pour vous reconnecter ; s’il refuse toujours, connectez de nouveau cet appareil depuis l’ordinateur.",
     "connecting": "Connexion…",
     "reconnecting": "Reconnexion…",
     "phoneOffline": "Le téléphone est hors ligne",
@@ -6138,7 +6138,7 @@
     "permissionDismissed": "L’autorisation de notification n’a pas été accordée.",
     "noServiceWorker": "Cette page n’a pas de service worker pour recevoir les notifications push. Rechargez-la et réessayez.",
     "eventsTitle": "Événements à envoyer",
-    "eventsHint": "Les événements d’agent pour lesquels cet appareil est notifié. Les questions de l’agent incluent celle de Codeg sur la suite à donner quand une connexion n’est plus utilisable.",
+    "eventsHint": "Les événements d’agent pour lesquels cet appareil est notifié. Les questions de l’agent incluent celle de SCode sur la suite à donner quand une connexion n’est plus utilisable.",
     "hideContent": "Masquer le contenu des notifications",
     "hideContentHint": "Les notifications indiquent ce qui s’est passé, sans le titre de la conversation ni l’agent.",
     "testTitle": "Test du push",
@@ -6151,16 +6151,16 @@
     "lastFailure": "Dernier échec du push : {time} · {reason}",
     "expired": "L’abonnement a expiré. Réactivez le push.",
     "limitations": "iOS nécessite la version 16.4 ou ultérieure, et cette page doit d’abord être ajoutée à l’écran d’accueil. Chrome reçoit le push via FCM, que l’ordinateur doit pouvoir joindre ; sur les réseaux de Chine continentale, ce n’est généralement pas le cas.",
-    "homeScreenRequired": "Sur iPhone et iPad, le push ne fonctionne qu’une fois cette page sur l’écran d’accueil : touchez Partager, choisissez « Sur l’écran d’accueil », puis ouvrez Codeg depuis celui-ci (iOS 16.4 ou ultérieur).",
+    "homeScreenRequired": "Sur iPhone et iPad, le push ne fonctionne qu’une fois cette page sur l’écran d’accueil : touchez Partager, choisissez « Sur l’écran d’accueil », puis ouvrez SCode depuis celui-ci (iOS 16.4 ou ultérieur).",
     "unsupported": "Ce navigateur ne peut pas recevoir de notifications push.",
-    "nativeDescription": "Recevez des notifications sur ce téléphone même lorsque l’app Codeg est fermée ou en arrière-plan.",
+    "nativeDescription": "Recevez des notifications sur ce téléphone même lorsque l’app SCode est fermée ou en arrière-plan.",
     "nativeExpired": "L’inscription push de ce téléphone a expiré. L’app la renouvelle la prochaine fois qu’elle ouvre cet ordinateur.",
-    "nativePermissionDenied": "Les notifications de Codeg sont désactivées dans les réglages du système. Réactivez-les là-bas et le push reprendra de lui-même.",
-    "nativeUnsupported": "Ce téléphone n’a pas le service push de Google : Codeg ne peut vous alerter que lorsque l’app est ouverte.",
+    "nativePermissionDenied": "Les notifications de SCode sont désactivées dans les réglages du système. Réactivez-les là-bas et le push reprendra de lui-même.",
+    "nativeUnsupported": "Ce téléphone n’a pas le service push de Google : SCode ne peut vous alerter que lorsque l’app est ouverte.",
     "nativeNoToken": "Le service de notifications du téléphone n'a pas encore répondu. Réessayez dans un instant.",
-    "nativeRateLimited": "Le service de notifications de Codeg demande de patienter. Réessayez dans une minute.",
-    "nativeGatewayFailed": "Impossible de joindre le service de notifications de Codeg. Réessayez plus tard.",
-    "nativeLimitations": "Les push arrivent sur le téléphone via le service push de Codeg et Apple ou Google. Ils ne transportent qu’un contenu chiffré que seul ce téléphone peut lire."
+    "nativeRateLimited": "Le service de notifications de SCode demande de patienter. Réessayez dans une minute.",
+    "nativeGatewayFailed": "Impossible de joindre le service de notifications de SCode. Réessayez plus tard.",
+    "nativeLimitations": "Les push arrivent sur le téléphone via le service push de SCode et Apple ou Google. Ils ne transportent qu’un contenu chiffré que seul ce téléphone peut lire."
   },
   "LiveFeedback": {
     "placeholder": "Envoyez une note à {agent} pendant qu'il travaille…",
@@ -6246,21 +6246,21 @@
     "permissionDefault": "Non demandée",
     "permissionUnsupported": "Indisponible",
     "permissionManagedByOs": "Gérée par le système",
-    "permissionGrantedHint": "Ce navigateur affichera les notifications de Codeg.",
-    "permissionDeniedHint": "Ce navigateur bloque les notifications de Codeg. Seuls les paramètres de site du navigateur permettent de revenir en arrière — une page ne peut pas redemander.",
+    "permissionGrantedHint": "Ce navigateur affichera les notifications de SCode.",
+    "permissionDeniedHint": "Ce navigateur bloque les notifications de SCode. Seuls les paramètres de site du navigateur permettent de revenir en arrière — une page ne peut pas redemander.",
     "permissionDefaultHint": "Ce navigateur n'a pas encore été sollicité. Aucune notification tant que vous ne les autorisez pas.",
     "permissionUnsupportedHint": "Les notifications exigent un contexte sécurisé. Accédez à ce serveur en HTTPS ou via localhost.",
-    "permissionManagedByOsHint": "L'application de bureau passe par le centre de notifications du système, qui n'indique pas si Codeg est autorisé. Envoyez un test pour le savoir.",
+    "permissionManagedByOsHint": "L'application de bureau passe par le centre de notifications du système, qui n'indique pas si SCode est autorisé. Envoyez un test pour le savoir.",
     "identityTitle": "Envoyé en tant que",
     "identityHint": "Le système rattache ces notifications à cette app ; ce sont ses propres interrupteurs qui s'appliquent.",
-    "identityDegradedHint": "L'identifiant propre à Codeg n'a pas pu être revendiqué, le système les envoie donc en tant que {bundleId} et ce sont les réglages de cette app qui s'appliquent. Installez Codeg dans le dossier Applications pour rétablir son identité.",
+    "identityDegradedHint": "L'identifiant propre à SCode n'a pas pu être revendiqué, le système les envoie donc en tant que {bundleId} et ce sont les réglages de cette app qui s'appliquent. Installez SCode dans le dossier Applications pour rétablir son identité.",
     "requestPermission": "Autoriser les notifications",
     "permissionGrantedToast": "Notifications autorisées.",
     "permissionDeniedToast": "Les notifications ont été bloquées. Réactivez-les dans les paramètres de site de votre navigateur.",
     "openSystemSettings": "Ouvrir les réglages système",
     "openSystemSettingsFailed": "Impossible d'ouvrir les réglages de notifications du système.",
     "sendTest": "Envoyer un test",
-    "testTitle": "Codeg",
+    "testTitle": "SCode",
     "testBody": "Les notifications du bureau fonctionnent.",
     "testSent": "Notification de test envoyée.",
     "testFailed": "La notification de test n'a pas pu être envoyée.",
@@ -6272,10 +6272,10 @@
     "hideBody": "Masquer le contenu",
     "hideBodyHint": "Affiche une ligne générique au lieu de la sortie de l'agent. Le centre de notifications conserve le contenu hors de l'application, même après la fermeture de la conversation. Le titre nomme toujours le dossier, pour que vous sachiez à quelle fenêtre revenir.",
     "eventsTitle": "Événements",
-    "eventsHint": "Désactivez les événements qui ne doivent pas vous interrompre. Les répétitions d'un même événement en quelques secondes sont regroupées en une seule notification. Les demandes d'autorisation incluent les validations de plan. Les questions de l’agent incluent celle de Codeg sur la suite à donner quand une connexion n’est plus utilisable.",
+    "eventsHint": "Désactivez les événements qui ne doivent pas vous interrompre. Les répétitions d'un même événement en quelques secondes sont regroupées en une seule notification. Les demandes d'autorisation incluent les validations de plan. Les questions de l’agent incluent celle de SCode sur la suite à donner quand une connexion n’est plus utilisable.",
     "eventBackgroundTask": "Tâche en arrière-plan",
     "eventWorkTask": "Tâche de travail",
-    "nativeAppNote": "Dans l'app Codeg, les alertes arrivent sur ce téléphone sous forme de notifications push de l'app ; les notifications du navigateur ne sont pas utilisées ici."
+    "nativeAppNote": "Dans l'app SCode, les alertes arrivent sur ce téléphone sous forme de notifications push de l'app ; les notifications du navigateur ne sont pas utilisées ici."
   },
   "WindowAttentionSettings": {
     "title": "Alertes de la barre des tâches et du Dock",
@@ -6283,7 +6283,7 @@
     "descriptionWindows": "Fait clignoter le bouton de la fenêtre dans la barre des tâches quand un agent a besoin de vous et que la fenêtre n'est pas active.",
     "descriptionLinux": "Marque la fenêtre comme urgente quand un agent a besoin de vous et qu'elle n'est pas active. Le rendu dépend de votre environnement de bureau.",
     "eventsTitle": "Événements",
-    "eventsHintMac": "« Brièvement » fait rebondir l'icône une fois. « Jusqu'à votre retour » la fait rebondir jusqu'à ce que vous reveniez dans Codeg. Les demandes d'autorisation incluent les validations de plan.",
+    "eventsHintMac": "« Brièvement » fait rebondir l'icône une fois. « Jusqu'à votre retour » la fait rebondir jusqu'à ce que vous reveniez dans SCode. Les demandes d'autorisation incluent les validations de plan.",
     "eventsHintWindows": "« Brièvement » fait clignoter le bouton quelques fois puis le laisse en surbrillance. « Jusqu'à votre retour » le fait clignoter jusqu'à ce que vous reveniez à la fenêtre. Les demandes d'autorisation incluent les validations de plan.",
     "eventsHintLinux": "Linux n'a qu'une seule marque d'urgence : aux deux niveaux, la fenêtre reste marquée jusqu'à ce que vous y reveniez. Les demandes d'autorisation incluent les validations de plan.",
     "levelOff": "Désactivé",
@@ -6298,7 +6298,7 @@
     "preview": "Écouter",
     "previewEvent": "Écouter le son de {event}",
     "onlyWhenUnfocused": "Uniquement lorsque la fenêtre n’est pas au premier plan",
-    "onlyWhenUnfocusedHint": "Reste silencieux tant que Codeg est affiché.",
+    "onlyWhenUnfocusedHint": "Reste silencieux tant que SCode est affiché.",
     "eventsTitle": "Événements",
     "eventsHint": "Choisissez un son par événement, ou « Silencieux » pour l’ignorer. Si le même événement se répète en quelques secondes, il ne sonne qu’une fois.",
     "toneNone": "Silencieux",
@@ -7053,7 +7053,7 @@
     "threadCommentLabelSeveral": "Commenter dans le fil de chaque ticket quand la tâche se termine",
     "threadCommentReplyLabel": "Réponse pour #{number}",
     "threadCommentPlaceholder": "Laissez vide pour ne publier que la manière dont le travail a été livré.",
-    "threadCommentHint": "Rédigée par l'agent : relisez-la avant qu'elle ne soit publique. Codeg ajoute une ligne indiquant comment le travail a été livré, et la signature Codeg si elle est activée dans les réglages du dépôt.",
+    "threadCommentHint": "Rédigée par l'agent : relisez-la avant qu'elle ne soit publique. SCode ajoute une ligne indiquant comment le travail a été livré, et la signature SCode si elle est activée dans les réglages du dépôt.",
     "completeSubmit": "Terminer",
     "settingsTitle": "Réglages des tâches",
     "settingsDescription": "Valeurs par défaut des tâches de {folder}.",
@@ -7782,7 +7782,7 @@
     "archetypeSteady": "Bâtisseur régulier",
     "archetypeSteadyDesc": "{days} jours de livraison.",
     "emptyTitle": "Rien de compté pour l'instant",
-    "emptyHint": "Codeg lit les tokens directement dans la transcription de chaque agent. Actualisez pour compter ce qui est déjà sur cette machine.",
+    "emptyHint": "SCode lit les tokens directement dans la transcription de chaque agent. Actualisez pour compter ce qui est déjà sur cette machine.",
     "emptyAction": "Compter mes sessions",
     "loadFailed": "Impossible de charger la consommation",
     "truncatedNotice": "Cette période est très large — les chiffres ne couvrent que sa portion la plus récente.",
@@ -8016,8 +8016,8 @@
     "settingsPrDefaultHint": "Ce qui est présélectionné à l'ouverture de la boîte de dialogue sur une pull ou merge request.",
     "settingsWritebackDefault": "Commenter le résultat par défaut",
     "settingsWritebackDefaultHint": "La position initiale de cet interrupteur dans la boîte de dialogue — modifiable élément par élément.",
-    "settingsCommentFooter": "Signer les commentaires avec Codeg",
-    "settingsCommentFooterHint": "Terminer chaque commentaire publié par codeg par « 🤖 Generated with Codeg », avec un lien vers le dépôt Codeg.",
+    "settingsCommentFooter": "Signer les commentaires avec SCode",
+    "settingsCommentFooterHint": "Terminer chaque commentaire publié par codeg par « 🤖 Generated with SCode », avec un lien vers le dépôt SCode.",
     "settingsPromptsIntro": "Les instructions permanentes sont ajoutées après le texte intégré du scénario choisi et avant ce que vous saisissez dans la boîte de dialogue — inutile de répéter le texte intégré ici. Elles ne partent qu'avec le premier tour de la tâche ; ce que vous voulez à chaque tour va dans les prompts des réglages de tâches.",
     "settingsPromptsLabel": "Scénario",
     "settingsPromptAll": "Tous les scénarios",
@@ -8038,7 +8038,7 @@
     "autoWebhookHint": "Analyse dès que la forge signale qu'un issue ou une pull request a changé.",
     "autoWebhookUrl": "URL de payload",
     "autoWebhookUrlUnavailable": "L'application de bureau ne reçoit les webhooks que lorsque l'accès direct est activé — activez-le dans Paramètres → Accès à distance.",
-    "autoWebhookUrlRelay": "Ouverte via l’accès par relais, cette page ne peut pas indiquer d’adresse à laquelle une plateforme de code pourrait livrer des webhooks. Copiez-la depuis Codeg sur l’ordinateur lui-même.",
+    "autoWebhookUrlRelay": "Ouverte via l’accès par relais, cette page ne peut pas indiquer d’adresse à laquelle une plateforme de code pourrait livrer des webhooks. Copiez-la depuis SCode sur l’ordinateur lui-même.",
     "autoWebhookSecret": "Secret",
     "autoWebhookSecretPending": "Un secret est généré à l'enregistrement.",
     "autoWebhookShowSecret": "Afficher le secret",
@@ -8265,11 +8265,11 @@
         "network": "Impossible de joindre SRN Harness.",
         "rateLimited": "SRN Harness a demandé une pause.",
         "server": "SRN Harness a répondu par une erreur ({status}).",
-        "other": "SRN Harness a envoyé une réponse que ce Codeg ne sait pas lire."
+        "other": "SRN Harness a envoyé une réponse que ce SCode ne sait pas lire."
       }
     },
     "link": {
-      "discoverOff": "« Découvrir » est désactivé sur ce Codeg, donc {ref} ne peut pas être ouvert ici."
+      "discoverOff": "« Découvrir » est désactivé sur ce SCode, donc {ref} ne peut pas être ouvert ici."
     },
     "discover": {
       "search": {
@@ -8392,7 +8392,7 @@
           "low": "Rien qui mérite un avertissement n’a été trouvé.",
           "medium": "Certains points méritent un coup d’œil avant l’installation.",
           "high": "En attente de l’examen par une personne.",
-          "unknown": "Ce Codeg ne connaît pas ce niveau de risque. Mettre Codeg à jour peut aider."
+          "unknown": "Ce SCode ne connaît pas ce niveau de risque. Mettre SCode à jour peut aider."
         },
         "reviewed": "Examiné par une personne",
         "notReviewed": "Non examiné par une personne",
@@ -8555,12 +8555,12 @@
         "copyFailed": "Impossible de copier dans le presse-papiers.",
         "copyErrors": {
           "notFound": "SRN Harness ne garde pas de copie de cette définition.",
-          "tooLarge": "La définition dépasse la taille que Codeg copie (256 Ko).",
-          "invalidResponse": "La définition n’est pas un texte que Codeg peut copier.",
-          "invalidRef": "Codeg ne peut pas demander cette définition : l’empreinte de son fichier n’est pas valide.",
-          "unsupported": "Ce Codeg ne peut pas encore copier les définitions. Mettez-le à jour pour les copier.",
-          "unsupportedRemote": "Le Codeg de l’hôte distant ne peut pas encore copier les définitions. Mettez-le à jour là-bas pour les copier.",
-          "unsupportedWeb": "Le serveur Codeg ne peut pas encore copier les définitions. Mettez le serveur à jour pour les copier."
+          "tooLarge": "La définition dépasse la taille que SCode copie (256 Ko).",
+          "invalidResponse": "La définition n’est pas un texte que SCode peut copier.",
+          "invalidRef": "SCode ne peut pas demander cette définition : l’empreinte de son fichier n’est pas valide.",
+          "unsupported": "Ce SCode ne peut pas encore copier les définitions. Mettez-le à jour pour les copier.",
+          "unsupportedRemote": "Le SCode de l’hôte distant ne peut pas encore copier les définitions. Mettez-le à jour là-bas pour les copier.",
+          "unsupportedWeb": "Le serveur SCode ne peut pas encore copier les définitions. Mettez le serveur à jour pour les copier."
         }
       },
       "plugin": {
@@ -8653,14 +8653,14 @@
         "notFoundHint": "Il a peut-être été renommé ou supprimé. La liste montre ce que chaque agent a maintenant.",
         "rename": "Renommer",
         "remove": "Supprimer…",
-        "notEditable": "Codeg ne peut modifier ce serveur dans aucun des agents qui l’ont ; chaque agent ci-dessous dit pourquoi.",
-        "definitionNotEditable": "Codeg ne peut modifier cette définition dans aucun des agents qui l’ont ; chaque agent ci-dessous dit pourquoi.",
+        "notEditable": "SCode ne peut modifier ce serveur dans aucun des agents qui l’ont ; chaque agent ci-dessous dit pourquoi.",
+        "definitionNotEditable": "SCode ne peut modifier cette définition dans aucun des agents qui l’ont ; chaque agent ci-dessous dit pourquoi.",
         "definition": "Définition",
         "definitions": "Définitions",
         "definitionLetter": "Définition {letter}",
         "edit": "Modifier",
         "editLetter": "Modifier {letter}",
-        "noDefinition": "Aucun agent n’a de définition que Codeg sait lire. Chaque agent ci-dessous dit ce qui ne va pas dans son entrée.",
+        "noDefinition": "Aucun agent n’a de définition que SCode sait lire. Chaque agent ci-dessous dit ce qui ne va pas dans son entrée.",
         "agents": "Agents",
         "extra": "Ses propres champs, conservés tels quels :",
         "saving": "Enregistrement…",
@@ -8678,7 +8678,7 @@
         "reserved": "nom du serveur intégré, seulement affiché",
         "readOnly": "lecture seule",
         "skipped": "ignoré dans ses sessions",
-        "entryUnreadable": "Codeg ne peut pas lire cette entrée"
+        "entryUnreadable": "SCode ne peut pas lire cette entrée"
       },
       "agents": {
         "showAll": "Afficher tous les agents ({count, number} non installés)",
@@ -8698,18 +8698,18 @@
           "ok": "Lisible",
           "missing": "Pas encore créé ; le premier enregistrement le crée",
           "unreadable": "Illisible",
-          "readOnly": "Codeg ne le modifie pas",
+          "readOnly": "SCode ne le modifie pas",
           "unknown": "État inconnu ({status})"
         },
-        "unknownAgent": "Ce Codeg ne connaît pas cet agent. Mettez Codeg à jour pour gérer ses serveurs.",
+        "unknownAgent": "Ce SCode ne connaît pas cet agent. Mettez SCode à jour pour gérer ses serveurs.",
         "symlink": "Ce chemin est un lien : l’enregistrement écrit dans le fichier vers lequel il pointe.",
         "commentsLost": "Le fichier contient des commentaires, et l’enregistrement les supprime.",
         "pluginGate": "Interrupteurs de plugins, modifiés en même temps :",
         "sessions": "Sessions",
         "deliveryFile": "L’agent lit ce fichier lui-même au démarrage.",
-        "deliverySession": "Codeg transmet à l’agent les serveurs activés au début d’une session.",
-        "deliveryUnknown": "Ce Codeg ne sait pas comment cet agent reçoit ses serveurs.",
-        "capsUnknown": "Aucune session de cet agent n’a encore démarré dans ce Codeg ; on ne sait donc pas quels serveurs distants ses sessions acceptent.",
+        "deliverySession": "SCode transmet à l’agent les serveurs activés au début d’une session.",
+        "deliveryUnknown": "Ce SCode ne sait pas comment cet agent reçoit ses serveurs.",
+        "capsUnknown": "Aucune session de cet agent n’a encore démarré dans ce SCode ; on ne sait donc pas quels serveurs distants ses sessions acceptent.",
         "capsAll": "Sa dernière session ({when}) acceptait les serveurs HTTP et SSE.",
         "capsSkips": "Sa dernière session ({when}) n’a pas déclaré {transports} : les serveurs de ce type sont ignorés dans ses sessions.",
         "entries": "Serveurs",
@@ -8722,12 +8722,12 @@
         "legacy": "Ancien emplacement",
         "skipped": "Ignoré dans les sessions",
         "builtIn": "<code>codeg-mcp</code> (intégré)",
-        "builtInNote": "Le serveur de collaboration de Codeg. Il ne figure pas dans ce fichier ; il s’active et se désactive dans Paramètres › Collaboration.",
+        "builtInNote": "Le serveur de collaboration de SCode. Il ne figure pas dans ce fichier ; il s’active et se désactive dans Paramètres › Collaboration.",
         "openCollaboration": "Ouvrir les Paramètres"
       },
       "blocks": {
-        "unknownAgent": "Ce Codeg ne connaît pas cet agent ; mettez Codeg à jour pour le gérer.",
-        "listedOnly": "Codeg se contente d’afficher les serveurs de cet agent ; il ne modifie pas son fichier."
+        "unknownAgent": "Ce SCode ne connaît pas cet agent ; mettez SCode à jour pour le gérer.",
+        "listedOnly": "SCode se contente d’afficher les serveurs de cet agent ; il ne modifie pas son fichier."
       },
       "secrets": {
         "show": "Afficher {name}",
@@ -8742,7 +8742,7 @@
         "copyCommand": "Copier la commande"
       },
       "rowResult": {
-        "unsupported": "Non enregistré : ce Codeg est trop ancien pour cela. Mettez-le à jour.",
+        "unsupported": "Non enregistré : ce SCode est trop ancien pour cela. Mettez-le à jour.",
         "failed": "Non enregistré.",
         "changedElsewhere": "Non enregistré : le fichier a changé après sa lecture. Il est affiché tel qu’il est maintenant ; basculez à nouveau si vous le souhaitez toujours.",
         "busy": "Non enregistré : un autre enregistrement était en cours.",
@@ -8758,7 +8758,7 @@
         "manage": "Gérer les agents",
         "uninstall": "Désinstaller…",
         "changedNote": "Une entrée modifiée ici est remplacée par une mise à jour, et conservée par une désinstallation, sauf si vous la cochez à ce moment-là.",
-        "catalogOff": "La mise à jour et l’ajout à d’autres agents passent par SRN Harness, qui est désactivé sur ce Codeg. La désinstallation reste possible.",
+        "catalogOff": "La mise à jour et l’ajout à d’autres agents passent par SRN Harness, qui est désactivé sur ce SCode. La désinstallation reste possible.",
         "states": {
           "asInstalled": "Tel qu’installé",
           "changedLocally": "Modifié ici",
@@ -8782,8 +8782,8 @@
         "createsFile": "Nouveau fichier",
         "pluginGate": "Interrupteur de plugin",
         "backupCopy": "La copie d’avant l’enregistrement se trouve ici :",
-        "unsupported": "Ce Codeg est trop ancien pour cela. Mettez-le à jour.",
-        "failed": "La requête n’a pas atteint Codeg.",
+        "unsupported": "Ce SCode est trop ancien pour cela. Mettez-le à jour.",
+        "failed": "La requête n’a pas atteint SCode.",
         "checking": "Vérification de ce qui sera écrit…",
         "reread": "Un fichier a changé après sa lecture. Voici ce qui serait écrit maintenant.",
         "ready": "Voici ce qui sera écrit. Rien n’est enregistré avant votre confirmation.",
@@ -8793,7 +8793,7 @@
         "saved": "Enregistré.",
         "busySave": "Un autre enregistrement était en cours, donc rien n’a été écrit. Réessayez.",
         "writeFailed": "L’enregistrement a échoué en cours de route. Les fichiers déjà écrits ont été remis en état quand c’était possible ; chaque agent dit ce qu’il en est.",
-        "unknownOutcome": "Ce Codeg ne peut pas dire si l’enregistrement a abouti. Relisez la configuration pour le vérifier.",
+        "unknownOutcome": "Ce SCode ne peut pas dire si l’enregistrement a abouti. Relisez la configuration pour le vérifier.",
         "notSaved": "Rien n’a été enregistré. Chaque agent dit pourquoi."
       },
       "status": {
@@ -8827,7 +8827,7 @@
         "willReplace": "A une autre définition, qui sera remplacée",
         "staysOff": "Reste désactivé",
         "commentsLost": "L’enregistrement supprime les commentaires de son fichier",
-        "entryReadOnly": "A une entrée de ce nom que Codeg ne modifie pas"
+        "entryReadOnly": "A une entrée de ce nom que SCode ne modifie pas"
       },
       "dialog": {
         "close": "Fermer",
@@ -8855,7 +8855,7 @@
         "name": "Nom",
         "keyRule": "Lettres, chiffres, - et _, jusqu’à 64 caractères : des agents comme Claude Code en tirent le nom de ses outils.",
         "keyEmpty": "Donnez un nom au serveur.",
-        "keyReserved": "<code>codeg-mcp</code> est le nom du serveur intégré de Codeg. Choisissez-en un autre.",
+        "keyReserved": "<code>codeg-mcp</code> est le nom du serveur intégré de SCode. Choisissez-en un autre.",
         "keyInvalid": "N’utilisez que des lettres, des chiffres, - et _, jusqu’à 64 caractères.",
         "renameElsewhere": "Pour changer le nom, utilisez « Renommer » dans le détail du serveur.",
         "viewLabel": "Modifier sous forme de",
@@ -8892,7 +8892,7 @@
         "url": "Adresse",
         "urlRequired": "Saisissez l’adresse du serveur.",
         "urlInsecure": "Cette adresse n’est pas en HTTPS : ce qui lui est envoyé, en-têtes compris, circule en clair. C’est sans risque pour un serveur sur la machine même de l’agent.",
-        "urlUnreadable": "Cela ne ressemble pas à une adresse que Codeg sait lire. Vérifiez-la avant d’enregistrer.",
+        "urlUnreadable": "Cela ne ressemble pas à une adresse que SCode sait lire. Vérifiez-la avant d’enregistrer.",
         "applyTo": "Appliquer à",
         "applyToCreate": "Cochés au départ : les agents installés qui peuvent utiliser ce transport.",
         "applyToEdit": "Cochés au départ : les agents qui ont cette définition maintenant.",
@@ -8927,7 +8927,7 @@
         "title": "Supprimer <code>{key}</code>",
         "intro": "Cela supprime l’entrée du serveur du fichier de configuration de chaque agent coché ci-dessous.",
         "from": "Supprimer de",
-        "readOnly": "Codeg ne peut pas modifier cette entrée",
+        "readOnly": "SCode ne peut pas modifier cette entrée",
         "others": "Les agents non cochés le gardent."
       },
       "rename": {
@@ -8936,7 +8936,7 @@
         "newName": "Nouveau nom",
         "taken": "<code>{name}</code> est déjà un serveur dans {agents}.",
         "renamedIn": "Renommé dans : {agents}",
-        "keptIn": "Garde l’ancien nom : {agents} (Codeg ne peut pas le modifier là).",
+        "keptIn": "Garde l’ancien nom : {agents} (SCode ne peut pas le modifier là).",
         "mergesWith": "{agents} a aussi un serveur nommé <code>{name}</code> ; ensuite, les deux seront listés sous ce nom."
       },
       "confirm": {
@@ -8956,7 +8956,7 @@
       },
       "paste": {
         "title": "Coller une configuration",
-        "description": "Codeg lit les serveurs qu’elle contient ; vous choisissez lesquels ajouter, et où.",
+        "description": "SCode lit les serveurs qu’elle contient ; vous choisissez lesquels ajouter, et où.",
         "textLabel": "Configuration",
         "textHint": "Un bloc <code>mcpServers</code> d’un README ou du fichier d’un autre agent, l’entrée d’un seul serveur, ou les tables <code>mcp_servers</code> de Codex.",
         "read": "Lire",
@@ -8975,15 +8975,15 @@
         "addTo": "Ajouter à",
         "getsServers": "{count, plural, =0 {N’en reçoit aucun} one {Reçoit # serveur} other {Reçoit # serveurs}}",
         "secretsPlain": "Les valeurs secrètes de ces serveurs sont écrites en clair dans le fichier de configuration de chaque agent coché.",
-        "unsupported": "Ce Codeg est trop ancien pour lire une configuration collée. Mettez-le à jour.",
+        "unsupported": "Ce SCode est trop ancien pour lire une configuration collée. Mettez-le à jour.",
         "failed": "Le texte n’a pas pu être lu."
       },
       "errors": {
-        "unsupported": "Ce Codeg est trop ancien pour la section MCP. Mettez-le à jour pour gérer les serveurs MCP ici.",
-        "unsupportedRemote": "Le Codeg de l’hôte distant est trop ancien pour la section MCP. Mettez-le à jour là-bas pour gérer les serveurs MCP.",
-        "unsupportedWeb": "Le serveur Codeg est trop ancien pour la section MCP. Mettez le serveur à jour pour gérer les serveurs MCP.",
+        "unsupported": "Ce SCode est trop ancien pour la section MCP. Mettez-le à jour pour gérer les serveurs MCP ici.",
+        "unsupportedRemote": "Le SCode de l’hôte distant est trop ancien pour la section MCP. Mettez-le à jour là-bas pour gérer les serveurs MCP.",
+        "unsupportedWeb": "Le serveur SCode est trop ancien pour la section MCP. Mettez le serveur à jour pour gérer les serveurs MCP.",
         "loadFailed": "La configuration des agents n’a pas pu être lue.",
-        "invalidResponse": "La réponse de ce Codeg n’a pas pu être lue. Mettre Codeg à jour peut aider.",
+        "invalidResponse": "La réponse de ce SCode n’a pas pu être lue. Mettre SCode à jour peut aider.",
         "refreshFailed": "La configuration n’a pas pu être relue ; voici ce qui avait été lu avant.",
         "retry": "Réessayer"
       },
@@ -8993,22 +8993,22 @@
         "failed": "{key} n’a pas été modifié dans {agent}."
       },
       "issues": {
-        "io_permission_denied": "Codeg n’a pas le droit de lire ce fichier.",
+        "io_permission_denied": "SCode n’a pas le droit de lire ce fichier.",
         "io_error": "Le fichier n’a pas pu être lu.",
         "not_utf8": "Le fichier n’est pas du texte UTF-8.",
         "invalid_json": "Le fichier n’est pas du JSON valide.",
         "invalid_toml": "Le fichier n’est pas du TOML valide.",
         "invalid_yaml": "Le fichier n’est pas du YAML valide.",
         "root_not_object": "Le fichier ne contient pas d’objet à son premier niveau.",
-        "duplicate_key_file": "<code>{key}</code> apparaît deux fois dans ce fichier : Codeg ne peut pas savoir lequel l’agent utilise. Corrigez le fichier à la main.",
-        "duplicate_key_related": "<code>{key}</code> apparaît deux fois dans <code>{path}</code> : Codeg ne peut pas savoir lequel compte. Corrigez ce fichier à la main.",
-        "container_invalid": "<code>{key}</code> n’est pas une liste de serveurs dans ce fichier, donc Codeg n’y touche pas.",
-        "managed_by_agent": "L’agent gère lui-même ce fichier ; Codeg se contente d’afficher ses serveurs.",
+        "duplicate_key_file": "<code>{key}</code> apparaît deux fois dans ce fichier : SCode ne peut pas savoir lequel l’agent utilise. Corrigez le fichier à la main.",
+        "duplicate_key_related": "<code>{key}</code> apparaît deux fois dans <code>{path}</code> : SCode ne peut pas savoir lequel compte. Corrigez ce fichier à la main.",
+        "container_invalid": "<code>{key}</code> n’est pas une liste de serveurs dans ce fichier, donc SCode n’y touche pas.",
+        "managed_by_agent": "L’agent gère lui-même ce fichier ; SCode se contente d’afficher ses serveurs.",
         "file_not_writable": "Le fichier est en lecture seule.",
         "related_file_unreadable": "<code>{path}</code> doit changer en même temps, et il ne peut être ni lu ni modifié.",
         "entry_not_an_object": "L’entrée n’est pas un objet.",
         "missing_command_or_url": "L’entrée n’a ni commande ni adresse.",
-        "unsupported_type": "Son type, <code>{word}</code>, n’est pas connu de Codeg.",
+        "unsupported_type": "Son type, <code>{word}</code>, n’est pas connu de SCode.",
         "command_and_url": "L’entrée a à la fois une commande et une adresse.",
         "invalid_command": "La commande manque, est vide ou n’est pas du texte.",
         "invalid_url": "L’adresse manque ou est vide.",
@@ -9019,16 +9019,16 @@
         "unsupported_transport": "Cet agent ne peut pas exécuter de serveurs {transport}, il n’utilise donc pas cette entrée.",
         "rejected_by_agent": "L’agent refuse une entrée de cette forme.",
         "legacy_location": "Elle se trouve là où une ancienne version de l’agent rangeait les serveurs ; la modifier la déplace à l’emplacement actuel.",
-        "reserved_key": "<code>codeg-mcp</code> est le nom du serveur intégré de Codeg. Une entrée portant ce nom est affichée, mais jamais transmise à une session.",
-        "duplicate_key_entry": "Ce nom apparaît deux fois dans le fichier. Codeg ne le modifie pas tant que le fichier n’est pas corrigé à la main.",
-        "duplicate_key_field": "<code>{field}</code> apparaît deux fois dans cette entrée. Codeg ne la modifie pas tant que le fichier n’est pas corrigé à la main.",
-        "agent_read_only": "Codeg se contente d’afficher les serveurs de cet agent ; il ne modifie pas son fichier.",
+        "reserved_key": "<code>codeg-mcp</code> est le nom du serveur intégré de SCode. Une entrée portant ce nom est affichée, mais jamais transmise à une session.",
+        "duplicate_key_entry": "Ce nom apparaît deux fois dans le fichier. SCode ne le modifie pas tant que le fichier n’est pas corrigé à la main.",
+        "duplicate_key_field": "<code>{field}</code> apparaît deux fois dans cette entrée. SCode ne la modifie pas tant que le fichier n’est pas corrigé à la main.",
+        "agent_read_only": "SCode se contente d’afficher les serveurs de cet agent ; il ne modifie pas son fichier.",
         "file_read_only": "Le fichier est en lecture seule.",
-        "basis_required": "Codeg n’avait pas lu ce fichier avant d’enregistrer.",
-        "basis_mismatch": "Le fichier a changé après que Codeg l’a lu.",
+        "basis_required": "SCode n’avait pas lu ce fichier avant d’enregistrer.",
+        "basis_mismatch": "Le fichier a changé après que SCode l’a lu.",
         "key_invalid": "Ce nom contient des caractères interdits dans le nom d’un nouveau serveur.",
         "key_invalid_rename": "Le nouveau nom contient des caractères interdits dans le nom d’un serveur.",
-        "key_reserved": "<code>codeg-mcp</code> est réservé au serveur intégré de Codeg.",
+        "key_reserved": "<code>codeg-mcp</code> est réservé au serveur intégré de SCode.",
         "key_exists": "Il existe déjà un serveur nommé <code>{name}</code> ici.",
         "key_structural": "<code>mcpServers</code> ne peut pas être le nom d’un serveur dans ce fichier.",
         "entry_not_found": "Le serveur ne figure pas dans ce fichier.",
@@ -9040,22 +9040,22 @@
         "env_name_required": "Une variable d’environnement n’a pas de nom.",
         "header_name_required": "Un en-tête n’a pas de nom.",
         "disable_unsupported": "Cet agent n’a pas de réglage pour désactiver un serveur.",
-        "edit_failed": "Codeg n’a pas pu modifier le fichier sur place.",
+        "edit_failed": "SCode n’a pas pu modifier le fichier sur place.",
         "lock_busy": "Un autre enregistrement a gardé trop longtemps le verrou sur la configuration des agents.",
         "lock_held": "Un fichier de verrou laissé par un enregistrement inachevé bloque : <code>{path}</code>.",
         "codex_lock_busy": "Une autre modification de la configuration de Codex était en cours.",
         "codex_lock_held": "Un fichier de verrou laissé par une modification inachevée de la configuration de Codex bloque.",
         "codex_repair_needed": "Une modification interrompue de la configuration de Codex doit d’abord être réparée.",
-        "backup_failed": "Codeg n’a pas pu garder une copie du fichier avant de l’écrire ; il ne l’a donc pas écrit.",
+        "backup_failed": "SCode n’a pas pu garder une copie du fichier avant de l’écrire ; il ne l’a donc pas écrit.",
         "write_failed": "L’écriture du fichier a échoué.",
-        "changed_after_write": "Autre chose a modifié <code>{file}</code> après l’écriture de Codeg ; le fichier a donc été laissé tel quel.",
-        "restore_failed": "Codeg n’a pas pu remettre <code>{file}</code> dans son état d’avant.",
+        "changed_after_write": "Autre chose a modifié <code>{file}</code> après l’écriture de SCode ; le fichier a donc été laissé tel quel.",
+        "restore_failed": "SCode n’a pas pu remettre <code>{file}</code> dans son état d’avant.",
         "outside_mcp_servers": "La modification aurait débordé des serveurs MCP de Codex ; elle a donc été refusée.",
         "yaml_comments_lost": "L’enregistrement supprime les commentaires de ce fichier.",
         "fields_dropped": "Les champs propres à l’autre type de serveur ont été retirés : <code>{fields}</code>.",
         "snippet_empty": "Il n’y a rien à lire.",
-        "snippet_unrecognized": "Codeg n’a trouvé aucun serveur MCP dans ce texte.",
-        "unknown": "Un problème que ce Codeg ne connaît pas : <code>{name}</code>."
+        "snippet_unrecognized": "SCode n’a trouvé aucun serveur MCP dans ce texte.",
+        "unknown": "Un problème que ce SCode ne connaît pas : <code>{name}</code>."
       },
       "local": {
         "suggestedChromeNote": "Remplit le formulaire avec le chrome-devtools-mcp officiel de Google — le registre contient des imitations portant le même nom, ceci fixe le vrai. Il pilote un Chrome SÉPARÉ que codeg ne surveille pas : vous obtenez des données réseau et de performance que les outils du navigateur intégré n’offrent pas, et aucune de leurs protections — pas de partage par onglet, pas de barre d’activité, pas d’approbation par extrait. <code>npx</code> télécharge le paquet depuis npm au premier lancement."
@@ -9141,7 +9141,7 @@
       },
       "options": {
         "title": "Mode d’exécution",
-        "package": "Un paquet que Codeg lance",
+        "package": "Un paquet que SCode lance",
         "remote": "Un serveur hébergé",
         "notSelectable": "Inutilisable",
         "run": "Ce qui sera exécuté",
@@ -9174,7 +9174,7 @@
         "disagree": "Les agents où il est installé ne s’accordent pas sur ce point ({agents}). Saisissez la valeur à garder, ou reprenez-en une.",
         "useValue": "Utiliser la valeur de {agent}",
         "disagreeSettled": "Les agents ne s’accordaient pas sur ce point ; la valeur ici est celle que vous avez définie.",
-        "lost": "Codeg n’a pas pu relire ce qui figurait ici dans {agents}. Saisissez-le à nouveau s’il est encore nécessaire."
+        "lost": "SCode n’a pas pu relire ce qui figurait ici dans {agents}. Saisissez-le à nouveau s’il est encore nécessaire."
       },
       "key": {
         "title": "Nom",
@@ -9193,8 +9193,8 @@
         "hasOther": "A un serveur nommé <code>{key}</code> ({owner}) : cochez-le ci-dessous pour le remplacer",
         "newer": "A une version plus récente ({version}) issue de SRN Harness",
         "unreadable": "Son fichier de configuration n’a pas pu être lu.",
-        "readOnly": "Codeg ne modifie pas le fichier de cet agent.",
-        "notWritten": "Codeg se contente d’afficher les serveurs de cet agent.",
+        "readOnly": "SCode ne modifie pas le fichier de cet agent.",
+        "notWritten": "SCode se contente d’afficher les serveurs de cet agent.",
         "holdsName": "A un serveur nommé <code>{key}</code> ({owner})",
         "owner": {
           "this_item": "issu de cet élément",
@@ -9211,10 +9211,10 @@
         "ownerThisChanged": "Installé depuis cet élément, puis modifié ici : ces modifications seront perdues",
         "ownerOther": "Installé depuis un autre élément de SRN Harness : <code>{ref}</code>",
         "ownerElsewhere": "Pas issu de SRN Harness : ajouté à la main ou par un autre programme",
-        "ownerUnknown": "Codeg ne sait pas d’où il vient",
+        "ownerUnknown": "SCode ne sait pas d’où il vient",
         "off": "désactivé là-bas",
         "overwrites": "Ce qui sera remplacé :",
-        "undescribed": "Codeg ne sait pas lire cette entrée."
+        "undescribed": "SCode ne sait pas lire cette entrée."
       },
       "missing": {
         "title": "Avant de pouvoir l’installer :",
@@ -9231,10 +9231,10 @@
       },
       "notices": {
         "changedElsewhere": "La configuration d’un agent a changé après l’ouverture de cette fenêtre. Voici ce qui serait écrit maintenant ; vérifiez-le et confirmez à nouveau.",
-        "refused": "Codeg ne l’a pas installé et n’a rien écrit :",
-        "unsupported": "Ce Codeg est trop ancien pour installer depuis SRN Harness. Mettez-le à jour.",
-        "unsupportedRemote": "Le Codeg de l’hôte distant est trop ancien pour installer depuis SRN Harness. Mettez-le à jour là-bas.",
-        "unsupportedWeb": "Le serveur Codeg est trop ancien pour installer depuis SRN Harness. Mettez le serveur à jour."
+        "refused": "SCode ne l’a pas installé et n’a rien écrit :",
+        "unsupported": "Ce SCode est trop ancien pour installer depuis SRN Harness. Mettez-le à jour.",
+        "unsupportedRemote": "Le SCode de l’hôte distant est trop ancien pour installer depuis SRN Harness. Mettez-le à jour là-bas.",
+        "unsupportedWeb": "Le serveur SCode est trop ancien pour installer depuis SRN Harness. Mettez le serveur à jour."
       },
       "changes": {
         "title": "Ce que SRN Harness dit de cette version a changé depuis l’ouverture de cette fenêtre",
@@ -9257,7 +9257,7 @@
         "install_script_added": "<code>{identifier}</code> exécute désormais des scripts d’installation.",
         "install_script_removed": "<code>{identifier}</code> n’exécute plus de scripts d’installation.",
         "state_changed": "Autre chose a changé dans cette version. Son état actuel est affiché ci-dessous.",
-        "unknown": "Quelque chose que ce Codeg ne sait pas nommer a changé (<code>{name}</code>)."
+        "unknown": "Quelque chose que ce SCode ne sait pas nommer a changé (<code>{name}</code>)."
       },
       "status": {
         "ok": "Disponible",
@@ -9300,13 +9300,13 @@
         "item_unavailable_removed": "SRN Harness a retiré cet élément.",
         "revision_unavailable": "SRN Harness n’a pas de révision {revision} de cet élément.",
         "version_blocked": "SRN Harness a bloqué cette version.",
-        "version_status_unknown": "SRN Harness a donné à cette version un statut que ce Codeg ne connaît pas, donc elle n’est pas installée. Mettre Codeg à jour peut aider.",
+        "version_status_unknown": "SRN Harness a donné à cette version un statut que ce SCode ne connaît pas, donc elle n’est pas installée. Mettre SCode à jour peut aider.",
         "snapshot_incomplete": "Il manquait dans la réponse de SRN Harness une donnée de cette version dont dépend l’installation : {field}.",
-        "nothing_to_install": "Cet élément n’a rien que Codeg puisse installer : aucun paquet à exécuter ni aucune adresse à contacter.",
+        "nothing_to_install": "Cet élément n’a rien que SCode puisse installer : aucun paquet à exécuter ni aucune adresse à contacter.",
         "server_unreadable": "La définition du serveur (server.json) n’a pas pu être lue.",
-        "record_unreadable": "Le relevé de Codeg de ce qu’il a installé depuis SRN Harness ne peut pas être lu ; rien n’est donc installé, pour garder ce relevé intact.",
+        "record_unreadable": "Le relevé de SCode de ce qu’il a installé depuis SRN Harness ne peut pas être lu ; rien n’est donc installé, pour garder ce relevé intact.",
         "registry_unsupported": "Les paquets de <code>{registry}</code> ne sont pas exécutés : seuls ceux de npm et PyPI le sont.",
-        "runtime_unsupported": "Le paquet demande à être lancé avec <code>{runtime}</code>, que Codeg n’utilise pas pour les paquets de <code>{registry}</code>.",
+        "runtime_unsupported": "Le paquet demande à être lancé avec <code>{runtime}</code>, que SCode n’utilise pas pour les paquets de <code>{registry}</code>.",
         "identifier_has_version": "Le nom du paquet <code>{identifier}</code> porte sa propre version, donc la version vérifiée par SRN Harness ne peut pas s’appliquer.",
         "runtime_arguments_unsupported": "<code>{identifier}</code> déclare des options pour le programme qui l’exécute (<code>{argument}</code>). Elles pourraient lui faire exécuter autre chose que le paquet vérifié, donc ce mode n’est pas proposé.",
         "runner_environment_unsupported": "Le paquet définit <code>{name}</code>, qui change le fonctionnement du programme qui l’exécute, donc ce mode n’est pas proposé.",
@@ -9314,7 +9314,7 @@
         "package_version_inexact": "La version de <code>{identifier}</code> chez SRN Harness n’est pas une version exacte unique ({version}).",
         "package_version_inexact_none": "SRN Harness n’a pas de version exacte de <code>{identifier}</code>.",
         "package_missing": "<code>{identifier}@{version}</code> ne figure pas dans son registre.",
-        "package_verification_unknown": "SRN Harness a vérifié <code>{identifier}@{version}</code> d’une façon que ce Codeg ne connaît pas, donc il n’est pas utilisé.",
+        "package_verification_unknown": "SRN Harness a vérifié <code>{identifier}@{version}</code> d’une façon que ce SCode ne connaît pas, donc il n’est pas utilisé.",
         "remote_not_public": "L’adresse n’est pas une adresse HTTPS publique.",
         "remote_not_public_host": "L’adresse n’est pas une adresse HTTPS publique (<code>{host}</code>).",
         "secret_in_query": "Le secret <code>{name}</code> ne pourrait être envoyé que dans l’adresse elle-même, donc ce mode n’est pas proposé.",
@@ -9323,18 +9323,18 @@
         "secret_not_sent": "Le secret facultatif <code>{name}</code> est laissé de côté : il ne pourrait être envoyé que dans l’adresse elle-même.",
         "yanked": "Son auteur a retiré cette version.",
         "key_invalid": "<code>{key}</code> ne peut pas être un nom de serveur. Utilisez des lettres, des chiffres, - et _, jusqu’à 64 caractères.",
-        "key_reserved": "<code>{key}</code> est le nom du serveur intégré de Codeg.",
+        "key_reserved": "<code>{key}</code> est le nom du serveur intégré de SCode.",
         "no_targets": "Aucun agent n’a été coché.",
         "replace_not_target": "{agent} était marqué pour remplacement, mais n’est pas coché.",
-        "basis_required": "Codeg n’avait pas lu le fichier de configuration de {agent} au préalable. Vérifiez à nouveau.",
+        "basis_required": "SCode n’avait pas lu le fichier de configuration de {agent} au préalable. Vérifiez à nouveau.",
         "option_not_found": "Cette version n’a pas ce mode d’exécution (<code>{option}</code>).",
         "parameter_required": "<code>{name}</code> est obligatoire.",
         "replace_required": "{agent} a déjà un serveur nommé <code>{key}</code>. Cochez son remplacement, ou décochez {agent}.",
         "yanked_not_accepted": "Son auteur a retiré cette version : confirmez que vous voulez l’installer quand même.",
         "installed_under_other_key": "Il est déjà installé sous le nom <code>{key}</code>. Mettez-le à jour sous ce nom, ou désinstallez-le d’abord.",
-        "conversion_failed": "Codeg n’a pas pu construire la définition du serveur à partir de cette version.",
+        "conversion_failed": "SCode n’a pas pu construire la définition du serveur à partir de cette version.",
         "not_installed": "Rien de cet élément n’est noté comme installé.",
-        "unknown": "Quelque chose que ce Codeg ne sait pas nommer l’en empêche (<code>{name}</code>)."
+        "unknown": "Quelque chose que ce SCode ne sait pas nommer l’en empêche (<code>{name}</code>)."
       },
       "outcome": {
         "done": {
@@ -9346,19 +9346,19 @@
         "busy": "Une autre modification des fichiers des agents était en cours, donc rien n’a été écrit. Réessayez.",
         "invalid": "Rien n’a été écrit : certains agents ne peuvent pas l’accueillir. Chaque agent dit pourquoi.",
         "writeFailed": "L’écriture a échoué en cours de route. Les fichiers déjà écrits ont été remis en état quand c’était possible ; chaque agent dit ce qu’il en est.",
-        "unknown": "Ce Codeg ne peut pas dire comment l’installation s’est passée. La section MCP montre ce que les agents ont maintenant."
+        "unknown": "Ce SCode ne peut pas dire comment l’installation s’est passée. La section MCP montre ce que les agents ont maintenant."
       },
       "record": {
-        "failed": "Les serveurs sont écrits, mais Codeg n’a pas pu les noter comme issus de SRN Harness, donc ils ne sont pas marqués comme tels.",
-        "uninstallFailed": "Les serveurs sont retirés, mais Codeg n’a pas pu mettre à jour son relevé. Il le mettra à jour la prochaine fois qu’il lira ce qui est installé.",
+        "failed": "Les serveurs sont écrits, mais SCode n’a pas pu les noter comme issus de SRN Harness, donc ils ne sont pas marqués comme tels.",
+        "uninstallFailed": "Les serveurs sont retirés, mais SCode n’a pas pu mettre à jour son relevé. Il le mettra à jour la prochaine fois qu’il lira ce qui est installé.",
         "record_unreadable": "Son relevé n’a pas pu être lu.",
         "record_write_failed": "Son relevé n’a pas pu être écrit.",
         "record_conflict": "Son relevé a changé de façon inattendue.",
-        "unknown": "Codeg n’a pas dit pourquoi."
+        "unknown": "SCode n’a pas dit pourquoi."
       },
       "uninstall": {
         "title": "Désinstaller <code>{key}</code>",
-        "description": "Il n’est retiré que des agents que vous cochez. Codeg vérifie d’abord le fichier de chaque agent.",
+        "description": "Il n’est retiré que des agents que vous cochez. SCode vérifie d’abord le fichier de chaque agent.",
         "from": "Supprimer de",
         "checking": "Vérification du fichier de chaque agent…",
         "uninstalling": "Désinstallation…",
@@ -9366,18 +9366,18 @@
         "removeChanged": "Le supprimer quand même, avec les modifications faites ici",
         "nothing": "Rien ne changerait. Cochez un agent, ou autorisez la suppression d’une entrée modifiée ici.",
         "done": "Désinstallé.",
-        "refused": "Codeg ne l’a pas désinstallé :",
+        "refused": "SCode ne l’a pas désinstallé :",
         "changedElsewhere": "Le fichier d’un agent a changé après la vérification. Voici ce que ferait la désinstallation maintenant.",
         "blocked": "Il ne peut pas être retiré de certains de ces agents pour l’instant. Chaque agent dit pourquoi.",
         "busy": "Une autre modification des fichiers des agents était en cours, donc rien n’a été retiré. Réessayez.",
         "invalid": "Rien n’a été retiré : certains agents ne peuvent pas être modifiés. Chaque agent dit pourquoi.",
         "writeFailed": "La suppression a échoué en cours de route. Les fichiers déjà écrits ont été remis en état quand c’était possible ; chaque agent dit ce qu’il en est.",
-        "unknown": "Ce Codeg ne peut pas dire comment la désinstallation s’est passée. La section MCP montre ce que les agents ont maintenant.",
+        "unknown": "Ce SCode ne peut pas dire comment la désinstallation s’est passée. La section MCP montre ce que les agents ont maintenant.",
         "actions": {
           "remove": "sera supprimé",
           "keep_changed": "conservé, sauf si vous le cochez ci-dessous",
           "keep_unknown": "conservé, et toujours dans le relevé",
-          "forget": "déjà absent ; Codeg l’oublie simplement",
+          "forget": "déjà absent ; SCode l’oublie simplement",
           "not_requested": "non coché ; laissé tel quel",
           "unknown": "inconnu"
         }
@@ -9394,7 +9394,7 @@
       "listSeparator": ", ",
       "views": {
         "label": "Vue",
-        "managed": "Gérées par Codeg",
+        "managed": "Gérées par SCode",
         "agent": "Par agent"
       },
       "search": {
@@ -9415,26 +9415,26 @@
       "add": {
         "label": "Ajouter",
         "newCustom": "Nouvelle compétence personnalisée",
-        "newCustomHint": "Écrire un SKILL.md dans le dépôt de Codeg, puis l’activer pour n’importe quel agent.",
+        "newCustomHint": "Écrire un SKILL.md dans le dépôt de SCode, puis l’activer pour n’importe quel agent.",
         "newForAgent": "Nouvelle compétence pour {agent}",
         "newForAgentHint": "Écrire un SKILL.md dans le dossier propre à cet agent.",
         "newForAgentCustomHint": "{agent} n’a pas de dossier de compétences à lui : elle devient une compétence personnalisée, activée pour {agent}.",
         "import": "Importer un dossier",
-        "importHint": "Un dossier contenant un SKILL.md, copié dans le dépôt de Codeg comme compétence personnalisée.",
+        "importHint": "Un dossier contenant un SKILL.md, copié dans le dépôt de SCode comme compétence personnalisée.",
         "importTitle": "Choisir le dossier de compétence à importer",
         "importFailed": "Le dossier n’a pas été importé.",
         "harness": "Trouver sur SRN Harness",
         "harnessHint": "Parcourir les compétences de SRN Harness."
       },
       "list": {
-        "label": "Compétences gérées par Codeg",
-        "none": "Codeg ne gère encore aucune de vos compétences.",
-        "noneHint": "Écrivez une compétence personnalisée, importez un dossier, ou confiez à Codeg une compétence propre à un agent depuis la vue Par agent.",
+        "label": "Compétences gérées par SCode",
+        "none": "SCode ne gère encore aucune de vos compétences.",
+        "noneHint": "Écrivez une compétence personnalisée, importez un dossier, ou confiez à SCode une compétence propre à un agent depuis la vue Par agent.",
         "noMatch": "Aucune compétence ne correspond.",
         "clearFilters": "Effacer la recherche et le filtre",
         "deleteTicked": "Supprimer…",
         "orphans": "Liens cassés vers des compétences disparues",
-        "problems": "Codeg a trouvé quelque chose à examiner dans son magasin de compétences",
+        "problems": "SCode a trouvé quelque chose à examiner dans son magasin de compétences",
         "pluginSkills": "Compétences des plugins"
       },
       "marks": {
@@ -9480,7 +9480,7 @@
         "off": "Désactivée",
         "blocked": "Un dossier du même nom bloque",
         "elsewhere": "Un lien du même nom vers ailleurs bloque",
-        "broken": "Un lien cassé créé par Codeg occupe le nom",
+        "broken": "Un lien cassé créé par SCode occupe le nom",
         "brokenOther": "Un lien cassé du même nom bloque",
         "unknown": "État inconnu ({state})"
       },
@@ -9510,15 +9510,15 @@
       },
       "issues": {
         "lock_busy": "Une autre modification des compétences était en cours, donc rien n’a été fait. Réessayez.",
-        "lock_held": "Un fichier de verrou oublié bloque. Si aucun autre Codeg ne tourne, supprimez-le.",
+        "lock_held": "Un fichier de verrou oublié bloque. Si aucun autre SCode ne tourne, supprimez-le.",
         "io_error": "Un fichier ou un dossier n’a pas pu être lu, créé ou déplacé.",
         "skill_invalid": "Ce nom ne peut pas être celui d’une compétence.",
-        "skill_not_found": "Le dépôt de Codeg ne contient aucune compétence de ce nom.",
-        "agent_unsupported": "Codeg ne connaît aucun dossier de compétences pour cet agent.",
+        "skill_not_found": "Le dépôt de SCode ne contient aucune compétence de ce nom.",
+        "agent_unsupported": "SCode ne connaît aucun dossier de compétences pour cet agent.",
         "name_taken": "Une autre compétence utilise déjà ce nom.",
         "id_taken": "Une compétence de ce nom existe déjà.",
-        "id_reserved": "Ce nom appartient à l’un des packs de compétences de Codeg.",
-        "id_reserved_harness": "SRN Harness a installé cette compétence, donc Codeg la garde telle quelle. Pour la modifier, copiez-la en compétence personnalisée.",
+        "id_reserved": "Ce nom appartient à l’un des packs de compétences de SCode.",
+        "id_reserved_harness": "SRN Harness a installé cette compétence, donc SCode la garde telle quelle. Pour la modifier, copiez-la en compétence personnalisée.",
         "target_occupied": "Un dossier ou un fichier du même nom bloque.",
         "target_linked_elsewhere": "Un lien du même nom vers ailleurs bloque.",
         "target_broken": "Un lien cassé du même nom bloque. Réparez-le ou supprimez-le d’abord.",
@@ -9532,50 +9532,50 @@
         "link_failed": "Ni un lien ni une copie n’ont pu être créés.",
         "copy_failed": "La copie n’a pas pu être créée ou vérifiée.",
         "remove_failed": "Quelque chose n’a pas pu être supprimé.",
-        "record_write_failed": "Le registre des liens de Codeg n’a pas pu être écrit, donc tout a été remis en place.",
+        "record_write_failed": "Le registre des liens de SCode n’a pas pu être écrit, donc tout a été remis en place.",
         "rollback_failed": "La remise en place a échoué ici.",
-        "kept": "Rien n’a été supprimé. Laissé en place (Codeg remet les originaux mis de côté à son prochain démarrage) :",
+        "kept": "Rien n’a été supprimé. Laissé en place (SCode remet les originaux mis de côté à son prochain démarrage) :",
         "path_outside_agent_dirs": "Ce n’est dans le dossier de compétences d’aucun agent.",
-        "not_codeg_link": "Ce lien cassé n’a pas été créé par Codeg.",
+        "not_codeg_link": "Ce lien cassé n’a pas été créé par SCode.",
         "not_broken": "Ce lien fonctionne maintenant.",
         "not_found": "Il n’y a plus rien à cet endroit.",
         "already_visible": "L’agent voit déjà cette compétence, ici :",
         "shared_directory": "Le lien va dans un dossier partagé, que {agents} lisent aussi.",
         "disabled_together": "{agents} lisent le même dossier, et la perdent donc aussi.",
-        "copied": "Aucun lien n’a pu être créé, Codeg a donc fait une copie. Elle ne se met pas à jour seule.",
+        "copied": "Aucun lien n’a pu être créé, SCode a donc fait une copie. Elle ne se met pas à jour seule.",
         "copy_modified_kept": "Une copie modifiée côté agent a été laissée telle quelle.",
         "name_also_elsewhere": "Autre chose du même nom se trouve dans un autre dossier que lit l’agent.",
         "no_copy": "Il n’y a pas de copie à mettre à jour.",
-        "store_link_read_only": "C’est une compétence de Codeg, liée ici depuis son dépôt. Pour la modifier, copiez-la comme compétence personnalisée.",
+        "store_link_read_only": "C’est une compétence de SCode, liée ici depuis son dépôt. Pour la modifier, copiez-la comme compétence personnalisée.",
         "read_only_skill": "Cette compétence est fournie avec l’agent et ne peut pas être modifiée.",
         "not_own_skill": "C’est un lien, pas une compétence propre à l’agent.",
         "verify_failed": "La copie ne correspondait pas à l’original, donc rien n’a été déplacé.",
         "invalid_source": "Ce n’est ni un dossier contenant un SKILL.md, ni un fichier .md.",
         "backup_not_found": "Cette sauvegarde n’existe plus.",
         "backup_linked": "Des agents utilisent encore cette sauvegarde via un lien : {agents}.",
-        "manifest_unreadable": "L’un des registres de compétences de Codeg n’a pas pu être lu.",
-        "ownership_unresolved": "Codeg n’a pas pu lire les registres du pack {pack} : il ne peut donc pas savoir si ce dossier appartient au pack. Il l’a laissé tel quel, comme compétence personnalisée à vous : gardez-le, ou supprimez-le pour obtenir celle du pack.",
+        "manifest_unreadable": "L’un des registres de compétences de SCode n’a pas pu être lu.",
+        "ownership_unresolved": "SCode n’a pas pu lire les registres du pack {pack} : il ne peut donc pas savoir si ce dossier appartient au pack. Il l’a laissé tel quel, comme compétence personnalisée à vous : gardez-le, ou supprimez-le pour obtenir celle du pack.",
         "officecli_not_installed": "OfficeCLI n’est pas installé.",
         "command_failed": "OfficeCLI n’a pas pu écrire une compétence.",
-        "unknown": "Ce Codeg a signalé <code>{name}</code>, que cette page ne connaît pas."
+        "unknown": "Ce SCode a signalé <code>{name}</code>, que cette page ne connaît pas."
       },
       "errors": {
-        "unsupported": "Ce Codeg est trop ancien pour la section Compétences. Mettez-le à jour pour gérer les compétences ici.",
-        "unsupportedRemote": "Le Codeg de l’hôte distant est trop ancien pour la section Compétences. Mettez-le à jour là-bas pour gérer ses compétences.",
-        "unsupportedWeb": "Le serveur Codeg est trop ancien pour la section Compétences. Mettez le serveur à jour pour gérer ses compétences.",
+        "unsupported": "Ce SCode est trop ancien pour la section Compétences. Mettez-le à jour pour gérer les compétences ici.",
+        "unsupportedRemote": "Le SCode de l’hôte distant est trop ancien pour la section Compétences. Mettez-le à jour là-bas pour gérer ses compétences.",
+        "unsupportedWeb": "Le serveur SCode est trop ancien pour la section Compétences. Mettez le serveur à jour pour gérer ses compétences.",
         "loadFailed": "Les compétences n’ont pas pu être lues.",
-        "invalidResponse": "La réponse de ce Codeg n’a pas pu être lue. Mettre Codeg à jour peut aider.",
+        "invalidResponse": "La réponse de ce SCode n’a pas pu être lue. Mettre SCode à jour peut aider.",
         "refreshFailed": "Les compétences n’ont pas pu être relues ; voici ce qui avait été lu avant.",
         "retry": "Réessayer",
-        "failed": "La demande n’a pas atteint Codeg.",
-        "commandUnsupported": "Ce Codeg est trop ancien pour cela. Mettez-le à jour."
+        "failed": "La demande n’a pas atteint SCode.",
+        "commandUnsupported": "Ce SCode est trop ancien pour cela. Mettez-le à jour."
       },
       "preview": {
         "onlyMetadata": "Cette compétence n’a que ses métadonnées.",
         "empty": "Cette compétence est vide."
       },
       "grid": {
-        "noDirectory": "l’agent n’a pas de dossier où Codeg puisse placer un lien",
+        "noDirectory": "l’agent n’a pas de dossier où SCode puisse placer un lien",
         "notReady": "Ne peut pas être activée",
         "onFor": "{total, plural, =0 {Aucun agent affiché} one {Activée pour {count, number} agent sur #} other {Activée pour {count, number} agents sur #}}",
         "onIn": "Activée pour {agents}.",
@@ -9610,9 +9610,9 @@
         "pointsTo": "Pointe vers :",
         "sharedWith": "Aussi vue par {agents}, qui lisent le même dossier.",
         "entries": {
-          "codeg_link": "Aussi un lien de Codeg ici :",
-          "codeg_copy": "Aussi une copie de Codeg ici :",
-          "codeg_broken": "Aussi un lien cassé créé par Codeg ici :",
+          "codeg_link": "Aussi un lien de SCode ici :",
+          "codeg_copy": "Aussi une copie de SCode ici :",
+          "codeg_broken": "Aussi un lien cassé créé par SCode ici :",
           "link": "Aussi un lien vers ailleurs ici :",
           "broken_link": "Aussi un lien cassé ici :",
           "folder": "Aussi un dossier du même nom ici :",
@@ -9620,7 +9620,7 @@
           "unreadable": "Aussi quelque chose d’illisible ici :",
           "other": "Aussi quelque chose du même nom ici :"
         },
-        "copyChangedAsk": "Garder la copie modifiée côté agent, ou la sauvegarder puis la remplacer par celle de Codeg ?",
+        "copyChangedAsk": "Garder la copie modifiée côté agent, ou la sauvegarder puis la remplacer par celle de SCode ?",
         "keep": "La garder",
         "replace": "Sauvegarder et remplacer…",
         "kept": "Gardée : cet agent conserve sa propre copie modifiée.",
@@ -9655,20 +9655,20 @@
         "pickSkill": "Choisissez une compétence pour voir ses agents."
       },
       "broken": {
-        "title": "Liens cassés créés par Codeg",
+        "title": "Liens cassés créés par SCode",
         "pointedAt": "Il pointait vers :",
         "readBy": "Dans un dossier que lisent {agents}.",
         "repoint": "Réparer",
         "remove": "Supprimer",
         "orphanTitle": "Un lien cassé vers <code>{skill}</code>",
-        "orphanBody": "Codeg a créé ce lien vers une compétence qui n’est plus dans son dépôt. Il ne mène nulle part : il ne peut qu’être supprimé."
+        "orphanBody": "SCode a créé ce lien vers une compétence qui n’est plus dans son dépôt. Il ne mène nulle part : il ne peut qu’être supprimé."
       },
       "backups": {
         "title": "Sauvegardes",
         "kinds": {
           "update": "Vos modifications, mises de côté avant une mise à jour",
           "copy": "La copie modifiée de {agent}, mise de côté lors de son remplacement",
-          "legacy": "Une sauvegarde d’un ancien Codeg",
+          "legacy": "Une sauvegarde d’un ancien SCode",
           "unknown": "Une sauvegarde ({kind})"
         },
         "linkedBy": "Encore utilisée via un lien par {agents}.",
@@ -9727,15 +9727,15 @@
         },
         "about": {
           "only": "Le lien passe dans le dossier propre à {agent}. Les agents qui lisent le dossier partagé ne voient plus la compétence.",
-          "replace": "Codeg sauvegarde d’abord la copie modifiée dans ses sauvegardes, puis la remplace par la compétence telle qu’elle est dans son dépôt.",
-          "refresh": "La copie est remplacée par la compétence telle qu’elle est dans le dépôt de Codeg.",
+          "replace": "SCode sauvegarde d’abord la copie modifiée dans ses sauvegardes, puis la remplace par la compétence telle qu’elle est dans son dépôt.",
+          "refresh": "La copie est remplacée par la compétence telle qu’elle est dans le dépôt de SCode.",
           "backupLinks": "Ces agents ne voient plus l’ancienne sauvegarde. Elle peut ensuite être supprimée."
         },
         "result": {
           "busy": "Une autre modification des compétences était en cours, donc rien n’a changé. Réessayez.",
           "writeFailed": "La modification a échoué en cours de route. Ce qui était fait a été remis en place autant que possible ; chaque élément dit ce qu’il est devenu.",
           "invalid": "Rien n’a changé. Chaque élément dit pourquoi.",
-          "unknown": "Ce Codeg ne peut pas dire si la modification a abouti. Les compétences ont été relues pour montrer leur état."
+          "unknown": "Ce SCode ne peut pas dire si la modification a abouti. Les compétences ont été relues pour montrer leur état."
         }
       },
       "announce": {
@@ -9756,35 +9756,35 @@
         "pickFolder": "Choisir un dossier",
         "noFolders": "Ouvrez un dossier dans l’espace de travail pour voir les compétences de son projet.",
         "pickFolderHint": "Choisissez un dossier de projet pour voir ses compétences.",
-        "unsupported": "Cet agent n’a pas de dossier de compétences que Codeg puisse gérer.",
+        "unsupported": "Cet agent n’a pas de dossier de compétences que SCode puisse gérer.",
         "none": "Cet agent n’a pas de compétences ici.",
         "pickSkill": "Choisissez une compétence pour voir à qui elle appartient et ce que vous pouvez en faire.",
         "listLabel": "Les compétences de l’agent",
         "copyMark": "Copie",
         "systemMark": "Système",
-        "editCustom": "Modifier dans Codeg",
+        "editCustom": "Modifier dans SCode",
         "copyAsCustom": "Copier comme compétence personnalisée…",
         "edit": "Modifier",
-        "adopt": "Confier à Codeg…",
+        "adopt": "Confier à SCode…",
         "turnOff": "Désactiver pour {agent}…",
         "repair": "Réparer",
         "removeLink": "Supprimer le lien",
         "delete": "Supprimer…",
         "deleteLink": "Supprimer le lien…",
-        "showManaged": "Afficher dans Gérées par Codeg",
+        "showManaged": "Afficher dans Gérées par SCode",
         "showPack": "Afficher dans les packs de compétences",
         "pointsTo": "Pointe vers :",
         "sharedFolder": "Ce dossier est partagé : {agents} le lisent aussi.",
         "nothingToShow": "Un lien cassé ne mène nulle part : il n’y a rien à afficher.",
         "about": {
           "system": "Cette compétence est fournie avec l’agent. Elle peut être lue ici, pas modifiée.",
-          "readOnly": "Codeg a lié cette compétence ici depuis son dépôt. Elle est en lecture seule ici pour qu’une modification n’atteigne pas tous les agents par le lien ; pour la modifier, copiez-la comme compétence personnalisée.",
-          "custom": "L’une de vos compétences personnalisées, liée ici depuis le dépôt de Codeg. Elle se modifie dans Codeg, et chaque agent qui l’a reçoit la modification.",
-          "agent": "La compétence propre à l’agent. Elle se modifie là où elle est ; la confier à Codeg permet aussi de l’activer pour d’autres agents.",
-          "linkedElsewhere": "Un lien vers un dossier hors du dépôt de Codeg. La modifier change le fichier vers lequel il pointe.",
-          "brokenCodeg": "Un lien créé par Codeg qui ne mène nulle part. Il peut être réparé ou supprimé.",
-          "brokenOther": "Un lien qui ne mène nulle part, créé hors de Codeg. Il peut être supprimé.",
-          "unknown": "Ce Codeg n’a pas dit à qui appartient cette compétence."
+          "readOnly": "SCode a lié cette compétence ici depuis son dépôt. Elle est en lecture seule ici pour qu’une modification n’atteigne pas tous les agents par le lien ; pour la modifier, copiez-la comme compétence personnalisée.",
+          "custom": "L’une de vos compétences personnalisées, liée ici depuis le dépôt de SCode. Elle se modifie dans SCode, et chaque agent qui l’a reçoit la modification.",
+          "agent": "La compétence propre à l’agent. Elle se modifie là où elle est ; la confier à SCode permet aussi de l’activer pour d’autres agents.",
+          "linkedElsewhere": "Un lien vers un dossier hors du dépôt de SCode. La modifier change le fichier vers lequel il pointe.",
+          "brokenSCode": "Un lien créé par SCode qui ne mène nulle part. Il peut être réparé ou supprimé.",
+          "brokenOther": "Un lien qui ne mène nulle part, créé hors de SCode. Il peut être supprimé.",
+          "unknown": "Ce SCode n’a pas dit à qui appartient cette compétence."
         },
         "showPlugin": "Afficher le plugin"
       },
@@ -9793,9 +9793,9 @@
         "editCustom": "Modifier <code>{id}</code>",
         "newAgent": "Nouvelle compétence pour {agent}",
         "editAgent": "Modifier <code>{id}</code> · {agent}",
-        "customAbout": "Une compétence personnalisée vit dans le dépôt de Codeg et peut être activée pour n’importe quel agent.",
+        "customAbout": "Une compétence personnalisée vit dans le dépôt de SCode et peut être activée pour n’importe quel agent.",
         "agentAbout": "Cette compétence vit dans le dossier propre à l’agent.",
-        "enableFor": "Une fois enregistrée, Codeg l’active pour {agent}, et montre d’abord qui d’autre la verrait.",
+        "enableFor": "Une fois enregistrée, SCode l’active pour {agent}, et montre d’abord qui d’autre la verrait.",
         "loadFailed": "La compétence n’a pas pu être lue.",
         "drifted": "Cette compétence a été modifiée ailleurs depuis que vous l’avez ouverte. Chargez la nouvelle version, ou gardez la vôtre et enregistrez-la par-dessus.",
         "takeTheirs": "Charger la nouvelle version",
@@ -9814,19 +9814,19 @@
         "preview": "Aperçu",
         "loading": "Lecture de la compétence…",
         "notSaved": "Non enregistrée.",
-        "noOwnDirectory": "Faites-en plutôt une compétence personnalisée : une fois enregistrée, Codeg l’active pour {agent}, après avoir montré qui d’autre la verrait.",
+        "noOwnDirectory": "Faites-en plutôt une compétence personnalisée : une fois enregistrée, SCode l’active pour {agent}, après avoir montré qui d’autre la verrait.",
         "makeCustom": "En faire une compétence personnalisée"
       },
       "copy": {
         "title": "Copier <code>{id}</code> comme compétence personnalisée",
         "titleDuplicate": "Dupliquer <code>{id}</code>",
-        "about": "Codeg copie tout le dossier de la compétence dans une nouvelle compétence personnalisée, que vous pourrez modifier. La copie n’est activée pour aucun agent tant que vous ne l’activez pas ; l’original reste tel quel.",
+        "about": "SCode copie tout le dossier de la compétence dans une nouvelle compétence personnalisée, que vous pourrez modifier. La copie n’est activée pour aucun agent tant que vous ne l’activez pas ; l’original reste tel quel.",
         "confirm": "Copier"
       },
       "delete": {
         "titleCustom": "Supprimer <code>{id}</code> ?",
         "titleCustomMany": "{count, plural, one {Supprimer # compétence personnalisée ?} other {Supprimer # compétences personnalisées ?}}",
-        "customReach": "{count, plural, one {Codeg la désactive pour chaque agent et la supprime de son dépôt.} other {Codeg les désactive pour chaque agent et les supprime de son dépôt.}}",
+        "customReach": "{count, plural, one {SCode la désactive pour chaque agent et la supprime de son dépôt.} other {SCode les désactive pour chaque agent et les supprime de son dépôt.}}",
         "losers": "Agents qui la perdent : {agents}.",
         "noLosers": "Aucun agent ne l’a activée en ce moment.",
         "changedCopiesKept": "Une copie modifiée côté agent reste où elle est.",
@@ -9835,7 +9835,7 @@
         "titleLink": "Supprimer le lien <code>{id}</code> chez {agent} ?",
         "titleAgent": "Supprimer <code>{id}</code> chez {agent} ?",
         "checking": "Vérification de ce qui sera supprimé…",
-        "checkFailed": "Codeg n’a pas pu vérifier ce qui serait supprimé : rien n’a été supprimé.",
+        "checkFailed": "SCode n’a pas pu vérifier ce qui serait supprimé : rien n’a été supprimé.",
         "changed": "Ce qui serait supprimé a changé depuis l’affichage. Voici ce qui serait supprimé maintenant ; rien n’a été supprimé.",
         "linkReach": "Seul le lien est supprimé ; ce vers quoi il pointe n’est pas touché.",
         "agentReach": "Le dossier ou le fichier de la compétence est supprimé :",
@@ -9847,24 +9847,24 @@
         "confirm": "Supprimer"
       },
       "adopt": {
-        "title": "Confier <code>{id}</code> à Codeg ?",
-        "about": "Codeg prend en charge cette compétence de {agent}, pour qu’elle puisse aussi être activée pour d’autres agents :",
-        "step1": "Elle est copiée dans le dépôt de Codeg, et la copie est vérifiée.",
+        "title": "Confier <code>{id}</code> à SCode ?",
+        "about": "SCode prend en charge cette compétence de {agent}, pour qu’elle puisse aussi être activée pour d’autres agents :",
+        "step1": "Elle est copiée dans le dépôt de SCode, et la copie est vérifiée.",
         "step2": "Elle devient l’une de vos compétences personnalisées.",
         "step3": "Un lien prend sa place, si bien que {agent} la voit toujours.",
         "safe": "Si une étape échoue, tout est remis comme avant.",
         "from": "De",
         "to": "Vers",
-        "shared": "{agents} lisent le même dossier et la voient toujours, désormais via le lien de Codeg.",
-        "done": "C’est fait. C’est désormais une compétence personnalisée, et {agent} la voit via le lien de Codeg.",
+        "shared": "{agents} lisent le même dossier et la voient toujours, désormais via le lien de SCode.",
+        "done": "C’est fait. C’est désormais une compétence personnalisée, et {agent} la voit via le lien de SCode.",
         "doneCopy": "C’est fait. C’est désormais une compétence personnalisée ; {agent} la voit via une copie, faute d’avoir pu créer un lien.",
         "busy": "Une autre modification des compétences était en cours, donc rien n’a été fait. Réessayez.",
         "failedRestored": "Elle n’a pas pu être confiée, et tout a été remis comme avant.",
         "failedNotRestored": "Elle n’a pas pu être confiée, et tout n’a pas pu être remis en place. L’emplacement de l’original est indiqué ci-dessous.",
         "refused": "Elle ne peut pas être confiée.",
-        "nowAt": "Désormais dans le dépôt de Codeg, à",
+        "nowAt": "Désormais dans le dépôt de SCode, à",
         "show": "L’afficher",
-        "confirm": "Confier à Codeg"
+        "confirm": "Confier à SCode"
       },
       "restore": {
         "title": "Restaurer une sauvegarde comme compétence personnalisée",
@@ -9908,21 +9908,21 @@
       "empty": "Ce pack n’a pas de compétences.",
       "noMatch": "Aucune compétence de ce pack ne correspond.",
       "notFoundHint": "Elle ne fait plus partie de ce pack.",
-      "nameTaken": "L’une de vos compétences porte déjà ce nom, le pack n’y touche donc pas. Renommez la vôtre (Compétences › Gérées par Codeg) pour utiliser celle-ci.",
-      "notInStore": "Pas encore dans le dépôt de Codeg.",
+      "nameTaken": "L’une de vos compétences porte déjà ce nom, le pack n’y touche donc pas. Renommez la vôtre (Compétences › Gérées par SCode) pour utiliser celle-ci.",
+      "notInStore": "Pas encore dans le dépôt de SCode.",
       "userModified": "Vos modifications de cette compétence ont été mises de côté lors de la dernière mise à jour ; elles sont dans Sauvegardes.",
-      "readOnly": "Codeg tient cette compétence à jour, elle est donc en lecture seule. Pour la modifier, copiez-la comme compétence personnalisée.",
-      "unresolved": "Codeg n’a pas pu lire les registres de ce pack : il ne peut pas savoir si votre dossier de ce nom appartient au pack, et l’a laissé tel quel. Gardez-le comme compétence personnalisée, ou supprimez-le (Compétences › Gérées par Codeg) pour obtenir celle du pack.",
+      "readOnly": "SCode tient cette compétence à jour, elle est donc en lecture seule. Pour la modifier, copiez-la comme compétence personnalisée.",
+      "unresolved": "SCode n’a pas pu lire les registres de ce pack : il ne peut pas savoir si votre dossier de ce nom appartient au pack, et l’a laissé tel quel. Gardez-le comme compétence personnalisée, ou supprimez-le (Compétences › Gérées par SCode) pour obtenir celle du pack.",
       "copyAsCustom": "Copier comme compétence personnalisée…",
       "hideNotInstalled": "Masquer les agents non installés",
       "showAll": "Afficher tous les agents ({count, number} non installés)",
       "ui": {
-        "nameTaken": "Une compétence à vous nommée ui-render bloque. Renommez-la dans Compétences › Gérées par Codeg pour utiliser celle qui est intégrée."
+        "nameTaken": "Une compétence à vous nommée ui-render bloque. Renommez-la dans Compétences › Gérées par SCode pour utiliser celle qui est intégrée."
       },
       "errors": {
-        "unsupported": "Ce Codeg est trop ancien pour la section Packs de compétences. Mettez-le à jour pour gérer les packs ici.",
-        "unsupportedRemote": "Le Codeg de l’hôte distant est trop ancien pour la section Packs de compétences. Mettez-le à jour là-bas pour gérer ses packs.",
-        "unsupportedWeb": "Le serveur Codeg est trop ancien pour la section Packs de compétences. Mettez le serveur à jour pour gérer ses packs."
+        "unsupported": "Ce SCode est trop ancien pour la section Packs de compétences. Mettez-le à jour pour gérer les packs ici.",
+        "unsupportedRemote": "Le SCode de l’hôte distant est trop ancien pour la section Packs de compétences. Mettez-le à jour là-bas pour gérer ses packs.",
+        "unsupportedWeb": "Le serveur SCode est trop ancien pour la section Packs de compétences. Mettez le serveur à jour pour gérer ses packs."
       },
       "office": {
         "label": "OfficeCLI",
@@ -9937,7 +9937,7 @@
         "synced": "{synced, plural, one {# compétence écrite.} other {# compétences écrites.}}",
         "syncPartial": "{synced, number} écrites, {failed} non.",
         "uninstallTitle": "Désinstaller OfficeCLI ?",
-        "uninstallBody": "Cela supprime le programme OfficeCLI, désactive les compétences bureautiques pour chaque agent et les supprime du dépôt de Codeg. Les copies modifiées côté agent restent où elles sont.",
+        "uninstallBody": "Cela supprime le programme OfficeCLI, désactive les compétences bureautiques pour chaque agent et les supprime du dépôt de SCode. Les copies modifiées côté agent restent où elles sont.",
         "keep": "Le garder"
       }
     },
@@ -9958,7 +9958,7 @@
         },
         "loading": "Interrogation de SRN Harness sur cette version…",
         "updateFromTo": "De la version <code>{from}</code> à la version <code>{to}</code>.",
-        "reinstallNote": "Cette version est déjà installée. La réinstaller remet ses fichiers tels qu’ils ont été publiés ; les fichiers que vous avez modifiés sont conservés dans les sauvegardes de Codeg.",
+        "reinstallNote": "Cette version est déjà installée. La réinstaller remet ses fichiers tels qu’ils ont été publiés ; les fichiers que vous avez modifiés sont conservés dans les sauvegardes de SCode.",
         "working": {
           "install": "Téléchargement et installation…",
           "update": "Téléchargement et mise à jour…",
@@ -9979,7 +9979,7 @@
       "notices": {
         "effectsChanged": "Les liens ne font plus ce qui était affiché. Rien n’a été écrit. Voici ce qu’ils font maintenant ; vérifiez-le et confirmez à nouveau.",
         "stateMoved": "Ce que SRN Harness dit de cette version a changé pendant que cette fenêtre était ouverte. Ce qu’il dit maintenant est affiché ci-dessous.",
-        "refused": "Codeg ne l’a pas installée et n’a rien écrit :"
+        "refused": "SCode ne l’a pas installée et n’a rien écrit :"
       },
       "warnings": {
         "title": "À savoir"
@@ -9999,7 +9999,7 @@
       "name": {
         "title": "Nom d’installation",
         "label": "Nom d’installation",
-        "rule": "Lettres minuscules, chiffres et tirets simples, jusqu’à 64 caractères, sans tiret au début ni à la fin. C’est le nom du dossier dans le dépôt de Codeg et dans le dossier de compétences de chaque agent.",
+        "rule": "Lettres minuscules, chiffres et tirets simples, jusqu’à 64 caractères, sans tiret au début ni à la fin. C’est le nom du dossier dans le dépôt de SCode et dans le dossier de compétences de chaque agent.",
         "fixed": "Elle est installée sous ce nom. Pour en utiliser un autre, désinstallez-la d’abord.",
         "renamed": "<code>{name}</code> est déjà pris, elle est donc installée sous le nom <code>{default}</code>. Pris par :",
         "takenNow": "<code>{name}</code> est déjà pris par :",
@@ -10007,22 +10007,22 @@
         "rewrite": "Le nom indiqué dans SKILL.md devient <code>{name}</code>, pour que les agents l’appellent ainsi."
       },
       "taken": {
-        "reserved": "une compétence du pack {pack} de Codeg",
-        "pack": "la compétence du pack {pack} dans le dépôt de Codeg",
-        "custom": "votre compétence personnalisée dans le dépôt de Codeg",
+        "reserved": "une compétence du pack {pack} de SCode",
+        "pack": "la compétence du pack {pack} dans le dépôt de SCode",
+        "custom": "votre compétence personnalisée dans le dépôt de SCode",
         "harness": "une autre compétence de SRN Harness (<code>{ref}</code>)",
-        "store": "un dossier dans le dépôt de Codeg",
-        "codeg_link": "un lien de Codeg dans le dossier de compétences de {agents}",
-        "codeg_linkAt": "un lien de Codeg à <code>{path}</code>",
+        "store": "un dossier dans le dépôt de SCode",
+        "codeg_link": "un lien de SCode dans le dossier de compétences de {agents}",
+        "codeg_linkAt": "un lien de SCode à <code>{path}</code>",
         "agent_dir": "quelque chose dans le dossier de compétences de {agents}",
         "agent_dirAt": "quelque chose à <code>{path}</code>",
-        "unknown": "quelque chose que ce Codeg ne sait pas nommer (<code>{name}</code>)"
+        "unknown": "quelque chose que ce SCode ne sait pas nommer (<code>{name}</code>)"
       },
       "allowedTools": {
         "title": "Outils autorisés",
         "body": "SKILL.md permet à un agent d’utiliser ces outils sans vous demander tant que la compétence est utilisée :",
         "keep": "Garder allowed-tools",
-        "off": "Désactivé : Codeg retire cette ligne de SKILL.md, et l’agent vous demande comme d’habitude.",
+        "off": "Désactivé : SCode retire cette ligne de SKILL.md, et l’agent vous demande comme d’habitude.",
         "on": "Activé : l’agent peut utiliser ces outils sans vous demander.",
         "keptBefore": "Vous l’aviez gardé lors de la dernière installation."
       },
@@ -10038,11 +10038,11 @@
         "cannotLink": "Ne peut pas être lié",
         "showAll": "Afficher tous les agents ({count, number} non installés)",
         "hideNotInstalled": "Masquer les agents non installés",
-        "none": "Aucun agent coché : elle va seulement dans le dépôt de Codeg. Vous pourrez l’activer pour des agents dans Compétences.",
+        "none": "Aucun agent coché : elle va seulement dans le dépôt de SCode. Vous pourrez l’activer pour des agents dans Compétences.",
         "checking": "Calcul de ce que font les liens…",
         "blocked": "Certains agents ne peuvent pas être liés. La compétence est quand même installée, et ils restent tels quels ; chacun dit pourquoi.",
         "others": "Les liens changent aussi ce que voient d’autres agents. Confirmer, c’est aussi confirmer cela.",
-        "otherName": "Ce que font les liens sous <code>{name}</code> est calculé lors de votre confirmation. Si cela touche d’autres agents, Codeg vous le montre d’abord et n’écrit rien avant une nouvelle confirmation."
+        "otherName": "Ce que font les liens sous <code>{name}</code> est calculé lors de votre confirmation. Si cela touche d’autres agents, SCode vous le montre d’abord et n’écrit rien avant une nouvelle confirmation."
       },
       "update": {
         "title": "Cette mise à jour",
@@ -10050,8 +10050,8 @@
         "changedFiles": "Modifiés ici :",
         "addedFiles": "Ajoutés ici :",
         "missingFiles": "Manquants ici (ils sont remis en place) :",
-        "backupNote": "Le dossier installé, avec ces modifications, est conservé dans les sauvegardes de Codeg (<code>.user-backups</code>), jamais supprimé.",
-        "unreadable": "Le dossier installé ne peut pas être comparé à ce qui a été installé : il est donc conservé en entier dans les sauvegardes de Codeg.",
+        "backupNote": "Le dossier installé, avec ces modifications, est conservé dans les sauvegardes de SCode (<code>.user-backups</code>), jamais supprimé.",
+        "unreadable": "Le dossier installé ne peut pas être comparé à ce qui a été installé : il est donc conservé en entier dans les sauvegardes de SCode.",
         "grownChecking": "Comparaison avec la version installée…",
         "grownTitle": "La nouvelle version demande plus que celle qui est installée :",
         "grownNone": "La nouvelle version ne demande rien que celle qui est installée ne demandait pas, et son risque n’est pas plus élevé.",
@@ -10064,7 +10064,7 @@
         "name": "Donnez-lui un nom d’installation qu’elle peut porter.",
         "nameTaken": "Choisissez un nom d’installation qui n’est pas déjà pris.",
         "nameFixed": "Gardez le nom sous lequel elle est installée.",
-        "links": "Attendez que Codeg ait calculé ce que font les liens.",
+        "links": "Attendez que SCode ait calculé ce que font les liens.",
         "yanked": "Confirmez l’installation de la version retirée.",
         "state": "SRN Harness n’a fourni aucun état de cette version à confirmer."
       },
@@ -10076,9 +10076,9 @@
       },
       "reasons": {
         "not_a_skill": "Ce n’est pas une compétence (c’est : {kind}).",
-        "manifest_unreadable": "Le relevé de Codeg des compétences qu’il a installées depuis SRN Harness ne peut pas être lu (ou un Codeg plus récent l’a écrit) ; rien n’est donc installé, pour garder ce relevé intact.",
+        "manifest_unreadable": "Le relevé de SCode des compétences qu’il a installées depuis SRN Harness ne peut pas être lu (ou un SCode plus récent l’a écrit) ; rien n’est donc installé, pour garder ce relevé intact.",
         "nothing_to_install": "SRN Harness ne fournit ni copie des fichiers de cette compétence, ni source d’où les récupérer.",
-        "unsafe_path": "Le paquet liste un fichier à un chemin où Codeg n’écrit pas : <code>{path}</code>.",
+        "unsafe_path": "Le paquet liste un fichier à un chemin où SCode n’écrit pas : <code>{path}</code>.",
         "duplicate_path": "Le paquet liste <code>{path}</code> deux fois (sans tenir compte de la casse), ou à la fois comme fichier et comme dossier.",
         "too_many_files": "Le paquet contient {count, number} fichiers ; la limite est de {limit}.",
         "file_too_large": "<code>{path}</code> fait {size} ; un fichier peut faire au plus {limit}.",
@@ -10103,22 +10103,22 @@
         "source_file_unavailable": "GitHub n’a pas de <code>{path}</code> à ce commit.",
         "skill_md_invalid": "SKILL.md n’a pas pu être lu ou modifié sans risque.",
         "name_invalid": "<code>{name}</code> ne peut pas être le nom d’installation d’une compétence.",
-        "name_reserved": "<code>{name}</code> appartient au pack {pack} de Codeg.",
+        "name_reserved": "<code>{name}</code> appartient au pack {pack} de SCode.",
         "name_taken": "<code>{name}</code> est déjà pris :",
         "installed_under_other_name": "Elle est déjà installée sous le nom <code>{name}</code>. Mettez-la à jour sous ce nom, ou désinstallez-la d’abord.",
-        "agent_unsupported": "Codeg ne connaît aucun dossier de compétences pour {agent}.",
+        "agent_unsupported": "SCode ne connaît aucun dossier de compétences pour {agent}.",
         "acknowledgement_required": "La lier à {agent} change ce que voient d’autres agents, et demande votre confirmation.",
         "effects_changed": "La lier à {agent} ne fait plus ce qui était affiché.",
-        "allowed_tools": "SKILL.md permet aux agents d’utiliser des outils sans demander (<code>{tools}</code>). Codeg retire cela, sauf si vous le gardez.",
+        "allowed_tools": "SKILL.md permet aux agents d’utiliser des outils sans demander (<code>{tools}</code>). SCode retire cela, sauf si vous le gardez.",
         "fetched_from_source": "SRN Harness n’a pas de copie de ses fichiers : ils sont récupérés depuis GitHub (<code>{repository}</code> au commit <code>{commit}</code>), chacun vérifié avec son SHA-256.",
-        "files_changed_locally": "{count, plural, one {# fichier a été modifié ou ajouté} other {# fichiers ont été modifiés ou ajoutés}} ici ; le dossier installé est conservé dans les sauvegardes de Codeg.",
-        "files_unreadable": "Le dossier installé ne peut pas être comparé à ce qui a été installé ; une mise à jour le conserve en entier dans les sauvegardes de Codeg.",
+        "files_changed_locally": "{count, plural, one {# fichier a été modifié ou ajouté} other {# fichiers ont été modifiés ou ajoutés}} ici ; le dossier installé est conservé dans les sauvegardes de SCode.",
+        "files_unreadable": "Le dossier installé ne peut pas être comparé à ce qui a été installé ; une mise à jour le conserve en entier dans les sauvegardes de SCode.",
         "io_error": "Un fichier ou un dossier n’a pas pu être lu, écrit ou déplacé.",
-        "manifest_write_failed": "Le relevé de Codeg de ses compétences de SRN Harness n’a pas pu être écrit : tout a donc été remis en place.",
-        "rollback_failed": "La remise en place a échoué. Rien n’a été supprimé ; Codeg la termine à son prochain démarrage.",
+        "manifest_write_failed": "Le relevé de SCode de ses compétences de SRN Harness n’a pas pu être écrit : tout a donc été remis en place.",
+        "rollback_failed": "La remise en place a échoué. Rien n’a été supprimé ; SCode la termine à son prochain démarrage.",
         "unlink_failed": "Un lien n’a pas pu être supprimé (<code>{path}</code>) :",
         "lock_busy": "Une autre modification des compétences était en cours.",
-        "lock_held": "Un fichier de verrou oublié bloque. Si aucun autre Codeg ne tourne, supprimez-le."
+        "lock_held": "Un fichier de verrou oublié bloque. Si aucun autre SCode ne tourne, supprimez-le."
       },
       "phases": {
         "download": "Téléchargement",
@@ -10148,26 +10148,26 @@
           "reinstall": "Réinstallée."
         },
         "aborted": "Ceci ne peut plus être installé. Rien n’a été écrit.",
-        "invalidPackage": "Le paquet n’est pas celui que liste SRN Harness : rien n’a donc été installé, et le dépôt de Codeg est tel qu’avant.",
+        "invalidPackage": "Le paquet n’est pas celui que liste SRN Harness : rien n’a donc été installé, et le dépôt de SCode est tel qu’avant.",
         "busy": "Une autre modification des compétences était en cours, donc rien n’a été écrit. Réessayez.",
         "writeFailed": "L’installation a échoué en cours de route. Ce qui était fait a été remis en place ; chaque étape dit ce qui s’est passé.",
-        "unknown": "Ce Codeg ne peut pas dire comment l’installation s’est passée. La section Compétences montre ce qui s’y trouve maintenant.",
+        "unknown": "Ce SCode ne peut pas dire comment l’installation s’est passée. La section Compétences montre ce qui s’y trouve maintenant.",
         "nameRewritten": "Le nom indiqué dans SKILL.md est devenu <code>{to}</code>.",
         "allowedToolsRemoved": "allowed-tools a été retiré de SKILL.md.",
         "allowedToolsKept": "allowed-tools a été gardé dans SKILL.md : les agents peuvent utiliser ces outils sans demander.",
         "linksPartial": "Certains agents n’ont pas été liés. La compétence est installée ; activez-la pour eux dans Compétences.",
         "skipped": "Non liés, car quelque chose bloque (rien n’y a été écrasé) :",
         "notLinked": "Liée à aucun agent. Activez-la pour des agents dans Compétences.",
-        "copiesRefreshed": "Copies de Codeg mises à jour :",
+        "copiesRefreshed": "Copies de SCode mises à jour :",
         "copiesKept": "Les copies modifiées côté agent gardent l’ancienne version :",
         "copiesProblems": "Certaines copies n’ont pas pu être mises à jour :",
         "backup": "L’ancien dossier, avec vos modifications, a été conservé dans :",
-        "kept": "Laissé en place (Codeg termine à son prochain démarrage) :",
+        "kept": "Laissé en place (SCode termine à son prochain démarrage) :",
         "steps": "Étapes"
       },
       "uninstall": {
         "title": "Désinstaller <code>{name}</code>",
-        "description": "Codeg supprime ses liens chez chaque agent, puis la retire de son dépôt.",
+        "description": "SCode supprime ses liens chez chaque agent, puis la retire de son dépôt.",
         "checking": "Calcul de ce que fait la désinstallation…",
         "uninstalling": "Désinstallation…",
         "confirm": "Désinstaller",
@@ -10179,17 +10179,17 @@
         "changedFiles": "Modifiés ici :",
         "addedFiles": "Ajoutés ici :",
         "missingFiles": "Déjà manquants :",
-        "keepsFolder": "Son dossier est conservé dans les sauvegardes de Codeg (<code>.user-backups</code>), avec vos modifications.",
+        "keepsFolder": "Son dossier est conservé dans les sauvegardes de SCode (<code>.user-backups</code>), avec vos modifications.",
         "deletesFolder": "Son dossier est supprimé : rien n’y a été modifié ici.",
-        "unreadable": "Son dossier ne peut pas être comparé à ce qui a été installé : il est donc conservé en entier dans les sauvegardes de Codeg.",
+        "unreadable": "Son dossier ne peut pas être comparé à ce qui a été installé : il est donc conservé en entier dans les sauvegardes de SCode.",
         "done": "Désinstallée.",
         "backup": "Son dossier a été conservé dans :",
-        "kept": "Laissé en place (Codeg termine à son prochain démarrage) :",
-        "refused": "Codeg ne l’a pas désinstallée :",
+        "kept": "Laissé en place (SCode termine à son prochain démarrage) :",
+        "refused": "SCode ne l’a pas désinstallée :",
         "changed": "Ce que fait la désinstallation a changé depuis l’affichage. Rien n’a été supprimé. Voici ce qu’elle fait maintenant.",
         "busy": "Une autre modification des compétences était en cours, donc rien n’a été supprimé. Réessayez.",
         "writeFailed": "La désinstallation a échoué en cours de route. Chaque étape dit ce qui s’est passé.",
-        "unknown": "Ce Codeg ne peut pas dire comment la désinstallation s’est passée. La section Compétences montre ce qui s’y trouve maintenant.",
+        "unknown": "Ce SCode ne peut pas dire comment la désinstallation s’est passée. La section Compétences montre ce qui s’y trouve maintenant.",
         "kinds": {
           "link": "Lien",
           "copy": "Copie",
@@ -10209,16 +10209,16 @@
         "changedFiles": "Modifiés ici :",
         "addedFiles": "Ajoutés ici :",
         "missingFiles": "Manquants :",
-        "changedNote": "Une mise à jour ou une désinstallation conserve vos modifications dans les sauvegardes de Codeg.",
+        "changedNote": "Une mise à jour ou une désinstallation conserve vos modifications dans les sauvegardes de SCode.",
         "missingNote": "Une mise à jour (ou une réinstallation) remet les fichiers manquants en place.",
         "allowedToolsKept": "allowed-tools a été gardé : les agents peuvent utiliser ses outils sans demander.",
-        "folderGone": "Son dossier a disparu du dépôt de Codeg. Mettez-la à jour pour le remettre, ou désinstallez-la.",
+        "folderGone": "Son dossier a disparu du dépôt de SCode. Mettez-la à jour pour le remettre, ou désinstallez-la.",
         "update": "Mettre à jour…",
         "uninstall": "Désinstaller…",
         "catalogOff": "SRN Harness est désactivé sur cet hôte : elle peut être désinstallée, pas mise à jour.",
         "missingList": "Venant de SRN Harness, dossier manquant"
       },
-      "ownershipUnresolved": "Codeg n’a pas pu lire son relevé des compétences qu’il a installées depuis SRN Harness : il ne peut donc pas savoir si celle-ci vient de SRN Harness. Elle est laissée exactement telle quelle jusqu’à ce que le relevé puisse être lu."
+      "ownershipUnresolved": "SCode n’a pas pu lire son relevé des compétences qu’il a installées depuis SRN Harness : il ne peut donc pas savoir si celle-ci vient de SRN Harness. Elle est laissée exactement telle quelle jusqu’à ce que le relevé puisse être lu."
     },
     "pluginInstall": {
       "actions": {
@@ -10296,7 +10296,7 @@
         "installed": "Installé.",
         "busy": "Une autre modification est en cours. Rien n’a été écrit.",
         "failed": "L’installation a échoué.",
-        "unknown": "Ce Codeg ne peut pas dire comment l’installation s’est terminée.",
+        "unknown": "Ce SCode ne peut pas dire comment l’installation s’est terminée.",
         "needsRepair": "À réparer : {agents}",
         "problems": "Nettoyage inachevé :",
         "status": {
@@ -10329,11 +10329,11 @@
         "plugin_host_step_failed": "{agent} : « {step} » a échoué.",
         "plugin_needs_repair": "À réparer : {agents}.",
         "plugin_up_to_date": "Déjà à la révision #{revision}.",
-        "plugin_record_changed": "Le registre des plugins de Codeg a changé.",
+        "plugin_record_changed": "Le registre des plugins de SCode a changé.",
         "plugin_not_on_agent": "{agent} n’a pas ce plugin.",
         "plugin_last_host": "{agent} est le seul agent qui l’a.",
         "plugin_unchanged": "{agent} l’a déjà ainsi.",
-        "plugin_suspended": "Codeg l’a désactivé pour {agent}.",
+        "plugin_suspended": "SCode l’a désactivé pour {agent}.",
         "plugin_no_repair_needed": "{agent} n’a pas besoin de réparation.",
         "plugin_reinstall_required": "{agent} : désinstallez-le puis réinstallez-le.",
         "plugin_revision_modified": "Les fichiers de la révision #{revision} ont été modifiés.",
@@ -10348,7 +10348,7 @@
         "plugin_host_command_failed": "<code>{command}</code> a échoué ({status}).",
         "plugin_host_command_timed_out": "<code>{command}</code> n’a pas fini en {seconds, number} s.",
         "plugin_host_command_not_started": "Impossible de lancer <code>{command}</code>.",
-        "plugin_marketplace_unreadable": "Le fichier de marketplace de Codeg est illisible.",
+        "plugin_marketplace_unreadable": "Le fichier de marketplace de SCode est illisible.",
         "plugin_host_name_taken": "L’hôte a un autre plugin nommé <code>{name}</code> (<code>{plugin}</code>).",
         "plugin_host_name_changed": "Son nom dans l’hôte est passé de <code>{from}</code> à <code>{to}</code>.",
         "plugin_revision_missing": "La révision #{revision} n’est pas dans le magasin de plugins.",
@@ -10357,10 +10357,10 @@
         "plugin_entry_missing": "Le plugin n’a pas de code que cet hôte puisse charger.",
         "plugin_host_settings_unreadable": "Les réglages de l’hôte sont illisibles.",
         "plugin_host_not_installed": "L’hôte n’a pas <code>{name}</code> installé.",
-        "plugin_marketplace_not_added": "L’hôte ne connaît pas la marketplace de Codeg.",
+        "plugin_marketplace_not_added": "L’hôte ne connaît pas la marketplace de SCode.",
         "plugin_marketplace_elsewhere": "La marketplace de ce nom dans l’hôte est ailleurs : <code>{path}</code>.",
         "plugin_marketplace_elsewhere_unknown": "La marketplace de ce nom dans l’hôte est ailleurs.",
-        "plugin_marketplace_entry_missing": "La marketplace de Codeg n’a pas d’entrée pour lui.",
+        "plugin_marketplace_entry_missing": "La marketplace de SCode n’a pas d’entrée pour lui.",
         "plugin_marketplace_source_mismatch": "La marketplace pointe vers <code>{found}</code>, pas <code>{expected}</code>.",
         "plugin_host_entry_mismatch": "La configuration de l’hôte indique <code>{found}</code>, pas <code>{expected}</code>.",
         "plugin_host_cache_missing": "La copie du plugin dans l’hôte manque.",
@@ -10457,24 +10457,24 @@
       }
     },
     "record": {
-      "mcp": "Codeg n’a pas pu lire son relevé des serveurs MCP qu’il a installés depuis SRN Harness : aucun n’est donc marqué ici comme issu de SRN Harness. Tant que ce relevé ne peut pas être lu, rien n’est installé ni désinstallé depuis SRN Harness.",
-      "skills": "Codeg n’a pas pu lire son relevé des compétences qu’il a installées depuis SRN Harness : aucune n’est donc marquée ici comme venant de SRN Harness. Tant que ce relevé ne peut pas être lu, rien n’est installé ni désinstallé depuis SRN Harness, et les compétences qui pourraient venir de SRN Harness sont laissées exactement telles quelles.",
-      "plugins": "Codeg ne peut pas lire son registre des plugins."
+      "mcp": "SCode n’a pas pu lire son relevé des serveurs MCP qu’il a installés depuis SRN Harness : aucun n’est donc marqué ici comme issu de SRN Harness. Tant que ce relevé ne peut pas être lu, rien n’est installé ni désinstallé depuis SRN Harness.",
+      "skills": "SCode n’a pas pu lire son relevé des compétences qu’il a installées depuis SRN Harness : aucune n’est donc marquée ici comme venant de SRN Harness. Tant que ce relevé ne peut pas être lu, rien n’est installé ni désinstallé depuis SRN Harness, et les compétences qui pourraient venir de SRN Harness sont laissées exactement telles quelles.",
+      "plugins": "SCode ne peut pas lire son registre des plugins."
     },
     "errors": {
-      "disabled": "« Découvrir » est désactivé sur ce Codeg.",
+      "disabled": "« Découvrir » est désactivé sur ce SCode.",
       "network": "Impossible de joindre SRN Harness. Vérifiez la connexion, puis réessayez.",
       "rateLimited": "Trop de requêtes. Réessayez dans {seconds, plural, one {# seconde} other {# secondes}}.",
       "notFound": "SRN Harness n’a aucun élément à cette adresse. Il a peut-être été renommé ou retiré.",
       "invalidRef": "Ce n’est pas une adresse SRN Harness. Une adresse s’écrit éditeur/nom.",
       "server": "SRN Harness a répondu par une erreur ({status}). Réessayez dans un instant.",
-      "tooLarge": "La réponse de SRN Harness dépasse la taille que Codeg accepte.",
-      "invalidResponse": "SRN Harness a envoyé une réponse que ce Codeg ne sait pas lire. Mettre Codeg à jour peut aider.",
-      "recordUnreadable": "Le relevé de Codeg de ce qu’il a installé depuis SRN Harness n’a pas pu être lu.",
-      "resolveUnavailable": "Codeg ne peut pas confirmer pour l’instant l’état actuel de cet élément auprès de SRN Harness ; rien n’a donc été installé. Réessayez plus tard.",
-      "unsupported": "Ce Codeg est trop ancien pour SRN Harness. Mettez-le à jour pour parcourir le catalogue.",
-      "unsupportedRemote": "Le Codeg de l’hôte distant est trop ancien pour SRN Harness. Mettez-le à jour là-bas pour parcourir le catalogue.",
-      "unsupportedWeb": "Le serveur Codeg est trop ancien pour SRN Harness. Mettez le serveur à jour pour parcourir le catalogue.",
+      "tooLarge": "La réponse de SRN Harness dépasse la taille que SCode accepte.",
+      "invalidResponse": "SRN Harness a envoyé une réponse que ce SCode ne sait pas lire. Mettre SCode à jour peut aider.",
+      "recordUnreadable": "Le relevé de SCode de ce qu’il a installé depuis SRN Harness n’a pas pu être lu.",
+      "resolveUnavailable": "SCode ne peut pas confirmer pour l’instant l’état actuel de cet élément auprès de SRN Harness ; rien n’a donc été installé. Réessayez plus tard.",
+      "unsupported": "Ce SCode est trop ancien pour SRN Harness. Mettez-le à jour pour parcourir le catalogue.",
+      "unsupportedRemote": "Le SCode de l’hôte distant est trop ancien pour SRN Harness. Mettez-le à jour là-bas pour parcourir le catalogue.",
+      "unsupportedWeb": "Le serveur SCode est trop ancien pour SRN Harness. Mettez le serveur à jour pour parcourir le catalogue.",
       "unknown": "Impossible de charger SRN Harness.",
       "retry": "Réessayer"
     }
@@ -13536,7 +13536,7 @@
     },
     "brief": {
       "title": "Point du matin",
-      "byCodeg": "codeg l'a rédigé à partir de ses relevés — l'assistant n'a pas pu.",
+      "bySCode": "codeg l'a rédigé à partir de ses relevés — l'assistant n'a pas pu.",
       "part": {
         "needs": "Vous attend",
         "tonight": "Le travail de la nuit",
@@ -13621,7 +13621,7 @@
     "history": {
       "open": "Rechercher dans l'historique",
       "title": "Machine à remonter le temps",
-      "description": "Recherchez ce qui a été dit et fait : les conversations des assistants, leurs messages, les conversations de Codeg et les tâches du tableau.",
+      "description": "Recherchez ce qui a été dit et fait : les conversations des assistants, leurs messages, les conversations de SCode et les tâches du tableau.",
       "placeholder": "Pourquoi avons-nous changé X en Y…",
       "hint": "Chaque mot doit y figurer. Un ou deux caractères ne cherchent que dans les 90 derniers jours.",
       "none": "Rien trouvé.",
@@ -14045,10 +14045,10 @@
     },
     "errors": {
       "network": "Impossible de joindre SRN.",
-      "rateLimited": "SRN a demandé à Codeg d'attendre {seconds} s avant de réessayer.",
+      "rateLimited": "SRN a demandé à SCode d'attendre {seconds} s avant de réessayer.",
       "server": "SRN a répondu par une erreur (HTTP {status}).",
       "invalidResponse": "La réponse de SRN est inutilisable.",
-      "clientRejected": "SRN ne reconnaît pas ce client Codeg, ou l'a désactivé.",
+      "clientRejected": "SRN ne reconnaît pas ce client SCode, ou l'a désactivé.",
       "exchangeFailed": "La connexion n'a pas pu aboutir. Recommencez.",
       "accessDenied": "La connexion a été refusée dans le navigateur.",
       "expired": "La connexion a expiré avant le retour du navigateur. Recommencez.",
@@ -14057,13 +14057,13 @@
       "keychainWrite": "Le trousseau n'a pas conservé la connexion ; elle n'a donc pas abouti.",
       "keychainDelete": "Le trousseau n'a pas supprimé la connexion ; rien n'est déconnecté.",
       "keychainCleanup": "Une connexion terminée reste dans le trousseau : déconnectez-vous.",
-      "credentialInvalid": "Ce Codeg ne peut pas lire la connexion du trousseau.",
+      "credentialInvalid": "Ce SCode ne peut pas lire la connexion du trousseau.",
       "revoked": "SRN a mis fin à cette connexion. Reconnectez-vous.",
       "signedOutLocally": "Déconnecté sur cet ordinateur, mais SRN ne l'a pas confirmé.",
       "alreadySignedIn": "Vous êtes déjà connecté. Déconnectez-vous d'abord.",
       "noPendingSignIn": "Aucune connexion n'attend le navigateur.",
       "openBrowser": "Impossible d'ouvrir le navigateur.",
-      "loopback": "Codeg n'a pas pu attendre le retour du navigateur sur cet ordinateur.",
+      "loopback": "SCode n'a pas pu attendre le retour du navigateur sur cet ordinateur.",
       "internal": "La connexion n'a pas pu démarrer.",
       "notEnabled": "Ce serveur n'a pas activé la connexion à SRN.",
       "originRefused": "La connexion doit partir de l'adresse propre de ce serveur.",
@@ -14073,10 +14073,10 @@
       "sessionUnreadable": "Ce serveur n'a pas pu lire votre connexion. Reconnectez-vous.",
       "keyUnavailable": "Le serveur n'a pas pu ouvrir sa clé de connexion.",
       "storage": "La base de données du serveur n'a pas répondu.",
-      "signInOnComputer": "Connectez-vous à SRN sur l’ordinateur où tourne ce Codeg."
+      "signInOnComputer": "Connectez-vous à SRN sur l’ordinateur où tourne ce SCode."
     },
     "errorsPlain": {
-      "rateLimited": "SRN a demandé à Codeg d'attendre avant de réessayer.",
+      "rateLimited": "SRN a demandé à SCode d'attendre avant de réessayer.",
       "server": "SRN a répondu par une erreur."
     }
   },
@@ -14130,7 +14130,7 @@
     },
     "manageOnComputer": {
       "title": "Gérez le compte SpaceRing sur l’ordinateur",
-      "text": "La connexion à SpaceRing et la déconnexion ne se font que dans Codeg ouvert directement (sur l’ordinateur où il tourne, ou par l’accès direct), pas via un relais ni une fenêtre distante."
+      "text": "La connexion à SpaceRing et la déconnexion ne se font que dans SCode ouvert directement (sur l’ordinateur où il tourne, ou par l’accès direct), pas via un relais ni une fenêtre distante."
     },
     "readOnly": {
       "signedOut": "Cet ordinateur n’est pas connecté à SRN",
@@ -14148,7 +14148,7 @@
     "invalid": "Ce lien de connexion est incomplet ou a déjà été utilisé. Recommencez depuis les Paramètres.",
     "failed": "La connexion n’a pas pu aboutir.",
     "backToSettings": "Retour aux paramètres",
-    "needsAccessToken": "Pour terminer la connexion depuis ce navigateur, il faut le jeton d’accès de ce Codeg. Recommencez la connexion depuis les réglages."
+    "needsAccessToken": "Pour terminer la connexion depuis ce navigateur, il faut le jeton d’accès de ce SCode. Recommencez la connexion depuis les réglages."
   },
   "UsageLimits": {
     "tabLimits": "Limites",
@@ -14258,7 +14258,7 @@
       },
       "panel": {
         "unavailable": "Ce panneau n’est pas disponible pour le moment.",
-        "needsNewerCodeg": "Ce panneau nécessite une version plus récente de Codeg."
+        "needsNewerSCode": "Ce panneau nécessite une version plus récente de SCode."
       }
     },
     "FR": {
@@ -14271,14 +14271,14 @@
         "description": "Sous Windows, la fenêtre de bureau ne peut pas encore afficher ce panneau d’extension pour un espace de travail distant. Ouvrez l’espace de travail dans un navigateur pour l’utiliser."
       },
       "stalled": {
-        "title": "Ce panneau ne s'est pas connecté à Codeg",
-        "description": "Sa page n'a pas ouvert sa connexion à Codeg en {seconds} secondes. Un panneau qui n'utilise pas cette connexion peut ignorer ce message.",
-        "proxyHint": "Si Codeg est derrière un proxy d'authentification (comme Cloudflare Access), le proxy bloque peut-être les fichiers du panneau. Laissez passer sans la connexion du proxy les requêtes GET vers {path} : chacune porte son propre jeton d'accès de courte durée, et les réponses sont isolées dans un bac à sable.",
+        "title": "Ce panneau ne s'est pas connecté à SCode",
+        "description": "Sa page n'a pas ouvert sa connexion à SCode en {seconds} secondes. Un panneau qui n'utilise pas cette connexion peut ignorer ce message.",
+        "proxyHint": "Si SCode est derrière un proxy d'authentification (comme Cloudflare Access), le proxy bloque peut-être les fichiers du panneau. Laissez passer sans la connexion du proxy les requêtes GET vers {path} : chacune porte son propre jeton d'accès de courte durée, et les réponses sont isolées dans un bac à sable.",
         "dismiss": "Masquer"
       },
       "openUrl": {
         "title": "Ouvrir ce lien ?",
-        "description": "{name} veut ouvrir cette adresse en dehors de Codeg :",
+        "description": "{name} veut ouvrir cette adresse en dehors de SCode :",
         "always": "Toujours autoriser l’ouverture de {origin}",
         "open": "Ouvrir",
         "cancel": "Annuler",
@@ -14318,7 +14318,7 @@
         "pick": "Choisissez une extension pour voir ses détails",
         "loadFailed": "Impossible de lire les extensions.",
         "refreshFailed": "Impossible de relire les extensions : {message}",
-        "unsupported": "Ce backend Codeg ne prend pas encore en charge les extensions. Mettez-le à jour pour les utiliser.",
+        "unsupported": "Ce backend SCode ne prend pas encore en charge les extensions. Mettez-le à jour pour les utiliser.",
         "retry": "Réessayer"
       },
       "row": {
@@ -14336,8 +14336,8 @@
       },
       "source": {
         "official": "Centre officiel des extensions",
-        "approved": "Vérifiée et approuvée par Codeg",
-        "notApproved": "Codeg a retiré son approbation",
+        "approved": "Vérifiée et approuvée par SCode",
+        "notApproved": "SCode a retiré son approbation",
         "notReviewed": "Non vérifiée officiellement",
         "npm": "Depuis npm",
         "github": "Depuis GitHub",
@@ -14356,14 +14356,14 @@
         "approvalWithdrawn": "Le centre officiel a retiré son approbation",
         "consentMismatch": "Ses autorisations diffèrent de celles du centre officiel",
         "advisory": "Le centre officiel recommande de la désactiver (avis {id})",
-        "shownOnly": "À titre d’information : Codeg ne l’arrête pas pour autant"
+        "shownOnly": "À titre d’information : SCode ne l’arrête pas pour autant"
       },
       "status": {
         "pendingCleanup": "Suppression…",
         "switching": "Changement en cours…",
         "switchingTo": "Mise à jour vers {version}…",
         "stopping": "Arrêt…",
-        "needsNewerCodeg": "Nécessite Codeg {required}",
+        "needsNewerSCode": "Nécessite SCode {required}",
         "unsupportedPlatform": "Indisponible sur cette plateforme",
         "pausedForDevLink": "En pause · un lien de développement tourne à la place",
         "disabled": "Désactivée",
@@ -14429,7 +14429,7 @@
         "sessionOpen": "Avant l’ouverture d’une session : peut activer ou désactiver ses serveurs MCP et ajouter des instructions",
         "prompt": "Avant l’envoi d’un prompt : peut réécrire, compléter ou bloquer les prompts, y compris ceux que vous tapez",
         "permission": "Demandes d’autorisation : peut autoriser ou refuser des actions de l’agent à votre place",
-        "hostTool": "Avant l’écriture de fichiers ou l’ouverture de terminaux : peut arrêter ce que Codeg fait pour l’agent",
+        "hostTool": "Avant l’écriture de fichiers ou l’ouverture de terminaux : peut arrêter ce que SCode fait pour l’agent",
         "worktreeCreate": "Avant la création d’un worktree : peut le placer ailleurs ou l’empêcher",
         "workspaceOpen": "Avant l’ouverture d’un dossier : peut ouvrir un autre chemin ou l’empêcher",
         "conversationCreate": "Avant la création d’une conversation : peut lui donner un titre"
@@ -14524,7 +14524,7 @@
           "settings": "{count, plural, one {# réglage} other {# réglages}}",
           "darkOnly": "Mode sombre uniquement",
           "lightOnly": "Mode clair uniquement",
-          "hint": "Ce qu’elle ajoute à Codeg"
+          "hint": "Ce qu’elle ajoute à SCode"
         },
         "data": "Données",
         "installedAt": "Installée",
@@ -14573,7 +14573,7 @@
           "title": "Ce que vous pouvez écrire",
           "npm": "npm:@scope/pkg, npm:@scope/pkg@1.2.3, npm:pkg@next, ou un nom de paquet sans préfixe",
           "github": "github:owner/repo[/sous-dossier][#ref], ou une adresse https://github.com/owner/repo/tree/…",
-          "dir": "Un chemin absolu sur la machine où tourne le backend de Codeg ; il est copié comme instantané",
+          "dir": "Un chemin absolu sur la machine où tourne le backend de SCode ; il est copié comme instantané",
           "archive": "https://…/x.zip ou .tgz (http fonctionne aussi), avec #sha256=… en option"
         }
       },
@@ -14603,7 +14603,7 @@
         "agreeAgain": "Vous devez accepter à nouveau : les autorisations ou le code ont changé. Sinon, la version actuelle reste.",
         "runsCode": {
           "title": "Exécute du code.",
-          "body": "Elle lance des processus sur la machine où tourne le backend de Codeg, sous votre identité. Codeg ne répond à ses appels que dans le cadre des autorisations ci-dessous, mais ce n’est pas un bac à sable : ses processus accèdent à tout ce à quoi vous accédez. N’installez que des sources de confiance."
+          "body": "Elle lance des processus sur la machine où tourne le backend de SCode, sous votre identité. SCode ne répond à ses appels que dans le cadre des autorisations ci-dessous, mais ce n’est pas un bac à sable : ses processus accèdent à tout ce à quoi vous accédez. N’installez que des sources de confiance."
         },
         "attention": "À surveiller",
         "changes": "Changements d’autorisations",
@@ -14634,13 +14634,13 @@
       },
       "settings": {
         "autoAnswer": "Répondre automatiquement aux autorisations",
-        "autoAnswerHint": "Permet à cette extension de répondre à votre place aux demandes d’autorisation des agents (son hook et permissions/respond comptent tous deux). Désactivé : ses réponses ne s’appliquent jamais et les demandes vous parviennent comme d’habitude. Fourni par Codeg.",
+        "autoAnswerHint": "Permet à cette extension de répondre à votre place aux demandes d’autorisation des agents (son hook et permissions/respond comptent tous deux). Désactivé : ses réponses ne s’appliquent jamais et les demandes vous parviennent comme d’habitude. Fourni par SCode.",
         "autoAnswerFailed": "Impossible de modifier les réponses automatiques aux autorisations",
         "keepPages": "Garder les pages ouvertes en arrière-plan",
         "keepPagesHint": "Quand vous passez à une autre page, les pages de cette extension restent telles que vous les avez laissées. Elles continuent de fonctionner et d’utiliser de la mémoire. Désactivé : une page se ferme dès que vous la quittez et se recharge à votre retour.",
         "keepPagesFailed": "Impossible de modifier le maintien des pages ouvertes",
         "noOtherSettings": "Elle n’a pas d’autres réglages.",
-        "fromCodeg": "Fourni par Codeg"
+        "fromSCode": "Fourni par SCode"
       },
       "logs": {
         "runtimeWithPid": "{runtime} · pid {pid}",
@@ -14656,7 +14656,7 @@
         "empty": "Aucune ligne pour l’instant.",
         "gap": "Des lignes antérieures ont été abandonnées : seules les plus récentes sont conservées.",
         "failed": "Impossible de lire les journaux.",
-        "retention": "Les 500 dernières lignes (256 Ko) sont gardées en mémoire et écrites aussi dans le journal de Codeg."
+        "retention": "Les 500 dernières lignes (256 Ko) sont gardées en mémoire et écrites aussi dans le journal de SCode."
       },
       "sources": {
         "title": "Sources d’extensions",
@@ -14693,7 +14693,7 @@
           "clearToken": "Effacer",
           "saveToken": "Enregistrer",
           "tokenFailed": "Impossible de changer le jeton",
-          "hint": "Un miroir peut manquer certaines versions ; si l’une est introuvable, revenez au registre officiel. Le jeton est conservé dans le trousseau propre à Codeg, pas dans celui d’une extension."
+          "hint": "Un miroir peut manquer certaines versions ; si l’une est introuvable, revenez au registre officiel. Le jeton est conservé dans le trousseau propre à SCode, pas dans celui d’une extension."
         },
         "github": {
           "title": "GitHub",
@@ -14712,7 +14712,7 @@
         "placeholder": "/chemin/vers/mon-extension",
         "browse": "Choisir un dossier",
         "localHint": "Un dossier de cet ordinateur.",
-        "serverHint": "Un chemin sur la machine où tourne le backend de Codeg.",
+        "serverHint": "Un chemin sur la machine où tourne le backend de SCode.",
         "explain": "Charger un dossier exécute le code qu’il contient. Il redémarre quand les fichiers changent, sans redemander ; on ne vous redemande que si ses autorisations changent.",
         "next": "Continuer",
         "reading": "Lecture de ce que demande le dossier…",
@@ -14745,13 +14745,13 @@
         "noMatch": "Aucune extension de cet index ne correspond à la recherche.",
         "loadFailed": "Impossible de lire cet index.",
         "switchOff": "Activez « Expérimental : Extensions » dans Réglages › Général pour installer des extensions.",
-        "catalogOff": "Sur ce Codeg, seul le centre officiel des extensions est fermé. Les extensions d’un index, de npm, de GitHub, d’un lien ou d’un dossier local peuvent toujours être installées.",
+        "catalogOff": "Sur ce SCode, seul le centre officiel des extensions est fermé. Les extensions d’un index, de npm, de GitHub, d’un lien ou d’un dossier local peuvent toujours être installées.",
         "searchLabel": "Rechercher dans cet index",
         "searchPlaceholder": "Rechercher des extensions dans cet index",
         "manage": "Gérer"
       },
       "channel": {
-        "official": "Centre officiel des extensions de Codeg",
+        "official": "Centre officiel des extensions de SCode",
         "npm": "npm",
         "github": "GitHub",
         "directory": "Un dossier de cet ordinateur",
@@ -14772,7 +14772,7 @@
         "unknown": "Inconnu",
         "disabled": "Désactivée",
         "needsSettings": "À configurer",
-        "needsNewerCodeg": "Mettre à jour Codeg",
+        "needsNewerSCode": "Mettre à jour SCode",
         "unsupported": "Non prise en charge",
         "paused": "En pause",
         "cleaning": "Nettoyage",
@@ -14910,14 +14910,14 @@
       "empty": "Rien à afficher pour le moment.",
       "problem": {
         "title": "Impossible d’afficher ce panneau",
-        "invalid": "Sa mise en page n’est pas dans un format que Codeg sait dessiner.",
-        "invalidElement": "Sa mise en page n’est pas dans un format que Codeg sait dessiner : l’élément « {element} » est mal formé ou désigne un élément absent.",
+        "invalid": "Sa mise en page n’est pas dans un format que SCode sait dessiner.",
+        "invalidElement": "Sa mise en page n’est pas dans un format que SCode sait dessiner : l’élément « {element} » est mal formé ou désigne un élément absent.",
         "forbidden": "Il accède à une propriété protégée : {path}",
         "cycle": "Ses éléments se contiennent les uns les autres en boucle.",
         "tooManyElements": "Il compte plus de {max} éléments.",
         "overBudget": "Le dessiner demanderait trop de travail (limite : {max} étapes).",
         "crashed": "Il s’est arrêté sur une erreur.",
-        "loadFailed": "Le code du panneau n’a pas pu être chargé. Si Codeg vient d’être mis à jour, rechargez la fenêtre.",
+        "loadFailed": "Le code du panneau n’a pas pu être chargé. Si SCode vient d’être mis à jour, rechargez la fenêtre.",
         "retry": "Réessayer",
         "reload": "Recharger la fenêtre"
       },
@@ -14953,8 +14953,8 @@
       },
       "darkOnly": "Sombre uniquement",
       "lightOnly": "Clair uniquement",
-      "darkOnlyHint": "{title} ne stylise que le mode sombre. En mode clair, les couleurs de Codeg sont utilisées.",
-      "lightOnlyHint": "{title} ne stylise que le mode clair. En mode sombre, les couleurs de Codeg sont utilisées.",
+      "darkOnlyHint": "{title} ne stylise que le mode sombre. En mode clair, les couleurs de SCode sont utilisées.",
+      "lightOnlyHint": "{title} ne stylise que le mode clair. En mode sombre, les couleurs de SCode sont utilisées.",
       "switchToDark": "Passer en mode sombre",
       "switchToLight": "Passer en mode clair"
     },
@@ -15015,11 +15015,11 @@
     "B5": {
       "openWith": "Ouvrir avec",
       "openedWith": "Ouvrir avec : {viewer}",
-      "codegView": "Éditeur Codeg",
+      "codegView": "Éditeur SCode",
       "fromExtension": "De l’extension {name}",
       "loading": "Chargement du fichier…",
-      "unavailable": "Ce visualiseur n’est pas disponible pour le moment. Choisissez l’éditeur Codeg pour continuer à travailler sur le fichier.",
-      "loadFailed": "Codeg n’a pas pu lire ou enregistrer ce fichier, le visualiseur ne peut donc pas l’afficher. Choisissez l’éditeur Codeg pour voir pourquoi."
+      "unavailable": "Ce visualiseur n’est pas disponible pour le moment. Choisissez l’éditeur SCode pour continuer à travailler sur le fichier.",
+      "loadFailed": "SCode n’a pas pu lire ou enregistrer ce fichier, le visualiseur ne peut donc pas l’afficher. Choisissez l’éditeur SCode pour voir pourquoi."
     },
     "B6": {
       "fromExtension": "De l’extension {name}",
@@ -15042,9 +15042,9 @@
     "SK": {
       "authoringSkill": {
         "name": "Écriture d'extensions",
-        "description": "Apprend à l'agent à écrire des extensions Codeg avec le SDK, puis à les vérifier et les charger avec codeg-cli.",
+        "description": "Apprend à l'agent à écrire des extensions SCode avec le SDK, puis à les vérifier et les charger avec codeg-cli.",
         "usage": "Tapez /codeg-extension-authoring suivi de ce que l'extension doit faire, par exemple /codeg-extension-authoring un élément de la barre d'état qui compte les commandes bloquées aujourd'hui. Dans Codex, utilisez $codeg-extension-authoring. L'agent vérifie son travail avec codeg-cli extension validate et le charge avec codeg-cli extension dev, qui demande que l'Accès en ligne de commande soit activé. Un agent dispose de la compétence dans les conversations commencées après son activation.",
-        "nameTaken": "Une compétence à vous nommée codeg-extension-authoring bloque. Renommez-la dans Compétences › Gérées par Codeg pour utiliser celle qui est intégrée."
+        "nameTaken": "Une compétence à vous nommée codeg-extension-authoring bloque. Renommez-la dans Compétences › Gérées par SCode pour utiliser celle qui est intégrée."
       }
     }
   },
@@ -15196,7 +15196,7 @@
       "done": "Projet"
     },
     "welcome": {
-      "title": "Bienvenue dans Codeg",
+      "title": "Bienvenue dans SCode",
       "tagline": "Un seul espace de travail pour tous vos agents de code.",
       "languageLabel": "Langue",
       "languageSaveFailed": "Impossible de changer la langue : {message}",
@@ -15219,7 +15219,7 @@
     },
     "history": {
       "heading": "Importer votre historique (facultatif)",
-      "description": "Codeg peut lire l’historique de vos agents et importer les dossiers et les conversations sur lesquels vous avez travaillé.",
+      "description": "SCode peut lire l’historique de vos agents et importer les dossiers et les conversations sur lesquels vous avez travaillé.",
       "hint": "Vous voyez d’abord ce qui a été trouvé, puis vous choisissez quoi importer.",
       "lockedNoAgent": "Disponible dès qu’un agent est prêt.",
       "findProjects": "Trouver mes projets",
@@ -15272,7 +15272,7 @@
       "enable": "Activer",
       "install": "Installer",
       "installRuntime": "Installer {runtime}",
-      "useManaged": "Utiliser la copie de Codeg",
+      "useManaged": "Utiliser la copie de SCode",
       "updateMine": "Mettre à jour ma version",
       "signIn": "Se connecter",
       "repairSharedFolder": "Réparer le dossier partagé",
@@ -15283,7 +15283,7 @@
       "updateAvailable": "Mise à jour disponible : {version}",
       "heldBack": "Mise à jour vers {version} suspendue",
       "rolledBack": "Retour de {from} à {to}",
-      "unusedInstall": "La version {version} est aussi installée, mais Codeg lance {path}, qu’il trouve en premier. Une mise à niveau ici reste sans effet tant que ce programme n’est pas supprimé ou renommé.",
+      "unusedInstall": "La version {version} est aussi installée, mais SCode lance {path}, qu’il trouve en premier. Une mise à niveau ici reste sans effet tant que ce programme n’est pas supprimé ou renommé.",
       "credentialExpiring": "La connexion expire le {at}"
     },
     "retry": "Réessayer",
@@ -15316,13 +15316,13 @@
   },
   "AgentAuth": {
     "title": "Se connecter à {agent}",
-    "description": "Connectez-vous pour que Codeg puisse utiliser {agent} avec votre compte.",
+    "description": "Connectez-vous pour que SCode puisse utiliser {agent} avec votre compte.",
     "starting": "Démarrage de la connexion…",
     "waiting": "En attente de la connexion…",
     "verifying": "Vérification de votre connexion…",
     "browser": {
       "body": "Terminez la connexion dans votre navigateur.",
-      "elsewhere": "Cette connexion est ouverte dans le navigateur de l’ordinateur qui exécute Codeg. Terminez-la là-bas ou utilisez un code.",
+      "elsewhere": "Cette connexion est ouverte dans le navigateur de l’ordinateur qui exécute SCode. Terminez-la là-bas ou utilisez un code.",
       "reopen": "Rouvrir la page"
     },
     "deviceCode": {
@@ -15346,13 +15346,13 @@
     },
     "ownCommand": {
       "title": "Connectez-vous avec la commande propre à {agent}",
-      "body": "Codeg ne peut pas connecter {agent} à votre place. Faites-le dans un terminal sur l’ordinateur où Codeg s’exécute. Si {agent} accepte une clé API, vous pouvez aussi l’ajouter dans Paramètres → Agents → {agent} → Avancé → Variables d’environnement.",
+      "body": "SCode ne peut pas connecter {agent} à votre place. Faites-le dans un terminal sur l’ordinateur où SCode s’exécute. Si {agent} accepte une clé API, vous pouvez aussi l’ajouter dans Paramètres → Agents → {agent} → Avancé → Variables d’environnement.",
       "notYet": "La session apparaît toujours déconnectée. Terminez la connexion puis réessayez.",
       "checkFailed": "Impossible de vérifier la connexion : {error}"
     },
     "unknown": {
       "title": "Cette connexion ne peut pas être affichée ici",
-      "body": "Cette version de Codeg ne connaît pas cette méthode de connexion. Vous pouvez fermer cette fenêtre et vous connecter avec les outils de l’agent."
+      "body": "Cette version de SCode ne connaît pas cette méthode de connexion. Vous pouvez fermer cette fenêtre et vous connecter avec les outils de l’agent."
     },
     "useTerminal": "Utiliser plutôt un terminal",
     "succeeded": {
@@ -15366,9 +15366,9 @@
       "noDetail": "L’agent n’a pas indiqué pourquoi. Réessayez.",
       "still_signed_out": "{agent} apparaît toujours déconnecté : peut-être qu’aucun compte n’a été choisi ou que la connexion a été quittée en cours de route.",
       "command_failed": "La commande de connexion s’est terminée par une erreur. Son message est dans le terminal ci-dessous.",
-      "no_sign_in": "Codeg ne peut pas connecter {agent}. Connectez-vous avec ses propres outils.",
-      "needs_local_browser": "Cette connexion nécessite un navigateur sur l’ordinateur où Codeg s’exécute. Connectez-vous à {agent} depuis celui-ci.",
-      "not_installed": "Codeg n’a trouvé aucune version de {agent} qu’il puisse exécuter. Installez-le ou mettez-le à jour dans les paramètres des agents, puis réessayez.",
+      "no_sign_in": "SCode ne peut pas connecter {agent}. Connectez-vous avec ses propres outils.",
+      "needs_local_browser": "Cette connexion nécessite un navigateur sur l’ordinateur où SCode s’exécute. Connectez-vous à {agent} depuis celui-ci.",
+      "not_installed": "SCode n’a trouvé aucune version de {agent} qu’il puisse exécuter. Installez-le ou mettez-le à jour dans les paramètres des agents, puis réessayez.",
       "cannotTellTitle": "Êtes-vous connecté ?",
       "cannot_tell": "{agent} s’est arrêté sans dire si vous êtes connecté. Si c’est le cas, indiquez-le ici.",
       "timed_out": "Elle n’a pas été terminée en 15 minutes et a donc été arrêtée.",
@@ -15497,8 +15497,8 @@
     "decline": "Refuser",
     "submitFailed": "La réponse n’a pas été transmise. Réessayez.",
     "unknown": {
-      "title": "L’agent demande quelque chose que Codeg ne peut pas afficher",
-      "description": "Cette version de Codeg ne connaît pas ce type de demande. Vous pouvez la refuser pour que l’agent puisse continuer."
+      "title": "L’agent demande quelque chose que SCode ne peut pas afficher",
+      "description": "Cette version de SCode ne connaît pas ce type de demande. Vous pouvez la refuser pour que l’agent puisse continuer."
     },
     "form": {
       "title": "L’agent a besoin de quelques informations",
@@ -15538,7 +15538,7 @@
     "copyLog": "Copier le journal",
     "install": {
       "title": "Installer {agent}",
-      "description": "Codeg installe sa propre copie de {agent}. Une copie que vous avez installée vous-même n’est jamais modifiée.",
+      "description": "SCode installe sa propre copie de {agent}. Une copie que vous avez installée vous-même n’est jamais modifiée.",
       "loading": "Recherche de ce qu’il faut installer…",
       "loadFailed": "Impossible de déterminer ce qu’il faut installer : {message}",
       "reload": "Réessayer",
@@ -15575,28 +15575,28 @@
     },
     "choose": {
       "title": "Choisir un programme installé",
-      "description": "Indiquez à Codeg une copie de {agent} déjà installée. Codeg l’utilisera au lieu d’installer la sienne.",
+      "description": "Indiquez à SCode une copie de {agent} déjà installée. SCode l’utilisera au lieu d’installer la sienne.",
       "label": "Chemin du programme {agent}",
       "placeholder": "Chemin complet du programme",
       "browse": "Choisir un fichier",
       "use": "Utiliser ce programme",
       "cancel": "Annuler",
       "done": "Terminé",
-      "used": "Codeg utilisera ce programme.",
-      "usedVersion": "Codeg utilisera {agent} {version} depuis ce chemin.",
-      "tooOldNeeds": "C’est la version {version}, trop ancienne : Codeg nécessite {min} ou une version ultérieure.",
-      "tooOld": "Cette version est trop ancienne pour Codeg.",
-      "broken": "Cette version est connue pour ne pas fonctionner avec Codeg. Choisissez-en une autre.",
-      "notFound": "Codeg n’a pas pu exécuter {agent} depuis ce chemin.",
-      "refused": "Codeg n’a pas accepté ce chemin.",
+      "used": "SCode utilisera ce programme.",
+      "usedVersion": "SCode utilisera {agent} {version} depuis ce chemin.",
+      "tooOldNeeds": "C’est la version {version}, trop ancienne : SCode nécessite {min} ou une version ultérieure.",
+      "tooOld": "Cette version est trop ancienne pour SCode.",
+      "broken": "Cette version est connue pour ne pas fonctionner avec SCode. Choisissez-en une autre.",
+      "notFound": "SCode n’a pas pu exécuter {agent} depuis ce chemin.",
+      "refused": "SCode n’a pas accepté ce chemin.",
       "notExecutable": "{path} n’est pas un programme exécutable."
     },
     "diagnostics": {
       "title": "Installations de {agent} trouvées",
-      "description": "Dans l’ordre où Codeg les cherche, avec la raison pour laquelle chacune est utilisée ou ignorée.",
+      "description": "Dans l’ordre où SCode les cherche, avec la raison pour laquelle chacune est utilisée ou ignorée.",
       "loading": "Recherche des installations…",
       "loadFailed": "Impossible de lister les installations : {message}",
-      "empty": "Codeg n’a trouvé {agent} dans aucun des emplacements où il cherche.",
+      "empty": "SCode n’a trouvé {agent} dans aucun des emplacements où il cherche.",
       "listLabel": "Installations trouvées",
       "noVersion": "Version inconnue",
       "origin": {
@@ -15605,7 +15605,7 @@
         "login_shell": "PATH du shell de connexion",
         "vendor_dir": "Dossier d’installation de l’éditeur",
         "version_manager": "Gestionnaire de versions",
-        "managed": "Copie de Codeg",
+        "managed": "Copie de SCode",
         "unknown": "Autre emplacement"
       },
       "verdict": {
@@ -15621,7 +15621,7 @@
       },
       "updateMine": {
         "title": "Mettre à jour ma version",
-        "description": "Codeg ne modifie jamais une copie que vous avez installée vous-même. Cette commande la met à jour de la même façon qu’elle a été installée :",
+        "description": "SCode ne modifie jamais une copie que vous avez installée vous-même. Cette commande la met à jour de la même façon qu’elle a été installée :",
         "run": "Exécuter dans le terminal",
         "rechecking": "La mise à jour est terminée. Nouvelle vérification de {agent}…",
         "startFailed": "Impossible d’ouvrir un terminal : {message}"
@@ -15633,12 +15633,12 @@
     "continuation": "Reprise au point d’interruption",
     "notice": {
       "requests_withdrawn": "{count, plural, one {# demande a été retirée} other {# demandes ont été retirées}}",
-      "agent_restarted": "{agent} n’a pas répondu à l’arrêt, Codeg l’a donc redémarré. La conversation peut continuer.{count, plural, =0 {} one { # tâche en arrière-plan a aussi été arrêtée.} other { # tâches en arrière-plan ont aussi été arrêtées.}}",
+      "agent_restarted": "{agent} n’a pas répondu à l’arrêt, SCode l’a donc redémarré. La conversation peut continuer.{count, plural, =0 {} one { # tâche en arrière-plan a aussi été arrêtée.} other { # tâches en arrière-plan ont aussi été arrêtées.}}",
       "stop_waiting": "{agent} termine encore ce tour. Votre prochain message partira dès qu’il sera fini.",
       "background_work_stopped": "Travail en arrière-plan arrêté : {tasks}",
       "folder_config_skipped": "Configuration du dossier ignorée dans {path}",
       "shared_folder_repaired": "Dossier partagé réparé : {moved}",
-      "request_declined": "{agent} a demandé quelque chose que cette version de Codeg ne prend pas en charge ({name}), la demande a donc été refusée. Mettre à jour Codeg peut aider.",
+      "request_declined": "{agent} a demandé quelque chose que cette version de SCode ne prend pas en charge ({name}), la demande a donc été refusée. Mettre à jour SCode peut aider.",
       "not_switched": "Impossible de passer à {name} ; la conversation reste sur la connexion précédente : {error}",
       "not_kept_whole": "Impossible de garder toute la conversation : {name} continue avec les derniers messages seulement.",
       "history_unreadable": "Une partie de cette conversation ne peut plus être lue dans les fichiers de l’agent."
@@ -15702,7 +15702,7 @@
       "local": "Sur cet ordinateur",
       "localServer": "Sur le serveur",
       "localHint": "Les enregistrements restent sur cet ordinateur. {model}, {size} à télécharger.",
-      "localServerHint": "Les enregistrements ne sont envoyés qu’à votre serveur Codeg. {model}, {size} à télécharger.",
+      "localServerHint": "Les enregistrements ne sont envoyés qu’à votre serveur SCode. {model}, {size} à télécharger.",
       "localReady": "{model} est prêt.",
       "localMissing": "Cette installation ne comprend pas de moteur vocal.",
       "recommended": "Recommandé",
@@ -15737,7 +15737,7 @@
     },
     "errors": {
       "not_configured": "La saisie vocale n’est pas encore configurée.",
-      "engine_missing": "Cette installation ne comprend pas de moteur vocal. Utilisez un service cloud ou mettez Codeg à jour.",
+      "engine_missing": "Cette installation ne comprend pas de moteur vocal. Utilisez un service cloud ou mettez SCode à jour.",
       "engine_missing_dev": "Cette version de développement ne comprend pas de moteur vocal.",
       "model_missing": "Le modèle vocal n’est pas téléchargé.",
       "model_in_use": "Le modèle est en cours d’utilisation. Réessayez dans un instant.",
@@ -15761,10 +15761,10 @@
       "polish_not_configured": "Choisissez d’abord un agent pour la mise au propre.",
       "polish_failed": "La mise au propre a échoué.",
       "internal": "La saisie vocale a échoué. Consultez les journaux pour plus de détails.",
-      "mic_insecure": "Les navigateurs n’autorisent pas le micro sur les pages http non sécurisées. Ouvrez Codeg en HTTPS, via le relais ou dans l’application mobile.",
+      "mic_insecure": "Les navigateurs n’autorisent pas le micro sur les pages http non sécurisées. Ouvrez SCode en HTTPS, via le relais ou dans l’application mobile.",
       "mic_unsupported": "Ce navigateur ne peut pas enregistrer.",
-      "mic_app_outdated": "Mettez à jour l’application Codeg pour utiliser le micro.",
-      "mic_denied": "Codeg n’est pas autorisé à utiliser le micro. Autorisez-le dans les réglages du système ou du navigateur.",
+      "mic_app_outdated": "Mettez à jour l’application SCode pour utiliser le micro.",
+      "mic_denied": "SCode n’est pas autorisé à utiliser le micro. Autorisez-le dans les réglages du système ou du navigateur.",
       "mic_missing": "Aucun micro n’a été trouvé.",
       "mic_busy": "Impossible d’activer le micro. Un autre programme l’utilise peut-être.",
       "mic_silent": "Rien n’a été entendu."
@@ -15786,7 +15786,7 @@
       "local": "Sur cet ordinateur",
       "localServer": "Sur le serveur",
       "localHint": "Les enregistrements ne quittent jamais cet ordinateur.",
-      "localServerHint": "Les enregistrements ne sont envoyés qu’à votre serveur Codeg.",
+      "localServerHint": "Les enregistrements ne sont envoyés qu’à votre serveur SCode.",
       "cloud": "Cloud",
       "cloudHint": "Les enregistrements sont envoyés à un fournisseur de modèles."
     },
@@ -15795,7 +15795,7 @@
       "engineMissing": "Cette installation ne comprend pas de moteur vocal.",
       "engineMissingDev": "Cette version de développement ne comprend pas de moteur vocal. Compilez-le avec « pnpm tauri:prepare-sidecars --speech ».",
       "recommended": "Recommandé",
-      "nanoHint": "Le choix polyvalent : précis, rapide et compatible avec toutes les langues de Codeg.",
+      "nanoHint": "Le choix polyvalent : précis, rapide et compatible avec toutes les langues de SCode.",
       "qwenHint": "Plus précis pour le chinois et les langues mélangées, et tient compte de votre vocabulaire pendant l’écoute. Idéal avec une carte graphique.",
       "senseHint": "Le plus petit et le plus économe en mémoire. Pour le chinois, l’anglais et le japonais.",
       "size": "{size}",
@@ -16219,7 +16219,7 @@
       "to": "Le terminal utilisera {to}.",
       "written": "Son adresse, sa clé et son modèle sont écrits dans :",
       "takenOut": "Pour utiliser le compte connecté, l’adresse et la clé sont retirées de :",
-      "copies": "Les réglages qui auraient la priorité y sont aussi retirés ; le reste ne change pas. Codeg garde une copie de l’état précédent.",
+      "copies": "Les réglages qui auraient la priorité y sont aussi retirés ; le reste ne change pas. SCode garde une copie de l’état précédent.",
       "ownLeaves": "« {name} » quitte la liste, car le terminal utilise alors celle-ci.",
       "keep": {
         "as_provider": "Pour la garder, enregistrez-la d’abord comme fournisseur de modèles.",
@@ -16279,15 +16279,15 @@
       "other": "Indisponible pour l’instant"
     },
     "why": {
-      "in_order": "Codeg a choisi la première de votre liste",
-      "last_used": "Codeg a choisi la dernière utilisée",
-      "most_left": "Codeg a choisi celle qui a le plus de reste",
-      "soonest_reset": "Codeg a choisi celle qui se réinitialise en premier",
-      "take_turns": "Codeg les utilise à tour de rôle",
+      "in_order": "SCode a choisi la première de votre liste",
+      "last_used": "SCode a choisi la dernière utilisée",
+      "most_left": "SCode a choisi celle qui a le plus de reste",
+      "soonest_reset": "SCode a choisi celle qui se réinitialise en premier",
+      "take_turns": "SCode les utilise à tour de rôle",
       "fixed": "Réglé pour toujours utiliser celle-ci",
       "as_parent": "Comme la conversation qui l’a lancée",
-      "switched": "Codeg est passé ici quand {from} n’était plus utilisable",
-      "went_back": "Codeg y est revenu dès qu’elle a pu resservir"
+      "switched": "SCode est passé ici quand {from} n’était plus utilisable",
+      "went_back": "SCode y est revenu dès qu’elle a pu resservir"
     },
     "switching": "Passage à {name}…",
     "failed": "Impossible de passer à {name}",
@@ -16362,7 +16362,7 @@
     "remember": "Toujours faire ainsi désormais",
     "waiting": {
       "title": "Reprend automatiquement à {time}",
-      "hint": "Rien n’est perdu si Codeg est fermé ou si l’ordinateur se met en veille",
+      "hint": "Rien n’est perdu si SCode est fermé ou si l’ordinateur se met en veille",
       "checking": "Vérification si elle peut reprendre…",
       "cancel": "Annuler"
     },
@@ -16505,7 +16505,7 @@
   },
   "AfterRestartSettings": {
     "title": "Continuer les conversations après un redémarrage",
-    "description": "Quand Codeg redémarre après une mise à jour, un plantage ou un redémarrage de l’ordinateur, les agents qui travaillaient reprennent là où ils s’étaient arrêtés. Vos comptes sont utilisés comme d’habitude. Désactivé : chaque conversation propose de continuer.",
+    "description": "Quand SCode redémarre après une mise à jour, un plantage ou un redémarrage de l’ordinateur, les agents qui travaillaient reprennent là où ils s’étaient arrêtés. Vos comptes sont utilisés comme d’habitude. Désactivé : chaque conversation propose de continuer.",
     "saveFailed": "Échec de l’enregistrement : {message}"
   }
 }
