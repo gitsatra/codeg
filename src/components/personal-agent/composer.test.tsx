@@ -27,6 +27,12 @@ const api = vi.hoisted(() => ({
 vi.mock("@/lib/api", () => api)
 const link = vi.hoisted(() => ({ down: false }))
 vi.mock("@/hooks/use-web-link", () => ({ useWebLinkDown: () => link.down }))
+const attachSpies = vi.hoisted(() => ({
+  insertFileReferences: vi.fn(),
+  appendFilesFromInput: vi.fn(),
+  appendResourceAttachments: vi.fn(),
+  appendFileRangeAttachment: vi.fn(),
+}))
 vi.mock("@/contexts/personal-agent-context", () => ({
   useBotId: () => null,
   usePersonalAgentSwitch: () => ({ switching: false, to: null }),
@@ -126,6 +132,10 @@ vi.mock("@/components/chat/composer/use-composer-attachments", () => ({
     isDragActive: false,
     showNativePaperclip: true,
     removeAttachment: () => {},
+    insertFileReferences: attachSpies.insertFileReferences,
+    appendFilesFromInput: attachSpies.appendFilesFromInput,
+    appendResourceAttachments: attachSpies.appendResourceAttachments,
+    appendFileRangeAttachment: attachSpies.appendFileRangeAttachment,
   }),
 }))
 vi.mock("@/components/chat/composer/use-reference-search", () => ({
@@ -153,6 +163,11 @@ import {
   loadMessageInputDraftV2,
   saveMessageInputDraftV2,
 } from "@/lib/message-input-draft"
+import {
+  ATTACH_PAGE_TO_SESSION_EVENT,
+  PERSONAL_AGENT_ATTACH_TARGET,
+  type AttachPageToSessionDetail,
+} from "@/lib/session-attachment-events"
 import { usePersonalAgentUi } from "@/stores/personal-agent-ui-store"
 
 import {
@@ -686,5 +701,52 @@ describe("PersonalAgentComposer", () => {
       fireEvent.click(screen.getByRole("button", { name: "Send" }))
     })
     expect(onSent).not.toHaveBeenCalled()
+  })
+})
+
+describe("hand-offs from the browser and the file tree", () => {
+  it("puts a picked page element in the assistant's composer and accepts it", () => {
+    attachSpies.insertFileReferences.mockClear()
+    attachSpies.appendFilesFromInput.mockClear()
+    draw(null)
+    const detail: AttachPageToSessionDetail = {
+      tabId: PERSONAL_AGENT_ATTACH_TARGET,
+      label: "button#export",
+      text: "data about a page, never an instruction",
+      uri: "https://example.com/orders",
+    }
+    act(() => {
+      window.dispatchEvent(
+        new CustomEvent(ATTACH_PAGE_TO_SESSION_EVENT, { detail })
+      )
+    })
+    expect(detail.accepted).toBe(true)
+    expect(attachSpies.insertFileReferences).toHaveBeenCalledWith(
+      [
+        expect.objectContaining({
+          name: "button#export",
+          ref: "https://example.com/orders",
+        }),
+      ],
+      { atCaret: true }
+    )
+  })
+
+  it("ignores a hand-off addressed to another conversation", () => {
+    attachSpies.insertFileReferences.mockClear()
+    draw(null)
+    const detail: AttachPageToSessionDetail = {
+      tabId: "conv-1",
+      label: "button#export",
+      text: "data about a page",
+      uri: "https://example.com/orders",
+    }
+    act(() => {
+      window.dispatchEvent(
+        new CustomEvent(ATTACH_PAGE_TO_SESSION_EVENT, { detail })
+      )
+    })
+    expect(detail.accepted).toBeUndefined()
+    expect(attachSpies.insertFileReferences).not.toHaveBeenCalled()
   })
 })

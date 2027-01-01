@@ -11816,6 +11816,7 @@
     },
     "menu": {
       "more": "More",
+      "openBrowser": "Open the browser",
       "showPanel": "Show the side panel",
       "hidePanel": "Hide the side panel",
       "settings": "Personal agent settings",

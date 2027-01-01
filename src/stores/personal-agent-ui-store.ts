@@ -88,6 +88,7 @@ export type AuxTab = "activity" | "output" | "workspace" | "stats"
 export const PERSONAL_AGENT_EVENTS = {
   openSession: "codeg:open-personal-agent-session",
   newSession: "codeg:personal-agent-new-session",
+  openBrowser: "codeg:open-personal-agent-browser",
 } as const
 
 /** The pages of the settings view (13.1): the preferences every assistant

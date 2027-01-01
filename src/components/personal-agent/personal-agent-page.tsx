@@ -108,6 +108,7 @@ import {
 
 import { useAnswerStanding, type AnsweringQuestion } from "./answer-bar"
 import { BotAvatar, faceColorOf } from "./bot-avatar"
+import { PersonalAgentBrowserBridge } from "./browser-bridge"
 import { PersonalAgentHistorySearch } from "./history-search"
 import { PersonalAgentAuxPanel } from "./aux-panel"
 import {
@@ -784,6 +785,7 @@ export function PersonalAgentPage() {
               in — the page covers the workspace's file column. It takes the
               place of the page's own session and work drawers. */}
             <SessionViewerHost onOpen={closeOwnDrawers}>
+              <PersonalAgentBrowserBridge />
               {/* A linked file's right-click: the output tab's document
                 menu. */}
               <FileReferenceMenuContext.Provider value={renderPaFileMenu}>

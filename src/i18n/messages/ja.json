@@ -11816,6 +11816,7 @@
     },
     "menu": {
       "more": "その他",
+      "openBrowser": "ブラウザを開く",
       "showPanel": "サイドパネルを表示",
       "hidePanel": "サイドパネルを隠す",
       "settings": "パーソナルエージェントの設定",

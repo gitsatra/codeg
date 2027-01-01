@@ -21,6 +21,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useTabStore } from "@/contexts/tab-context"
+import { useOptionalWorkbenchRoute } from "@/contexts/workbench-route-context"
 import type { BrowserWorkspaceTab } from "@/contexts/workspace-context"
 import { toErrorMessage } from "@/lib/app-error"
 import {
@@ -33,7 +34,10 @@ import { useBrowserConsoleErrors } from "@/lib/browser/browser-tab-store"
 import { captureFile } from "@/lib/browser/capture-file"
 import type { BrowserTabState, PageHandoff } from "@/lib/browser/types"
 import { browserTabBackendId } from "@/lib/file-tab-id"
-import { emitAttachPageToSession } from "@/lib/session-attachment-events"
+import {
+  emitAttachPageToSession,
+  PERSONAL_AGENT_ATTACH_TARGET,
+} from "@/lib/session-attachment-events"
 import { cn } from "@/lib/utils"
 
 import { openScreenshotMarkup } from "./browser-screenshot-markup"
@@ -62,6 +66,10 @@ import { FIELD_BTN, FIELD_PILL } from "./browser-toolbar-buttons"
 function useTargetConversation(): string | null {
   const tabs = useTabStore((s) => s.tabs)
   const activeTabId = useTabStore((s) => s.activeTabId)
+  const route = useOptionalWorkbenchRoute()
+  // On the assistants page the chat is not a conversation tab: hand-offs go
+  // to the assistant's own composer, which listens for this target.
+  if (route?.routeId === "personalAgent") return PERSONAL_AGENT_ATTACH_TARGET
   const active = tabs.find((tab) => tab.id === activeTabId)
   return active && active.kind === "conversation" ? active.id : null
 }

@@ -11816,6 +11816,7 @@
     },
     "menu": {
       "more": "更多",
+      "openBrowser": "開啟瀏覽器",
       "showPanel": "顯示輔助面板",
       "hidePanel": "隱藏輔助面板",
       "settings": "個人助理設定",

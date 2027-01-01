@@ -11816,6 +11816,7 @@
     },
     "menu": {
       "more": "더 보기",
+      "openBrowser": "브라우저 열기",
       "showPanel": "사이드 패널 표시",
       "hidePanel": "사이드 패널 숨기기",
       "settings": "개인 에이전트 설정",

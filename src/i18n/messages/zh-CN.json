@@ -11816,6 +11816,7 @@
     },
     "menu": {
       "more": "更多",
+      "openBrowser": "打开浏览器",
       "showPanel": "显示辅助面板",
       "hidePanel": "隐藏辅助面板",
       "settings": "个人助手设置",

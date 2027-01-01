@@ -13,13 +13,17 @@
  */
 
 import { useTranslations } from "next-intl"
-import { PanelRight, Settings2 } from "lucide-react"
+import { Globe, PanelRight, Settings2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import type { WorkbenchChromeActionsProps } from "@/components/workbench/workbench-content"
 import { usePersonalAgent } from "@/contexts/personal-agent-context"
+import { BLANK_PAGE_URL } from "@/lib/browser/browser-url"
 import { usePersonalAgentRoster } from "@/stores/personal-agent-roster-store"
-import { usePersonalAgentUi } from "@/stores/personal-agent-ui-store"
+import {
+  PERSONAL_AGENT_EVENTS,
+  usePersonalAgentUi,
+} from "@/stores/personal-agent-ui-store"
 
 import { HistorySearchButton } from "./history-search"
 
@@ -49,6 +53,25 @@ export function PersonalAgentChromeActions({
           buttonClassName={buttonClassName}
           iconClassName={iconClassName}
         />
+      ) : null}
+      {configured ? (
+        <Button
+          variant="ghost"
+          size="icon"
+          className={buttonClassName}
+          onClick={() =>
+            window.dispatchEvent(
+              new CustomEvent(PERSONAL_AGENT_EVENTS.openBrowser, {
+                detail: { url: BLANK_PAGE_URL },
+              })
+            )
+          }
+          title={t("openBrowser")}
+          aria-label={t("openBrowser")}
+          data-pa-chrome-browser
+        >
+          <Globe className={iconClassName} />
+        </Button>
       ) : null}
       {/* Pressed while they are open: pressed again, back to the
           conversation. */}

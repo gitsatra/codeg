@@ -11816,6 +11816,7 @@
     },
     "menu": {
       "more": "Mehr",
+      "openBrowser": "Browser öffnen",
       "showPanel": "Seitenbereich einblenden",
       "hidePanel": "Seitenbereich ausblenden",
       "settings": "Einstellungen des persönlichen Agenten",

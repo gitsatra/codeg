@@ -7,6 +7,7 @@ import enMessages from "@/i18n/messages/en.json"
 import type { BrowserTabState, PageHandoff } from "@/lib/browser/types"
 import {
   ATTACH_PAGE_TO_SESSION_EVENT,
+  PERSONAL_AGENT_ATTACH_TARGET,
   type AttachPageToSessionDetail,
 } from "@/lib/session-attachment-events"
 
@@ -19,6 +20,13 @@ const mocks = vi.hoisted(() => ({
   error: vi.fn(),
   info: vi.fn(),
   activeTabId: "conv-1" as string | null,
+  routeId: "conversations" as string,
+}))
+vi.mock("@/contexts/workbench-route-context", () => ({
+  useOptionalWorkbenchRoute: () => ({
+    routeId: mocks.routeId,
+    isConversations: mocks.routeId === "conversations",
+  }),
 }))
 vi.mock("@/lib/browser/browser-api", () => ({
   browserPickElement: mocks.pick,
@@ -168,6 +176,7 @@ describe("sending a page to the chat", () => {
   beforeEach(() => {
     resetBrowserTabStoreForTests()
     mocks.activeTabId = "conv-1"
+    mocks.routeId = "conversations"
     for (const fn of [
       mocks.pick,
       mocks.pickCancel,
@@ -218,6 +227,18 @@ describe("sending a page to the chat", () => {
     expect(seen[0].image?.type).toBe("image/png")
     expect(seen[0].image?.name).toBe("button-export.png")
     expect(mocks.success).toHaveBeenCalledWith("Added to the chat")
+  })
+
+  it("hands a picked element to the assistant page while it is shown", async () => {
+    mocks.routeId = "personalAgent"
+    const seen = captureAttachEvents()
+    mocks.pick.mockResolvedValue(handoff({ label: "button#export" }))
+    wrap()
+    await openMenu()
+    await choose("Pick an element…")
+    expect(seen).toHaveLength(1)
+    expect(seen[0].tabId).toBe(PERSONAL_AGENT_ATTACH_TARGET)
+    expect(seen[0].label).toBe("button#export")
   })
 
   it("says nothing to the composer when the person calls the pick off", async () => {

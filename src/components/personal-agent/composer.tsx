@@ -98,6 +98,13 @@ import { usePersonalAgentUi } from "@/stores/personal-agent-ui-store"
 import { personalAgentSend } from "@/lib/api"
 import { extractAppCommandError } from "@/lib/app-error"
 import {
+  ATTACH_FILE_TO_SESSION_EVENT,
+  ATTACH_PAGE_TO_SESSION_EVENT,
+  PERSONAL_AGENT_ATTACH_TARGET,
+  type AttachFileToSessionDetail,
+  type AttachPageToSessionDetail,
+} from "@/lib/session-attachment-events"
+import {
   buildPersonalAgentDraftStorageKey,
   clearMessageInputDraftV2,
   loadMessageInputDraftV2,
@@ -286,6 +293,59 @@ export function PersonalAgentComposer({
     defaultPath: agent.workdir,
     logLabel: "PersonalAgentComposer",
   })
+
+  // The built-in browser's "send to chat" (a picked element, a screenshot,
+  // the console) and the file tree's "add to chat" while the assistants page
+  // is shown: the page is a workbench route, so these hand-offs address it by
+  // `PERSONAL_AGENT_ATTACH_TARGET` rather than by a conversation tab id.
+  useEffect(() => {
+    const handleAttachPage = (event: Event) => {
+      const detail = (event as CustomEvent<AttachPageToSessionDetail>).detail
+      if (!detail || detail.tabId !== PERSONAL_AGENT_ATTACH_TARGET) return
+      if (hostHidden || !editorRef.current) return
+      if (detail.text) {
+        attach.insertFileReferences(
+          [
+            {
+              name: detail.label,
+              ref: detail.uri,
+              realBlock: {
+                type: "resource",
+                uri: detail.uri,
+                mime_type: "text/markdown",
+                text: detail.text,
+                blob: null,
+              },
+            },
+          ],
+          { atCaret: true }
+        )
+      }
+      if (detail.image) void attach.appendFilesFromInput([detail.image])
+      detail.accepted = true
+    }
+    window.addEventListener(ATTACH_PAGE_TO_SESSION_EVENT, handleAttachPage)
+    return () =>
+      window.removeEventListener(ATTACH_PAGE_TO_SESSION_EVENT, handleAttachPage)
+  }, [attach, hostHidden])
+
+  useEffect(() => {
+    const handleAttachFile = (event: Event) => {
+      const detail = (event as CustomEvent<AttachFileToSessionDetail>).detail
+      if (!detail || detail.tabId !== PERSONAL_AGENT_ATTACH_TARGET) return
+      if (hostHidden || !editorRef.current) return
+      if (detail.range) {
+        attach.appendFileRangeAttachment(detail.path, detail.range, {
+          atCaret: true,
+        })
+      } else {
+        attach.appendResourceAttachments([detail.path], { atCaret: true })
+      }
+    }
+    window.addEventListener(ATTACH_FILE_TO_SESSION_EVENT, handleAttachFile)
+    return () =>
+      window.removeEventListener(ATTACH_FILE_TO_SESSION_EVENT, handleAttachFile)
+  }, [attach, hostHidden])
 
   // Its attachments kept as they change — not before the kept ones are back
   // (`attachmentsBack`), which would drop them — and put back once.

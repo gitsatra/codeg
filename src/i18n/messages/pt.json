@@ -11816,6 +11816,7 @@
     },
     "menu": {
       "more": "Mais",
+      "openBrowser": "Abrir o navegador",
       "showPanel": "Mostrar o painel lateral",
       "hidePanel": "Ocultar o painel lateral",
       "settings": "Configurações do agente pessoal",

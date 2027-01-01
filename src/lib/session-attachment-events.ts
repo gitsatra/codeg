@@ -1,5 +1,11 @@
 import type { DbConversationSummary } from "@/lib/types"
 
+/** The assistants page's composer listens for hand-offs addressed to this id:
+ *  the browsers' "send to chat" and the file tree's "add to chat" while that
+ *  page is shown. The assistants page is a workbench route rather than a
+ *  conversation tab, so it has no tab id of its own. */
+export const PERSONAL_AGENT_ATTACH_TARGET = "personal-agent"
+
 export const ATTACH_FILE_TO_SESSION_EVENT = "codeg:attach-file-to-session"
 
 export interface AttachFileToSessionDetail {

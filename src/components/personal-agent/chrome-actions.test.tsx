@@ -56,10 +56,20 @@ describe("the top band's buttons", () => {
     wrap(<PersonalAgentChromeActions buttonClassName="" iconClassName="" />)
     const buttons = screen.getAllByRole("button")
     expect(buttons.map((b) => b.getAttribute("aria-label"))).toEqual([
+      "Open the browser",
       "Personal agent settings",
       "Hide the side panel",
     ])
     expect(screen.queryByRole("button", { name: "More" })).toBeNull()
+
+    const opened = vi.fn()
+    window.addEventListener("codeg:open-personal-agent-browser", opened)
+    try {
+      await user.click(screen.getByRole("button", { name: "Open the browser" }))
+      expect(opened).toHaveBeenCalledTimes(1)
+    } finally {
+      window.removeEventListener("codeg:open-personal-agent-browser", opened)
+    }
 
     const settings = screen.getByRole("button", {
       name: "Personal agent settings",
@@ -88,9 +98,10 @@ describe("the search in the top band", () => {
     const user = userEvent.setup()
     wrap(<PersonalAgentChromeActions buttonClassName="" iconClassName="" />)
     const buttons = screen.getAllByRole("button")
-    expect(buttons).toHaveLength(3)
+    expect(buttons).toHaveLength(4)
     expect(buttons[0].hasAttribute("data-pa-history-open")).toBe(true)
-    expect(buttons[1].getAttribute("aria-label")).toBe(
+    expect(buttons[1].getAttribute("aria-label")).toBe("Open the browser")
+    expect(buttons[2].getAttribute("aria-label")).toBe(
       "Personal agent settings"
     )
     await user.click(buttons[0])
