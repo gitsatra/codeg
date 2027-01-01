@@ -44,6 +44,7 @@ pub mod cards;
 pub use codeg_core::personal_agent::clock;
 pub mod compaction;
 pub mod dispatch;
+pub mod dispatch_manage;
 pub mod dispatch_wait;
 pub use codeg_core::personal_agent::due;
 pub mod engine;

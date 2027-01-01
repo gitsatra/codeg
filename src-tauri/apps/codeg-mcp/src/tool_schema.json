@@ -1497,6 +1497,60 @@
     }
   },
   {
+    "name": "dispatch_list",
+    "description": "List your own dispatches (workers) newest first, optionally filtered by state group or mode. Read-only: use dispatch_read for one in detail, dispatch_followup to continue, dispatch_stop to cancel.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "all",
+            "active",
+            "queued",
+            "running",
+            "review",
+            "done",
+            "failed",
+            "canceled"
+          ],
+          "description": "Default all."
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "all",
+            "task",
+            "chat",
+            "session"
+          ],
+          "description": "Default all."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Default 20."
+        }
+      }
+    }
+  },
+  {
+    "name": "dispatch_read",
+    "description": "Read one of your own dispatches (workers) in detail: state, project, task and conversation ids, timestamps, turns, deliverable, result excerpt, error and prompt.",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "dispatch_id"
+      ],
+      "properties": {
+        "dispatch_id": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  {
     "name": "dispatch_answer",
     "description": "Answer a <codeg-ask> from your dispatched session, or forward it when the owner's words do not settle it. Secrets are the owner's.",
     "inputSchema": {

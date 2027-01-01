@@ -27989,3 +27989,102 @@ fn a_task_dispatch_freezes_what_its_work_runs_on() {
         assert_eq!(config.agent_type.as_deref(), Some(stored));
     }
 }
+
+#[tokio::test]
+async fn dispatch_list_and_read_show_only_this_assistants_workers() {
+    let (engine, _tmp) = configured().await;
+    let conn = engine.db.conn.clone();
+    let make = |title: &str, prompt: &str, bot_id: i32| {
+        let conn = conn.clone();
+        let title = title.to_string();
+        let prompt = prompt.to_string();
+        async move {
+            svc::create_dispatch(
+                &conn,
+                NewDispatch {
+                    bot_id,
+                    mode: DispatchMode::Session,
+                    work_snapshot_json: "{}".into(),
+                    folder_id: None,
+                    deliverable: Some("done criteria".into()),
+                    title,
+                    prompt,
+                    origin_batch_id: None,
+                    on_done: None,
+                    lineage: Default::default(),
+                    notes: None,
+                    sources: Vec::new(),
+                    pr_fix: None,
+                    is_check: false,
+                },
+            )
+            .await
+            .unwrap()
+        }
+    };
+    let me = engine.bot().await;
+    let active = make("Build parser", "Write the parser carefully.", me).await;
+    let finished = make("Polish docs", "Clarify the README.", me).await;
+    let foreign = make("Someone else's work", "Secret prompt.", me + 999).await;
+    svc::update_dispatch(
+        &engine.db.conn,
+        finished.id,
+        None,
+        DispatchWrite {
+            state: Some(DispatchState::Completed),
+            result_excerpt: Some(Some("README polished and tests pass".into())),
+            conversation_id: Some(42),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+
+    let all = call(&engine, "dispatch_list", json!({})).await;
+    assert!(all.ok, "{}", all.text);
+    let ids: Vec<i64> = all.data["dispatches"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|d| d["dispatch_id"].as_i64().unwrap())
+        .collect();
+    assert!(ids.contains(&(active.id as i64)));
+    assert!(ids.contains(&(finished.id as i64)));
+    assert!(!ids.contains(&(foreign.id as i64)));
+
+    let done = call(&engine, "dispatch_list", json!({ "state": "done" })).await;
+    assert!(done.ok, "{}", done.text);
+    let rows = done.data["dispatches"].as_array().unwrap();
+    assert_eq!(rows.len(), 1);
+    assert_eq!(rows[0]["dispatch_id"], json!(finished.id));
+    assert!(done.text.contains(&format!("d{}", finished.id)), "{}", done.text);
+
+    let tasks = call(&engine, "dispatch_list", json!({ "mode": "task" })).await;
+    assert!(tasks.ok, "{}", tasks.text);
+    assert_eq!(tasks.data["dispatches"].as_array().unwrap().len(), 0);
+
+    let bad = call(&engine, "dispatch_list", json!({ "state": "bogus" })).await;
+    assert!(!bad.ok);
+    assert!(bad.text.contains("`state` must be"), "{}", bad.text);
+
+    let one = call(&engine, "dispatch_read", json!({ "dispatch_id": finished.id })).await;
+    assert!(one.ok, "{}", one.text);
+    assert_eq!(one.data["dispatch_id"], json!(finished.id));
+    assert_eq!(one.data["state"], json!("completed"));
+    assert_eq!(one.data["conversation_id"], json!(42));
+    assert_eq!(one.data["deliverable"], json!("done criteria"));
+    assert_eq!(one.data["result_excerpt"], json!("README polished and tests pass"));
+    assert!(one.text.contains("README polished and tests pass"), "{}", one.text);
+
+    let marked = call(&engine, "dispatch_read", json!({ "dispatch_id": format!("d{}", active.id) })).await;
+    assert!(marked.ok, "{}", marked.text);
+    assert!(marked.text.contains("Write the parser carefully."), "{}", marked.text);
+
+    let other = call(&engine, "dispatch_read", json!({ "dispatch_id": foreign.id })).await;
+    assert!(!other.ok);
+    assert!(other.text.contains("another assistant"), "{}", other.text);
+
+    let missing = call(&engine, "dispatch_read", json!({})).await;
+    assert!(!missing.ok);
+    assert!(missing.text.contains("`dispatch_id` is required"), "{}", missing.text);
+}

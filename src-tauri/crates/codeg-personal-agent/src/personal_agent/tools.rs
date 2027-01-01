@@ -400,6 +400,8 @@ async fn answer(engine: &Arc<PersonalAgentEngine>, tool: &str, args: Value) -> T
             engine.dispatch_wait(id, wait).await
         }
         "dispatch_stop" => engine.dispatch_stop_call(&args).await,
+        "dispatch_list" => engine.dispatch_list_call(&args).await,
+        "dispatch_read" => engine.dispatch_read_call(&args).await,
         "acceptance_decide" => engine.acceptance_decide_call(&args).await,
         // Boxed, as the routine tools are: a settings change carries whole
         // agent selections down a deep future.

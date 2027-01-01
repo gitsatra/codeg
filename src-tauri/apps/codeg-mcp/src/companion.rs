@@ -290,6 +290,8 @@ impl CompanionFeatures {
             | "dispatch_answer"
             | "dispatch_wait"
             | "dispatch_stop"
+            | "dispatch_list"
+            | "dispatch_read"
             | "item_list"
             | "item_read"
             | "item_update"
@@ -1332,6 +1334,8 @@ async fn build_tools_call_spawn(
         | "dispatch_answer"
         | "dispatch_wait"
         | "dispatch_stop"
+        | "dispatch_list"
+        | "dispatch_read"
         | "item_list"
         | "item_read"
         | "item_update"
@@ -5536,9 +5540,11 @@ mod tests {
         extension_tools: false,
     };
 
-    const PERSONAL_AGENT_TOOLS: [&str; 35] = [
+    const PERSONAL_AGENT_TOOLS: [&str; 37] = [
         "project_list",
         "dispatch",
+        "dispatch_list",
+        "dispatch_read",
         "dispatch_followup",
         "dispatch_answer",
         "dispatch_wait",
