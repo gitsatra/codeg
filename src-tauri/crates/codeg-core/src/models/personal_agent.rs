@@ -30,7 +30,83 @@ pub const DEFAULT_AUTO_COMPACT_PERCENT: i32 = 50;
 /// The default size budget of a handoff card, in characters.
 pub const DEFAULT_HANDOFF_BUDGET_CHARS: u32 = 32_000;
 /// The default number of dispatched conversations running at once.
-pub const DEFAULT_DISPATCH_CONCURRENCY: u32 = 3;
+pub const DEFAULT_DISPATCH_CONCURRENCY: u32 = 4;
+/// Most workers a single category may run at once.
+pub const MAX_CATEGORY_WORKERS: u32 = 5;
+
+fn default_category_workers() -> u32 {
+    MAX_CATEGORY_WORKERS
+}
+
+/// A reusable group of workers: its standing instructions, what it may use,
+/// how many may run at once and the dedicated worker bot that takes its work.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct WorkerCategory {
+    #[serde(default)]
+    pub id: String,
+    #[serde(default)]
+    pub name: String,
+    #[serde(default)]
+    pub instructions: String,
+    #[serde(default)]
+    pub skills: Vec<String>,
+    #[serde(default)]
+    pub mcp_servers: Vec<String>,
+    #[serde(default)]
+    pub plugins: Vec<String>,
+    #[serde(default = "default_category_workers")]
+    pub max_workers: u32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub effort: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bot_uid: Option<String>,
+}
+
+fn clean_list(items: Vec<String>, limit: usize) -> Vec<String> {
+    let mut out = Vec::new();
+    for item in items {
+        let item = item.trim();
+        if item.is_empty() || out.iter().any(|x: &String| x.eq_ignore_ascii_case(item)) {
+            continue;
+        }
+        out.push(item.to_string());
+        if out.len() >= limit {
+            break;
+        }
+    }
+    out
+}
+
+impl WorkerCategory {
+    pub fn normalized(mut self) -> Self {
+        self.name = self.name.trim().chars().take(80).collect();
+        if self.id.trim().is_empty() {
+            let slug: String = self
+                .name
+                .chars()
+                .map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '-' })
+                .collect();
+            let slug = slug.trim_matches('-').to_string();
+            self.id = if slug.is_empty() { "workers".into() } else { slug };
+        } else {
+            self.id = self.id.trim().to_ascii_lowercase().chars().take(60).collect();
+        }
+        self.instructions = self.instructions.trim().chars().take(4_000).collect();
+        self.skills = clean_list(self.skills, 40);
+        self.mcp_servers = clean_list(self.mcp_servers, 40);
+        self.plugins = clean_list(self.plugins, 40);
+        self.max_workers = self.max_workers.clamp(1, MAX_CATEGORY_WORKERS);
+        self.effort = self
+            .effort
+            .map(|e| e.trim().to_ascii_lowercase())
+            .filter(|e| matches!(e.as_str(), "low" | "high" | "ultra"));
+        self.bot_uid = self
+            .bot_uid
+            .map(|u| u.trim().to_string())
+            .filter(|u| !u.is_empty());
+        self
+    }
+}
 
 fn default_auto_compact_percent() -> i32 {
     DEFAULT_AUTO_COMPACT_PERCENT
@@ -90,6 +166,10 @@ pub struct PersonalAgentSettings {
     /// directory made anew at the next session) is in their language.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub locale: Option<AppLocale>,
+    /// Reusable worker categories (instructions, skills, MCP servers,
+    /// plugins, category cap and effort).
+    #[serde(default)]
+    pub worker_categories: Vec<WorkerCategory>,
 }
 
 impl Default for PersonalAgentSettings {
@@ -103,6 +183,7 @@ impl Default for PersonalAgentSettings {
             skill_enabled: true,
             projects: None,
             locale: None,
+            worker_categories: Vec::new(),
         }
     }
 }
@@ -137,6 +218,7 @@ pub const OWN_KEYS: &[&str] = &[
     "skill_enabled",
     "projects",
     "locale",
+    "worker_categories",
 ];
 
 /// The same as [`merge_settings_json`], as a JSON merge patch the database
@@ -216,6 +298,13 @@ impl PersonalAgentSettings {
         }
         self.handoff_budget_chars = self.handoff_budget_chars.clamp(4_000, 200_000);
         self.dispatch_concurrency = self.dispatch_concurrency.min(64);
+        let mut seen = std::collections::HashSet::new();
+        self.worker_categories = self
+            .worker_categories
+            .into_iter()
+            .map(WorkerCategory::normalized)
+            .filter(|c| seen.insert(c.id.clone()))
+            .collect();
         self
     }
 }
@@ -470,17 +559,125 @@ pub struct DispatchWorkSnapshot {
     /// (4.4), frozen with the rest.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dispatcher: Option<String>,
+    /// The worker category chosen for this dispatch, frozen with the rest.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub category: Option<String>,
+    /// Skills attached to this dispatch only (frozen, cache-safe).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub skills: Vec<String>,
+    /// MCP servers attached to this dispatch only.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub mcp_servers: Vec<String>,
+    /// Plugins attached to this dispatch only.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub plugins: Vec<String>,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn worker_categories_normalize_and_cap_at_five() {
+        let settings = PersonalAgentSettings {
+            worker_categories: vec![
+                WorkerCategory {
+                    name: "Backend Dev".into(),
+                    max_workers: 99,
+                    effort: Some("ULTRA".into()),
+                    skills: vec![" scope-guard ".into(), "scope-guard".into(), "".into()],
+                    ..Default::default()
+                },
+                WorkerCategory { id: "backend-dev".into(), name: "Dup".into(), ..Default::default() },
+                WorkerCategory { id: "qa".into(), name: "QA".into(), max_workers: 0, ..Default::default() },
+            ],
+            ..Default::default()
+        }
+        .normalized();
+        assert_eq!(settings.worker_categories.len(), 2);
+        let backend = &settings.worker_categories[0];
+        assert_eq!(backend.id, "backend-dev");
+        assert_eq!(backend.max_workers, MAX_CATEGORY_WORKERS);
+        assert_eq!(backend.effort.as_deref(), Some("ultra"));
+        assert_eq!(backend.skills, vec!["scope-guard"]);
+        assert_eq!(settings.worker_categories[1].max_workers, 1);
+    }
+
+    #[test]
+    fn dispatch_attachments_are_frozen_in_the_brief_only_when_present() {
+        let plain = DispatchWorkSnapshot {
+            name: "Nova".into(),
+            bot_uid: None,
+            agent_type: AgentType::ClaudeCode,
+            agent_options: Default::default(),
+            label_snapshot: None,
+            instructions: "Base.".into(),
+            dispatcher: Some("Dispatch brief.".into()),
+            category: None,
+            skills: Vec::new(),
+            mcp_servers: Vec::new(),
+            plugins: Vec::new(),
+        };
+        assert_eq!(plain.brief_text(), "Base.\n\nDispatch brief.");
+        let with = DispatchWorkSnapshot {
+            category: Some("backend".into()),
+            skills: vec!["scope-guard".into()],
+            mcp_servers: vec!["browser".into()],
+            plugins: vec!["lint".into()],
+            ..plain
+        };
+        let text = with.brief_text();
+        assert!(text.find("Base.").unwrap() < text.find("Category: backend").unwrap());
+        assert!(text.contains("Skills: scope-guard"));
+        assert!(text.contains("MCP servers: browser"));
+        assert!(text.contains("Plugins: lint"));
+        assert!(text.find("Dispatch brief.").unwrap() > text.find("Plugins: lint").unwrap());
+    }
 }
 
 impl DispatchWorkSnapshot {
-    /// The standing instructions the work gets: its assistant's, then who
-    /// handed the work out.
-    pub fn brief_text(&self) -> String {
-        match self.dispatcher.as_deref().filter(|d| !d.trim().is_empty()) {
-            Some(d) if self.instructions.trim().is_empty() => d.to_string(),
-            Some(d) => format!("{}\n\n{d}", self.instructions.trim_end()),
-            None => self.instructions.clone(),
+    /// The attachments frozen into this dispatch, in one compact block, so
+    /// only what the task needs reaches the worker prompt.
+    pub fn attachments_text(&self) -> String {
+        let mut lines = Vec::new();
+        if let Some(c) = self.category.as_deref().filter(|c| !c.trim().is_empty()) {
+            lines.push(format!("Category: {c}"));
         }
+        if !self.skills.is_empty() {
+            lines.push(format!("Skills: {}", self.skills.join(", ")));
+        }
+        if !self.mcp_servers.is_empty() {
+            lines.push(format!("MCP servers: {}", self.mcp_servers.join(", ")));
+        }
+        if !self.plugins.is_empty() {
+            lines.push(format!("Plugins: {}", self.plugins.join(", ")));
+        }
+        if lines.is_empty() {
+            String::new()
+        } else {
+            format!(
+                "## This dispatch's worker attachments\nUse only these for this task; do not load others.\n{}",
+                lines.join("\n")
+            )
+        }
+    }
+
+    /// The standing instructions the work gets: its assistant's, its frozen
+    /// category/attachments, then who handed the work out.
+    pub fn brief_text(&self) -> String {
+        let mut parts: Vec<String> = Vec::new();
+        let base = self.instructions.trim();
+        if !base.is_empty() {
+            parts.push(base.to_string());
+        }
+        let attachments = self.attachments_text();
+        if !attachments.is_empty() {
+            parts.push(attachments);
+        }
+        if let Some(d) = self.dispatcher.as_deref().filter(|d| !d.trim().is_empty()) {
+            parts.push(d.to_string());
+        }
+        parts.join("\n\n")
     }
 }
 

@@ -1391,6 +1391,40 @@
           "type": "integer",
           "description": "Id of your failed/stopped dispatch this retries."
         },
+        "category": {
+          "type": "string",
+          "description": "Worker category id or name from your settings' worker_categories (reuses its dedicated worker and category instructions; at most 5 run at once)."
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Only the skills this dispatch needs (frozen into its worker brief, never your own prompt)."
+        },
+        "mcp_servers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Only the MCP servers this dispatch needs."
+        },
+        "plugins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Only the plugins this dispatch needs."
+        },
+        "effort": {
+          "type": "string",
+          "enum": [
+            "low",
+            "high",
+            "ultra"
+          ],
+          "description": "Worker effort for this dispatch; default is the category's or your work settings'. Max is never set without the owner's approval."
+        },
         "for": {
           "type": "string",
           "description": "Only when the turn has inputs from several sources: the input's id (#58, m12)."

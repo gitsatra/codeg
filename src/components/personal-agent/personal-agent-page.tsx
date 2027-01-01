@@ -138,6 +138,7 @@ import { renderPaFileMenu } from "./file-menu"
 import { PersonalAgentWorkDrawer } from "./work-drawer"
 import { RoutineEditor } from "./routine-editor"
 import { StatusLine } from "./status-line"
+import { WorkerDock } from "./worker-dock"
 import { useAssistantShortcuts } from "./use-assistant-shortcuts"
 import { AUX_MIN_SIZE, MAIN_MIN_SIZE, useAuxWidth } from "./use-aux-width"
 
@@ -735,6 +736,8 @@ export function PersonalAgentPage() {
               botId={agent.id}
               name={agentName}
             />
+            {/* Live workers of this assistant, at the bottom of the page. */}
+            <WorkerDock key={`worker-dock-${agent.id}`} botId={agent.id} />
             {/* What a stopped reply waits for, and the ways to go on. */}
             {segment?.conversation_id != null && agentType && !readOnly ? (
               <div className="mx-auto w-full chat-content-w shrink-0 px-4 empty:hidden">

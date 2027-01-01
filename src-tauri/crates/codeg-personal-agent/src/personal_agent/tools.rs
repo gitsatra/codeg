@@ -90,6 +90,23 @@ fn as_i32(v: i64) -> Option<i32> {
     i32::try_from(v).ok()
 }
 
+/// A list of names (`["a","b"]`); one written alone is a list of one.
+fn string_list(args: &Value, key: &str) -> Vec<String> {
+    match args.get(key) {
+        Some(Value::Array(items)) => items
+            .iter()
+            .filter_map(|v| v.as_str())
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_string)
+            .collect(),
+        Some(Value::String(s)) if !s.trim().is_empty() => {
+            s.split(',').map(str::trim).filter(|s| !s.is_empty()).map(str::to_string).collect()
+        }
+        _ => Vec::new(),
+    }
+}
+
 /// Answer one tool call from `parent_connection_id`, as the assistant whose
 /// current session that connection is. A call from any other connection —
 /// a dispatched conversation's, a window's, a retired session's — is
@@ -234,6 +251,11 @@ async fn answer(engine: &Arc<PersonalAgentEngine>, tool: &str, args: Value) -> T
                 notes: string(&args, "notes"),
                 resolved: None,
                 replaces,
+                category: string(&args, "category"),
+                skills: string_list(&args, "skills"),
+                mcp_servers: string_list(&args, "mcp_servers"),
+                plugins: string_list(&args, "plugins"),
+                effort: string(&args, "effort"),
             };
             let mut valid = match engine.validate_dispatch(&req).await {
                 Ok(v) => v,

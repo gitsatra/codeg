@@ -48,6 +48,7 @@ import { IdentityPage } from "./identity-page"
 import { NotifyPage } from "./notify-page"
 import { AdvancedPage, PersonaPage } from "./own-pages"
 import { useWide } from "./setup-frame"
+import { WorkersPage } from "./workers-page"
 
 /** From this width of its own, in rem, it is two parts. */
 const WIDE_REM = 56
@@ -96,7 +97,7 @@ export function BotPage() {
   const brain = agent?.label_snapshot?.agent ?? null
   const subtitle = setUp ? [role, brain].filter(Boolean).join(" · ") : ""
 
-  const tabs: BotTab[] = ["identity", "persona", "notify", "advanced"]
+  const tabs: BotTab[] = ["identity", "persona", "workers", "notify", "advanced"]
   const asked = open?.tab ?? "identity"
   const tab = tabs.includes(asked) ? asked : "identity"
 
@@ -119,6 +120,15 @@ export function BotPage() {
             bot={botId}
             entry={open?.entry ?? null}
             unwritten={entry?.persona_unwritten ?? false}
+          />
+        )
+      case "workers":
+        return (
+          <WorkersPage
+            key={agent.id}
+            agent={agent}
+            bot={botId}
+            disabled={readOnly}
           />
         )
       case "notify":

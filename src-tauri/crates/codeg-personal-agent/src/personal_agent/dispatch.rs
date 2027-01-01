@@ -44,7 +44,9 @@ use crate::db::service::personal_agent_service as svc;
 use crate::db::service::personal_agent_service::{
     CardSettle, DispatchWrite, ItemWrite, LedgerSlot, Ledgered, NewDispatch, NewEvent, NewOp, NewRow,
 };
-use crate::models::personal_agent::{DispatchWorkSnapshot, PersonalAgentChange};
+use crate::models::personal_agent::{
+    DispatchWorkSnapshot, PersonalAgentChange, WorkerCategory, MAX_CATEGORY_WORKERS,
+};
 use crate::models::{
     AgentPick, AgentType, AssistantRunSnapshot, FollowUpIntent, WorkTaskConfig, WorkTaskDraft,
 };
@@ -53,6 +55,9 @@ use crate::models::{
 const EXCERPT_CHARS: usize = 2_000;
 /// Longest title.
 pub const MAX_TITLE_CHARS: usize = 120;
+/// How long a worker may go without any session event before it is treated
+/// as stalled and stopped (production; tests use a short window).
+const WORKER_STALL_MINUTES: i64 = 20;
 /// Longest prompt or follow-up message.
 pub const MAX_PROMPT_CHARS: usize = 20_000;
 /// Longest acceptance criteria (7.5).
@@ -120,6 +125,22 @@ pub struct DispatchRequest {
     /// that work's matter is handed to this one as it is recorded.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub replaces: Option<i32>,
+    /// Worker category id or name (from the assistant's settings).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub category: Option<String>,
+    /// Skills attached to this dispatch only.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub skills: Vec<String>,
+    /// MCP servers attached to this dispatch only.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub mcp_servers: Vec<String>,
+    /// Plugins attached to this dispatch only.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub plugins: Vec<String>,
+    /// Effort for this dispatch: low, high or ultra. Never max without the
+    /// owner's approval.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub effort: Option<String>,
 }
 
 /// A dispatch checked against the projects, ready to record. What runs it
@@ -152,6 +173,12 @@ pub struct ValidDispatch {
     pub pr_fix: Option<super::pr_auto::PrFix>,
     /// The failed work it takes over (B1).
     pub replaces: Option<i32>,
+    /// Worker category chosen, if any.
+    pub category: Option<String>,
+    pub skills: Vec<String>,
+    pub mcp_servers: Vec<String>,
+    pub plugins: Vec<String>,
+    pub effort: Option<String>,
 }
 
 impl ValidDispatch {
@@ -175,6 +202,11 @@ impl ValidDispatch {
             notes: self.notes.clone(),
             resolved: Some(self.sources.clone()),
             replaces: self.replaces,
+            category: self.category.clone(),
+            skills: self.skills.clone(),
+            mcp_servers: self.mcp_servers.clone(),
+            plugins: self.plugins.clone(),
+            effort: self.effort.clone(),
         }
     }
 }
@@ -694,6 +726,10 @@ pub fn work_of(d: &dispatch_entity::Model) -> DispatchWorkSnapshot {
         label_snapshot: None,
         instructions: String::new(),
         dispatcher: None,
+        category: None,
+        skills: Vec::new(),
+        mcp_servers: Vec::new(),
+        plugins: Vec::new(),
     })
 }
 
@@ -783,6 +819,40 @@ impl PersonalAgentEngine {
             .as_deref()
             .map(|s| cut(s, 2_000))
             .filter(|s| !s.is_empty());
+        let effort = match req.effort.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+            None => None,
+            Some(e) if matches!(e.to_ascii_lowercase().as_str(), "low" | "high" | "ultra") => {
+                Some(e.to_ascii_lowercase())
+            }
+            Some(_) => return Err("`effort` must be low, high or ultra".into()),
+        };
+        let category = req
+            .category
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_string);
+        if let Some(c) = category.as_deref() {
+            if self.find_worker_category(c).await?.is_none() {
+                return Err(format!(
+                    "worker category `{c}` is not in this assistant's settings; add it in the assistant profile first"
+                ));
+            }
+        }
+        let clean = |items: Vec<String>| -> Vec<String> {
+            let mut out: Vec<String> = Vec::new();
+            for item in items {
+                let item = item.trim();
+                if item.is_empty() || out.iter().any(|x| x.eq_ignore_ascii_case(item)) {
+                    continue;
+                }
+                out.push(item.to_string());
+                if out.len() >= 40 {
+                    break;
+                }
+            }
+            out
+        };
         Ok(ValidDispatch {
             mode: req.mode,
             folder_id,
@@ -806,7 +876,68 @@ impl PersonalAgentEngine {
             lineage: svc::Lineage::default(),
             pr_fix: None,
             replaces: req.replaces,
+            category,
+            skills: clean(req.skills.clone()),
+            mcp_servers: clean(req.mcp_servers.clone()),
+            plugins: clean(req.plugins.clone()),
+            effort,
         })
+    }
+
+    /// A worker category from this assistant's settings, by id or name.
+    async fn find_worker_category(&self, requested: &str) -> Result<Option<WorkerCategory>, String> {
+        let Some(row) = self.agent_row().await else {
+            return Ok(None);
+        };
+        let settings = settings_of(&row);
+        Ok(settings.worker_categories.into_iter().find(|c| {
+            c.id.eq_ignore_ascii_case(requested) || c.name.eq_ignore_ascii_case(requested)
+        }))
+    }
+
+    fn attach_category(
+        mut instructions: String,
+        category: Option<&WorkerCategory>,
+        skills: &[String],
+        mcp_servers: &[String],
+        plugins: &[String],
+    ) -> (String, Vec<String>, Vec<String>, Vec<String>) {
+        let mut all_skills = Vec::new();
+        let mut all_mcp = Vec::new();
+        let mut all_plugins = Vec::new();
+        if let Some(c) = category {
+            let block = format!("## Worker category: {}", c.name);
+            let body = c.instructions.trim();
+            if !instructions.trim().is_empty() {
+                instructions.push_str("\n\n");
+            }
+            instructions.push_str(&block);
+            if !body.is_empty() {
+                instructions.push('\n');
+                instructions.push_str(body);
+            }
+            all_skills.extend(c.skills.iter().cloned());
+            all_mcp.extend(c.mcp_servers.iter().cloned());
+            all_plugins.extend(c.plugins.iter().cloned());
+        }
+        all_skills.extend(skills.iter().cloned());
+        all_mcp.extend(mcp_servers.iter().cloned());
+        all_plugins.extend(plugins.iter().cloned());
+        let dedup = |items: Vec<String>| -> Vec<String> {
+            let mut out: Vec<String> = Vec::new();
+            for i in items {
+                if !out.iter().any(|x| x.eq_ignore_ascii_case(&i)) {
+                    out.push(i);
+                }
+            }
+            out
+        };
+        (
+            instructions,
+            dedup(all_skills),
+            dedup(all_mcp),
+            dedup(all_plugins),
+        )
     }
 
     /// What runs this assistant's work, as it is now: its work agent and
@@ -815,16 +946,64 @@ impl PersonalAgentEngine {
     /// known, not installed, turned off — is said so, for the owner to pick
     /// another in its settings.
     pub(super) async fn work_snapshot(&self) -> Result<DispatchWorkSnapshot, String> {
-        let row = self.agent_row().await.ok_or("not set up")?;
-        let work = usable_work(&self.db, &row).await.ok_or(NO_WORK_AGENT)?;
+        self.work_snapshot_with(None, &[], &[], &[], None).await
+    }
+
+    /// The work snapshot with this dispatch's frozen category, attachments
+    /// and effort. A category with a dedicated worker bot runs on that
+    /// worker's work agent and instructions, reusing it across tasks.
+    pub(super) async fn work_snapshot_with(
+        &self,
+        category: Option<&WorkerCategory>,
+        skills: &[String],
+        mcp_servers: &[String],
+        plugins: &[String],
+        effort: Option<&str>,
+    ) -> Result<DispatchWorkSnapshot, String> {
+        let caller = self.agent_row().await.ok_or("not set up")?;
+        let mut source = caller.clone();
+        if let Some(uid) = category.and_then(|c| c.bot_uid.as_deref()) {
+            if let Ok(bots) = svc::list_bots(&self.db.conn).await {
+                if let Some(worker) = bots
+                    .into_iter()
+                    .find(|b| b.uid.as_deref() == Some(uid) && b.kind == crate::db::entities::personal_agent::BotKind::Worker)
+                {
+                    if usable_work(&self.db, &worker).await.is_some() {
+                        source = worker;
+                    }
+                }
+            }
+        }
+        let work = usable_work(&self.db, &source).await.ok_or(NO_WORK_AGENT)?;
+        let (instructions, all_skills, all_mcp, all_plugins) = Self::attach_category(
+            source.work_instructions.clone().unwrap_or_default(),
+            category,
+            skills,
+            mcp_servers,
+            plugins,
+        );
+        let mut agent_options = work.agent_options;
+        if let Some(effort) = effort.or(category.and_then(|c| c.effort.as_deref())) {
+            let level = match effort { "low" => "low", _ => "high" };
+            agent_options
+                .config_values
+                .insert("effort".to_string(), effort.to_string());
+            agent_options
+                .config_values
+                .insert("thought_level".to_string(), level.to_string());
+        }
         Ok(DispatchWorkSnapshot {
-            name: super::messages::display_name(&row),
-            bot_uid: row.uid.clone(),
+            name: super::messages::display_name(&source),
+            bot_uid: source.uid.clone(),
             agent_type: work.agent_type,
-            agent_options: work.agent_options,
+            agent_options,
             label_snapshot: Some(work.label_snapshot),
-            instructions: row.work_instructions.clone().unwrap_or_default(),
+            instructions,
             dispatcher: Some(self.dispatcher_brief().await),
+            category: category.map(|c| c.id.clone()),
+            skills: all_skills,
+            mcp_servers: all_mcp,
+            plugins: all_plugins,
         })
     }
 
@@ -853,6 +1032,11 @@ impl PersonalAgentEngine {
             lineage,
             pr_fix,
             replaces,
+            category,
+            skills,
+            mcp_servers,
+            plugins,
+            effort,
         } = v;
         // Everything but codeg's own check hands over what it was made from.
         if !is_check && sources.is_empty() {
@@ -895,8 +1079,50 @@ impl PersonalAgentEngine {
             None => None,
         };
         let handover = handover.as_ref();
+        // A category runs at most its own cap of workers at once (never more
+        // than five), reusing its dedicated worker where one is set.
+        let resolved_category = match category.as_deref() {
+            Some(c) => Some(
+                self.find_worker_category(c)
+                    .await?
+                    .ok_or_else(|| {
+                        format!("worker category `{c}` is not in this assistant's settings")
+                    })?,
+            ),
+            None => None,
+        };
+        if let Some(cat) = resolved_category.as_ref() {
+            let cap = cat.max_workers.clamp(1, MAX_CATEGORY_WORKERS) as usize;
+            let live = svc::list_dispatches(
+                &self.db.conn,
+                self.bot().await,
+                LIVE_STATES,
+                None,
+                500,
+            )
+            .await
+            .unwrap_or_default();
+            let busy = live
+                .iter()
+                .filter(|d| work_of(d).category.as_deref() == Some(cat.id.as_str()))
+                .count();
+            if busy >= cap {
+                return Err(format!(
+                    "worker category `{}` is full ({busy}/{cap}); wait for one to finish or pick another category",
+                    cat.name
+                ));
+            }
+        }
         // What runs it: this assistant's own, as it is the moment it goes out.
-        let snapshot = self.work_snapshot().await?;
+        let snapshot = self
+            .work_snapshot_with(
+                resolved_category.as_ref(),
+                &skills,
+                &mcp_servers,
+                &plugins,
+                effort.as_deref(),
+            )
+            .await?;
         let origin_batch_id = match &auth {
             DispatchAuth::Ledgered { batch_id, .. } => Some(*batch_id),
             DispatchAuth::Card { .. } | DispatchAuth::Routine { .. } | DispatchAuth::Op { .. } => {
@@ -2584,6 +2810,69 @@ impl PersonalAgentEngine {
         }
     }
 
+    /// How long a running worker may go without a session event before the
+    /// reconcile tick treats it as stalled, stops it and wakes the assistant.
+    #[cfg(test)]
+    fn worker_stall_after() -> chrono::Duration {
+        chrono::Duration::seconds(1)
+    }
+
+    #[cfg(not(test))]
+    fn worker_stall_after() -> chrono::Duration {
+        chrono::Duration::minutes(WORKER_STALL_MINUTES)
+    }
+
+    /// Stop a worker that has stopped making progress and fail its dispatch
+    /// with a clear error, so the assistant is woken to follow it up.
+    async fn fail_stalled_worker(self: &std::sync::Arc<Self>, id: i32, conn_id: &str) {
+        let _ = self.manager.cancel(&self.db.conn, conn_id).await;
+        let registered = self.state.lock().await.dispatch_conns.remove(conn_id);
+        let round = match registered {
+            Some(c) => RoundOf::Open { op: c.round_op },
+            None => RoundOf::Untracked,
+        };
+        let Some(round_op) = self.round_op_of(id, conn_id, round).await else {
+            return;
+        };
+        self.end_agents_on(id, conn_id).await;
+        let error = format!(
+            "Worker stalled: no progress for {} minutes; codeg stopped it.",
+            WORKER_STALL_MINUTES
+        );
+        if let Ok(Some(updated)) = svc::update_dispatch(
+            &self.db.conn,
+            id,
+            Some(&[DispatchState::Running]),
+            DispatchWrite {
+                state: Some(DispatchState::Failed),
+                error: Some(Some(error.clone())),
+                bump_turns: true,
+                expect_connection: Some(conn_id.to_string()),
+                expect_round_op_is: Some(round_op.clone()),
+                ..Default::default()
+            },
+        )
+        .await
+        {
+            self.record_progress(&updated, None, Some(error), "stall").await;
+        }
+        let _ = svc::update_dispatch(
+            &self.db.conn,
+            id,
+            None,
+            DispatchWrite {
+                connection_id: Some(None),
+                expect_connection: Some(conn_id.to_string()),
+                ..Default::default()
+            },
+        )
+        .await;
+        if let Some(op_id) = round_op {
+            self.settle_ended_round(&op_id).await;
+        }
+        self.kick_queue();
+    }
+
     /// A dispatched conversation's connection went away mid-turn. Only the
     /// round on this connection is settled: one the dispatch went on to
     /// since (stopped and followed up on another connection) is left be. It
@@ -3516,7 +3805,7 @@ impl PersonalAgentEngine {
                     let Some((slot, mut held)) = super::guide::try_hold_slot(&conn_id).await else {
                         continue;
                     };
-                    let (in_flight, waiting, seq, abnormal) = {
+                    let (in_flight, waiting, seq, abnormal, last_event_at) = {
                         let s = state.read().await;
                         (
                             s.turn_in_flight,
@@ -3525,8 +3814,22 @@ impl PersonalAgentEngine {
                                 || s.pending_plan_approval.is_some(),
                             s.event_seq,
                             s.last_turn_ended_abnormally,
+                            s.last_event_at,
                         )
                     };
+                    // A worker that stopped producing any session event for
+                    // too long is stalled (a hung tool, a dead provider
+                    // stream). Stop it and fail the dispatch so the
+                    // assistant is woken without polling it.
+                    if d.state == DispatchState::Running
+                        && !waiting
+                        && !held.has_pending()
+                        && Utc::now() - last_event_at > Self::worker_stall_after()
+                    {
+                        super::guide::release_slot(&conn_id, &slot, &held).await;
+                        self.fail_stalled_worker(d.id, &conn_id).await;
+                        continue;
+                    }
                     let round = self
                         .state
                         .lock()

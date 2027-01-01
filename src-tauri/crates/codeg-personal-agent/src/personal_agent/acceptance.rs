@@ -813,6 +813,10 @@ impl PersonalAgentEngine {
             label_snapshot: Some(work.label_snapshot),
             instructions: owner.work_instructions.clone().unwrap_or_default(),
             dispatcher: None,
+            category: None,
+            skills: Vec::new(),
+            mcp_servers: Vec::new(),
+            plugins: Vec::new(),
         })
     }
 

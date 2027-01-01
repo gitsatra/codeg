@@ -2046,6 +2046,24 @@ export interface PersonalAgentSettings {
    *  dialog sends its `locale` beside the settings), for the template files
    *  of a working directory made anew. */
   locale?: AppLocale | null
+  /** Reusable worker categories: instructions, skills, MCP servers,
+   *  plugins, per-category cap (max 5) and effort. */
+  worker_categories?: WorkerCategory[]
+}
+
+/** A reusable worker category (matches Rust `WorkerCategory`). */
+export interface WorkerCategory {
+  id: string
+  name: string
+  instructions: string
+  skills: string[]
+  mcp_servers: string[]
+  plugins: string[]
+  /** 1–5; enforced by the backend too. */
+  max_workers: number
+  effort?: "low" | "high" | "ultra" | null
+  /** Dedicated worker bot reused by this category. */
+  bot_uid?: string | null
 }
 
 /** The things codeg draws an assistant as (10.6): the ring — the
@@ -2332,6 +2350,11 @@ export interface DispatchWorkSnapshot {
   agent_options: AgentDelegationDefaults
   label_snapshot: AssistantLabelSnapshot | null
   instructions: string
+  /** Frozen category id and per-dispatch attachments. */
+  category?: string | null
+  skills?: string[]
+  mcp_servers?: string[]
+  plugins?: string[]
 }
 
 /** An assistant as a line or a card names it. */

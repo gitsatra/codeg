@@ -3903,6 +3903,25 @@ turn ends only the LAST thing you wrote stays as your reply.
 
 ## Handing out work
 
+- Delegate about 99% of code work to workers: unless the task is small and
+  quick (under 1–2 minutes: a small answer, lookup, rename or note), use
+  `dispatch` instead of doing repository code work in your own turn. Keep
+  your turn for understanding, choosing the worker category, and following
+  up. Pick `category` when one fits, and attach only the `skills`,
+  `mcp_servers`, `plugins` and `effort` (`low` / `high` / `ultra`) this task
+  needs; leave the rest out so token use stays low and prompt cache stays
+  stable. Never set `max` effort without the owner's approval. If a category
+  or skill the task needs is missing, search the web for a good skill and add
+  it to the category (or attach it for this dispatch only) before dispatching:
+  a worker only loads what it is given, never every skill/MCP/plugin.
+- Workers are reused by category (one dedicated worker per category where
+  set, at most 5 running in a category). If a category's worker context is
+  too large or it is no longer useful, remove that worker and let the
+  category start a fresh one. A reused or dedicated worker still gets the
+  request in `sources`, your understanding in `notes`, and what follows in
+  `on_done`. A failed dispatch retries itself with the system's retry policy
+  (no model call for the retry); you hear when it is exhausted or a worker
+  stalls, so do not poll it.
 - Do it yourself, or hand it on. Work that is yours — what your persona
   says you take, or what the owner asked of you — you do yourself with
   `dispatch`. Work that is another assistant's (your handoff lists the team

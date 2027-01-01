@@ -13,7 +13,7 @@ use crate::db::entities::personal_agent_segment::SegmentReason;
 use crate::db::entities::personal_agent_timeline::{OwnerStatus, TimelineKind};
 use crate::db::service::personal_agent_service as svc;
 use crate::db::service::personal_agent_service::{DispatchWrite, NewDispatch, NewRow};
-use crate::models::personal_agent::{PersonalAgentDraft, PersonalAgentSettings};
+use crate::models::personal_agent::{PersonalAgentDraft, PersonalAgentSettings, WorkerCategory};
 use crate::models::{AgentPick, AgentType, AssistantAgentConfig, AssistantLabelSnapshot};
 
 use crate::acp::types::AcpEvent;
@@ -27966,6 +27966,10 @@ fn a_task_dispatch_freezes_what_its_work_runs_on() {
         label_snapshot: None,
         instructions: String::new(),
         dispatcher: None,
+        category: None,
+        skills: Vec::new(),
+        mcp_servers: Vec::new(),
+        plugins: Vec::new(),
     };
     let config = super::dispatch::task_dispatch_config(
         &work,
@@ -28225,4 +28229,112 @@ async fn transient_connection_failures_are_retried_by_codeg_and_wake_the_assista
     assert!(no_prompt(&mut rx2));
     let card2 = svc::latest_result_row(&engine.db.conn, other).await.unwrap().unwrap();
     assert!(data_of(&card2)["auto_retry"].is_null());
+}
+
+/// A worker whose session stops producing any event is stopped by the
+/// reconcile tick and its dispatch fails with a clear error, waking the
+/// assistant without any polling or extra model calls.
+#[tokio::test]
+async fn a_stalled_worker_is_stopped_and_reported_to_the_assistant() {
+    let (engine, tmp) = configured().await;
+    let (id, _rx, st, _) =
+        live_session_dispatch(&engine, &tmp, "x-stall", DispatchState::Running).await;
+    {
+        let mut s = st.write().await;
+        s.turn_in_flight = true;
+        s.last_event_at = chrono::Utc::now() - chrono::Duration::seconds(5);
+    }
+    engine.reconcile_dispatches().await;
+    let d = dispatch_state(&engine, id).await;
+    assert_eq!(d.state, DispatchState::Failed);
+    let error = d.error.unwrap_or_default();
+    assert!(error.contains("stalled"), "{error}");
+    let card = svc::latest_result_row(&engine.db.conn, id).await.unwrap().unwrap();
+    let data: serde_json::Value =
+        serde_json::from_str(card.data.as_deref().unwrap_or("{}")).unwrap();
+    assert_eq!(data["cause"], "stall");
+    assert_eq!(data["state"], "failed");
+    assert!(data["note"].as_str().unwrap_or_default().contains("stalled"));
+    // A finished round is not stalled again on later ticks.
+    engine.reconcile_dispatches().await;
+    assert_eq!(dispatch_state(&engine, id).await.state, DispatchState::Failed);
+}
+
+/// Worker categories are frozen into each dispatch's snapshot with only the
+/// selected attachments, and the dispatch arguments are checked.
+#[tokio::test]
+async fn worker_category_attachments_are_frozen_and_validated() {
+    let (engine, _tmp) = configured().await;
+    let settings = PersonalAgentSettings {
+        worker_categories: vec![WorkerCategory {
+            id: "backend".into(),
+            name: "Backend".into(),
+            instructions: "Work in Rust and keep tests green.".into(),
+            skills: vec!["scope-guard".into()],
+            mcp_servers: vec!["browser".into()],
+            plugins: vec!["lint".into()],
+            max_workers: 5,
+            effort: Some("high".into()),
+            bot_uid: None,
+        }],
+        ..Default::default()
+    };
+    engine
+        .save(PersonalAgentDraft { settings: Some(settings), ..Default::default() })
+        .await
+        .unwrap();
+    let cat = super::engine::settings_of(&engine.agent_row().await.unwrap())
+        .worker_categories
+        .remove(0);
+    let snap = engine
+        .work_snapshot_with(
+            Some(&cat),
+            &["test".into()],
+            &[],
+            &["fmt".into()],
+            Some("low"),
+        )
+        .await
+        .unwrap();
+    assert_eq!(snap.category.as_deref(), Some("backend"));
+    assert_eq!(snap.skills, vec!["scope-guard", "test"]);
+    assert_eq!(snap.mcp_servers, vec!["browser"]);
+    assert_eq!(snap.plugins, vec!["lint", "fmt"]);
+    assert_eq!(snap.agent_options.config_values.get("thought_level").map(String::as_str), Some("low"));
+    let brief = snap.brief_text();
+    assert!(brief.contains("## Worker category: Backend"));
+    assert!(brief.contains("Work in Rust"));
+    assert!(brief.contains("Skills: scope-guard, test"));
+    assert!(brief.contains("MCP servers: browser"));
+    assert!(brief.contains("Plugins: lint, fmt"));
+
+    // Unknown category and bad effort are refused before recording.
+    let unknown = engine
+        .validate_dispatch(&DispatchRequest {
+            category: Some("missing".into()),
+            ..request(DispatchMode::Chat, None)
+        })
+        .await
+        .unwrap_err();
+    assert!(unknown.contains("missing"));
+    let bad_effort = engine
+        .validate_dispatch(&DispatchRequest {
+            effort: Some("max".into()),
+            ..request(DispatchMode::Chat, None)
+        })
+        .await
+        .unwrap_err();
+    assert!(bad_effort.contains("low, high or ultra"));
+    let ok = engine
+        .validate_dispatch(&DispatchRequest {
+            category: Some("Backend".into()),
+            skills: vec!["test".into()],
+            effort: Some("ultra".into()),
+            ..request(DispatchMode::Chat, None)
+        })
+        .await
+        .unwrap();
+    assert_eq!(ok.category.as_deref(), Some("Backend"));
+    assert_eq!(ok.effort.as_deref(), Some("ultra"));
+    assert_eq!(ok.skills, vec!["test"]);
 }

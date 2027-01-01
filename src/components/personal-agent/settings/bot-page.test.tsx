@@ -197,6 +197,7 @@ describe("an assistant's own page", () => {
     expect(tabNames()).toEqual([
       "Identity & brain",
       "Persona & memory",
+      "Workers",
       "Notifications",
       "Advanced",
     ])
@@ -244,6 +245,7 @@ describe("an assistant's own page", () => {
     expect(tabNames()).toEqual([
       "Identity & brain",
       "Persona & memory",
+      "Workers",
       "Notifications",
       "Advanced",
     ])

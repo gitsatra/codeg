@@ -103,7 +103,7 @@ export type SettingsPage =
 /** The tabs of an assistant's own page (13.1): who it is, the agent it
  *  thinks on and the one its work runs on, its persona and memory, its
  *  notifications, the advanced. */
-export type BotTab = "identity" | "persona" | "notify" | "advanced"
+export type BotTab = "identity" | "persona" | "workers" | "notify" | "advanced"
 
 /** The settings view, while it is open: on which page. */
 export interface SettingsOpen {
