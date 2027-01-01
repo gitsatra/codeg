@@ -28088,3 +28088,141 @@ async fn dispatch_list_and_read_show_only_this_assistants_workers() {
     assert!(!missing.ok);
     assert!(missing.text.contains("`dispatch_id` is required"), "{}", missing.text);
 }
+
+#[tokio::test]
+async fn transient_connection_failures_are_retried_by_codeg_and_wake_the_assistant() {
+    let (engine, tmp) = configured().await;
+    let (id, mut rx, st, _conv) =
+        live_session_dispatch(&engine, &tmp, "c-net", DispatchState::Failed).await;
+    svc::update_dispatch(
+        &engine.db.conn,
+        id,
+        None,
+        DispatchWrite {
+            state: Some(DispatchState::Failed),
+            error: Some(Some("Request timed out: Connect Timeout Error".into())),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    let d = dispatch_state(&engine, id).await;
+    engine
+        .record_progress(&d, None, Some("Request timed out".into()), "lost")
+        .await;
+    let card = svc::latest_result_row(&engine.db.conn, id).await.unwrap().unwrap();
+    assert_eq!(
+        data_of(&card)["auto_retry"],
+        json!({ "state": "pending", "attempt": 1, "max": 3 })
+    );
+    let events = svc::pending_events(&engine.db.conn, engine.bot().await)
+        .await
+        .unwrap();
+    assert!(
+        events.iter().any(|e| e.wake),
+        "the assistant is woken about the failure"
+    );
+    engine.ask_tick().await;
+    let (sent, ..) = take_followup(&mut rx);
+    assert!(sent.contains("connection dropped or timed out"), "{sent}");
+    let card = svc::latest_result_row(&engine.db.conn, id).await.unwrap().unwrap();
+    assert_eq!(
+        data_of(&card)["auto_retry"],
+        json!({ "state": "retried", "attempt": 1, "max": 3 })
+    );
+    st.write().await.turn_in_flight = false;
+
+    // The retry's own connection drops too: attempts 2 and 3 go out, then
+    // codeg stops and leaves it to the assistant and the owner.
+    for (attempt, error) in [
+        (2u64, "connection reset by peer"),
+        (3u64, "fetch failed"),
+    ] {
+        svc::update_dispatch(
+            &engine.db.conn,
+            id,
+            Some(&[DispatchState::Running, DispatchState::WaitingInput]),
+            DispatchWrite {
+                state: Some(DispatchState::Failed),
+                error: Some(Some(error.into())),
+                bump_turns: true,
+                ..Default::default()
+            },
+        )
+        .await
+        .unwrap();
+        let d = dispatch_state(&engine, id).await;
+        engine
+            .record_progress(&d, None, Some(error.into()), "lost")
+            .await;
+        let card = svc::latest_result_row(&engine.db.conn, id).await.unwrap().unwrap();
+        assert_eq!(
+            data_of(&card)["auto_retry"],
+            json!({ "state": "pending", "attempt": attempt, "max": 3 })
+        );
+        engine.ask_tick().await;
+        let (sent, ..) = take_followup(&mut rx);
+        assert!(sent.contains("connection dropped or timed out"), "{sent}");
+        let card = svc::latest_result_row(&engine.db.conn, id).await.unwrap().unwrap();
+        assert_eq!(
+            data_of(&card)["auto_retry"],
+            json!({ "state": "retried", "attempt": attempt, "max": 3 })
+        );
+        st.write().await.turn_in_flight = false;
+    }
+    svc::update_dispatch(
+        &engine.db.conn,
+        id,
+        Some(&[DispatchState::Running, DispatchState::WaitingInput]),
+        DispatchWrite {
+            state: Some(DispatchState::Failed),
+            error: Some(Some("connect timed out".into())),
+            bump_turns: true,
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    let d = dispatch_state(&engine, id).await;
+    engine
+        .record_progress(&d, None, Some("connect timed out".into()), "lost")
+        .await;
+    let card = svc::latest_result_row(&engine.db.conn, id).await.unwrap().unwrap();
+    assert_eq!(
+        data_of(&card)["auto_retry"],
+        json!({ "state": "exhausted", "max": 3 })
+    );
+    let events = svc::pending_events(&engine.db.conn, engine.bot().await)
+        .await
+        .unwrap();
+    assert!(
+        events.iter().any(|e| e.wake),
+        "the assistant hears the retries ran out"
+    );
+    engine.ask_tick().await;
+    assert!(no_prompt(&mut rx));
+
+    // A non-transient failure is not retried by codeg.
+    let (other, mut rx2, _st2, _c2) =
+        live_session_dispatch(&engine, &tmp, "c-net2", DispatchState::Failed).await;
+    svc::update_dispatch(
+        &engine.db.conn,
+        other,
+        None,
+        DispatchWrite {
+            state: Some(DispatchState::Failed),
+            error: Some(Some("Quota exhausted.".into())),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    let d2 = dispatch_state(&engine, other).await;
+    engine
+        .record_progress(&d2, None, Some("Quota exhausted.".into()), "turn")
+        .await;
+    engine.ask_tick().await;
+    assert!(no_prompt(&mut rx2));
+    let card2 = svc::latest_result_row(&engine.db.conn, other).await.unwrap().unwrap();
+    assert!(data_of(&card2)["auto_retry"].is_null());
+}

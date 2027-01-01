@@ -2885,6 +2885,40 @@ impl PersonalAgentEngine {
                 summary.push_str(&sentence);
                 wake = wakes;
             }
+        } else if d.state == DispatchState::Failed {
+            // A timeout or lost connection is codeg's to retry: wait for the
+            // network to come back and try again, and always wake the
+            // assistant so it knows its worker stumbled even while codeg is
+            // handling the retry.
+            let failure = d
+                .error
+                .clone()
+                .or_else(|| note.clone())
+                .unwrap_or_default();
+            if super::retry::is_transient_failure(&failure)
+                && !super::pr_auto::pushed_or_pushing(d)
+            {
+                let plan = self.transient_retry_plan(d).await;
+                retry = plan.card();
+                match plan {
+                    super::retry::RetryPlan::Auto { attempt, max } => {
+                        summary.push_str(&format!(
+                            " This looks like a connection problem: codeg retries it by \
+                             itself after a pause (attempt {attempt} of {max}), and wakes you \
+                             so you know."
+                        ));
+                        wake = true;
+                    }
+                    super::retry::RetryPlan::Exhausted { max } => {
+                        summary.push_str(&format!(
+                            " This looks like a connection problem and codeg has already \
+                             retried it {max} times: it needs you or the owner now."
+                        ));
+                        wake = true;
+                    }
+                    _ => {}
+                }
+            }
         }
         // A plan sent back with feedback the answer could not carry: the
         // feedback goes as its next message, nothing to interpret.

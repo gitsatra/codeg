@@ -732,6 +732,7 @@ impl PersonalAgentEngine {
         self.sweep_asks().await;
         self.forward_stale_asks().await;
         self.send_plan_feedback().await;
+        self.retry_transient().await;
         self.retry_interrupted().await;
     }
 

@@ -24,6 +24,79 @@ use crate::models::personal_agent_prefs::AskFirst;
 pub const RETRY_MESSAGE: &str = "codeg restarted while you were working on this, and your turn \
 was cut off. Pick it up where you left off and finish it.";
 
+/// What the executor is told when codeg retries work that a connection
+/// timeout or network failure cut short.
+pub const TRANSIENT_RETRY_MESSAGE: &str = "The connection dropped or timed out while you were \
+working on this. Codeg is retrying this work now; pick it up where you left off and finish it.";
+
+/// Whether a failure reads like a connection or network problem that can clear
+/// on its own (a dropped VPN, a sleeping machine, a timed-out provider call).
+/// Codeg retries these by itself instead of leaving the work failed until the
+/// owner or the assistant notices.
+pub(super) fn is_transient_failure(error: &str) -> bool {
+    let lower = error.to_ascii_lowercase();
+    const TRANSIENT: &[&str] = &[
+        "timeout",
+        "timed out",
+        "etimedout",
+        "econnreset",
+        "econnrefused",
+        "econnaborted",
+        "enotfound",
+        "eai_again",
+        "network",
+        "socket",
+        "connection was lost",
+        "connection lost",
+        "connection closed",
+        "connection reset",
+        "connection error",
+        "connect timeout",
+        "failed to connect",
+        "unable to connect",
+        "no route to host",
+        "offline",
+        "disconnected",
+        "unreachable",
+        "dns",
+        "temporarily unavailable",
+        "service unavailable",
+        "bad gateway",
+        "gateway timeout",
+        "fetch failed",
+        "tls handshake",
+        "stream error",
+        "broken pipe",
+        "ended abnormally",
+    ];
+    TRANSIENT.iter().any(|needle| lower.contains(needle))
+}
+
+/// How long codeg waits before retrying a transient failure: quick at first,
+/// then longer so a machine that is still offline is not hammered.
+#[cfg_attr(test, allow(dead_code))]
+fn transient_retry_delay_secs(attempt: u32) -> i64 {
+    match attempt {
+        0 | 1 => 30,
+        2 => 120,
+        _ => 300,
+    }
+}
+
+/// Whether a transient retry is due yet. Tests run it at once; production
+/// waits out [`transient_retry_delay_secs`] after the failure was recorded.
+fn transient_retry_due(now: chrono::DateTime<chrono::Utc>, failed_at: chrono::DateTime<chrono::Utc>, attempt: u32) -> bool {
+    #[cfg(test)]
+    {
+        let _ = (now, failed_at, attempt);
+        true
+    }
+    #[cfg(not(test))]
+    {
+        now >= failed_at + chrono::Duration::seconds(transient_retry_delay_secs(attempt))
+    }
+}
+
 /// What codeg does about a dispatch a restart interrupted.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RetryPlan {
@@ -76,6 +149,16 @@ fn op_prefix(dispatch_id: i32) -> String {
     format!("pa-retry-{dispatch_id}-")
 }
 
+/// The operation a transient retry is run under: one per attempt, so a
+/// retry that already went out is never sent twice.
+fn transient_op_prefix(dispatch_id: i32) -> String {
+    format!("pa-transient-{dispatch_id}-")
+}
+
+fn transient_op_id(dispatch_id: i32, attempt: u32) -> String {
+    format!("{}{attempt}", transient_op_prefix(dispatch_id))
+}
+
 impl PersonalAgentEngine {
     /// The round a restart cut off: a session's turn, a task's run.
     async fn interrupted_round(&self, d: &dispatch_entity::Model) -> i32 {
@@ -114,6 +197,132 @@ impl PersonalAgentEngine {
         RetryPlan::Auto {
             attempt: done + 1,
             max,
+        }
+    }
+
+    /// How codeg goes on from a transient failure (a timeout or a lost
+    /// connection). Unlike a restart interruption, these are always retried
+    /// by codeg up to at least three attempts; the owner's `retry_rounds`
+    /// can allow more, and 0 still turns automatic retries off.
+    pub(super) async fn transient_retry_plan(&self, d: &dispatch_entity::Model) -> RetryPlan {
+        let prefs = self.prefs().await;
+        if prefs.retry_rounds == 0 {
+            return RetryPlan::Off;
+        }
+        let max = prefs.retry_rounds.max(3);
+        let done = svc::count_ops_with_prefix(&self.db.conn, &transient_op_prefix(d.id))
+            .await
+            .unwrap_or(0) as u32;
+        if done >= max {
+            return RetryPlan::Exhausted { max };
+        }
+        let attempt = done + 1;
+        let op_id = transient_op_id(d.id, attempt);
+        if svc::get_op(&self.db.conn, &op_id).await.ok().flatten().is_some() {
+            return RetryPlan::Done;
+        }
+        RetryPlan::Auto { attempt, max }
+    }
+
+    /// Retry this assistant's recent transient failures once their pause has
+    /// passed, with the operation id the plan names so one round is tried
+    /// once. The failure itself already woke the assistant.
+    pub(super) async fn retry_transient(self: &Arc<Self>) {
+        let failed = svc::list_dispatches(
+            &self.db.conn,
+            self.bot().await,
+            &[DispatchState::Failed],
+            None,
+            50,
+        )
+        .await
+        .unwrap_or_default();
+        let recent = chrono::Utc::now() - chrono::Duration::days(7);
+        for d in failed.into_iter().filter(|d| d.updated_at > recent) {
+            if super::dispatch::superseded(&self.db, &d).await {
+                continue;
+            }
+            let error = d.error.clone().unwrap_or_default();
+            if !is_transient_failure(&error) {
+                continue;
+            }
+            let Ok(Some(card)) = svc::latest_result_row(&self.db.conn, d.id).await else {
+                continue;
+            };
+            let auto = card
+                .data
+                .as_deref()
+                .and_then(|raw| serde_json::from_str::<serde_json::Value>(raw).ok())
+                .and_then(|v| v.get("auto_retry").cloned())
+                .unwrap_or(serde_json::Value::Null);
+            if auto["state"].as_str() != Some("pending") {
+                continue;
+            }
+            let attempt = auto["attempt"].as_u64().unwrap_or(1) as u32;
+            let max = auto["max"].as_u64().unwrap_or(3) as u32;
+            if attempt > max
+                || !transient_retry_due(chrono::Utc::now(), d.updated_at, attempt)
+            {
+                continue;
+            }
+            let op_id = transient_op_id(d.id, attempt);
+            if svc::get_op(&self.db.conn, &op_id).await.ok().flatten().is_some() {
+                self.note_retry(
+                    d.id,
+                    json!({ "state": "retried", "attempt": attempt, "max": max }),
+                )
+                .await;
+                continue;
+            }
+            let sent: Result<(), String> = match d.mode {
+                DispatchMode::Task => match d.work_task_id {
+                    Some(tid) => match crate::db::service::work_task_service::get_model(
+                        &self.db.conn,
+                        tid,
+                    )
+                    .await
+                    {
+                        Ok(task) => super::activity_acts::retry_task(
+                            &self.db,
+                            tid,
+                            crate::db::service::work_task_service::ClaimSeen {
+                                updated_at: task.updated_at,
+                                dispatch_id: Some(d.id),
+                            },
+                            None,
+                            Some(op_id.clone()),
+                        )
+                        .await
+                        .map_err(|e| e.to_string()),
+                        Err(e) => Err(e.to_string()),
+                    },
+                    None => Err("the work names no board task".into()),
+                },
+                _ => {
+                    if self.resumable(&d).await {
+                        self.followup_call(
+                            d.id,
+                            TRANSIENT_RETRY_MESSAGE.to_string(),
+                            None,
+                            FollowupAuth::Op { op_id },
+                        )
+                        .await
+                        .map(|_| ())
+                    } else {
+                        self.dispatch_again(&d, super::dispatch::DispatchAuth::Op { op_id })
+                            .await
+                            .map(|_| ())
+                    }
+                }
+            };
+            let note = match &sent {
+                Ok(()) => json!({ "state": "retried", "attempt": attempt, "max": max }),
+                Err(e) => {
+                    tracing::info!(target: "codeg_lib::personal_agent::retry", "[personal_agent] dispatch d{} was not retried after a connection failure: {e}", d.id);
+                    json!({ "state": "failed", "attempt": attempt, "max": max, "error": e })
+                }
+            };
+            self.note_retry(d.id, note).await;
         }
     }
 
