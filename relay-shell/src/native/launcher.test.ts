@@ -561,6 +561,42 @@ describe("Launcher", () => {
     expect(native.open).toHaveBeenCalledTimes(2)
   })
 
+  it("shows route, address and latency in the row menu and rechecks", async () => {
+    const native = fakeNative(state([host("a")]))
+    vi.mocked(native.status)
+      .mockResolvedValueOnce({
+        online: true,
+        via: "direct",
+        code: null,
+        latencyMs: 18,
+        address: "http://10.0.0.1:3080",
+      })
+      .mockResolvedValueOnce({
+        online: false,
+        via: null,
+        code: "unreachable",
+        latencyMs: null,
+        address: null,
+      })
+    const { launcher, root } = setup(native, "?from=a")
+    await launcher.start()
+    await flush()
+    root.querySelector<HTMLButtonElement>(".host-more")!.click()
+    expect(root.textContent).toContain(t("list.diag.title"))
+    expect(root.textContent).toContain("18 ms")
+    expect(root.textContent).toContain(
+      t("list.diag.address", { address: "http://10.0.0.1:3080" })
+    )
+    button(root, t("list.diag.check")).click()
+    await flush()
+    expect(native.status).toHaveBeenCalledTimes(2)
+    expect(root.textContent).toContain(
+      t("list.diag.reason", {
+        reason: t(errorCopy("unreachable").title, { name: "Mac a" }),
+      })
+    )
+  })
+
   it("removes a computer after confirming", async () => {
     const native = fakeNative(state([host("a"), host("b")]))
     vi.mocked(native.remove).mockImplementationOnce(async () => {

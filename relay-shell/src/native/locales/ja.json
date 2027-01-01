@@ -169,5 +169,13 @@
   "error.srnHostNotFound.title": "{name} は SpaceRing アカウントにありません",
   "error.srnHostNotFound.body": "SpaceRing からサインアウトした可能性があります。一覧を更新するか、コンピューターの SCode のリレー設定でもう一度サインインしてください。",
   "opening.connecting": "{name} に接続中…",
-  "opening.downloading": "画面をダウンロード中…"
+  "opening.downloading": "画面をダウンロード中…",
+  "list.diag.title": "Connection",
+  "list.diag.check": "Check again",
+  "list.diag.viaDirect": "Direct",
+  "list.diag.viaRelay": "Relay",
+  "list.diag.latency": "{ms} ms",
+  "list.diag.address": "Address: {address}",
+  "list.diag.reason": "Reason: {reason}",
+  "list.diag.unknown": "Not checked"
 }

@@ -197,6 +197,36 @@ body {
   cursor: pointer;
 }
 
+.host-diag {
+  display: grid;
+  gap: 4px;
+  padding: 0 14px 10px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+.host-diag-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.host-diag-title {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.host-diag-head .btn {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+
+.host-diag-line {
+  overflow-wrap: anywhere;
+}
+
 .host-menu {
   display: flex;
   gap: 8px;

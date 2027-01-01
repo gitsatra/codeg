@@ -20,6 +20,7 @@ use codeg_mobile_core::hosts::{
     DirectRoute, HostRecord, HostStoreError, RouteKind, RoutePlan, RoutePref,
 };
 use codeg_mobile_core::ops::Op;
+use codeg_mobile_core::proxy::Upstream;
 use codeg_mobile_core::pair_link::{self, Scanned};
 use codeg_mobile_core::secrets::{direct_token_key, host_keys, relay_credentials_key, SecretError};
 use serde::Serialize;
@@ -534,6 +535,10 @@ pub struct HostStatus {
     pub via: Option<&'static str>,
     /// Why not, when not (an error code).
     pub code: Option<String>,
+    /// How long the check took (milliseconds), when it answered.
+    pub latency_ms: Option<u64>,
+    /// The direct address that answered (never carries a token).
+    pub address: Option<String>,
 }
 
 /// Checks a computer without opening it, by the route an open would take.
@@ -552,13 +557,22 @@ pub async fn host_status(
             .ok()
             .and_then(|connection| connection.current())
             .is_some();
-    Ok(match routes::reach(&state, &record, false).await {
+    let started = std::time::Instant::now();
+    let reached = routes::reach(&state, &record, false).await;
+    let elapsed_ms = started.elapsed().as_millis() as u64;
+    Ok(match reached {
         Ok(reached) => {
             if reached.kind == RouteKind::Relay && !tunnel_was_open && !state.is_active(&id) {
                 if let Ok(connection) = state.relay_connection(&record) {
                     connection.close();
                 }
             }
+            let address = match &reached.target.upstream {
+                Upstream::Direct { base, .. } => {
+                    Some(base.as_str().trim_end_matches('/').to_string())
+                }
+                _ => None,
+            };
             let id = match reached.kind {
                 RouteKind::Direct => {
                     routes::learn_identity(&state, &id, reached.relay_host_id).await
@@ -572,12 +586,16 @@ pub async fn host_status(
                 online: true,
                 via: Some(reached.kind.as_str()),
                 code: None,
+                latency_ms: Some(elapsed_ms),
+                address,
             }
         }
         Err(err) => HostStatus {
             online: false,
             via: None,
             code: Some(err.code),
+            latency_ms: None,
+            address: None,
         },
     })
 }

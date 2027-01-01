@@ -169,5 +169,13 @@
   "error.srnHostNotFound.title": "{name} não está na sua conta do SpaceRing",
   "error.srnHostNotFound.body": "Ele pode ter saído do SpaceRing. Atualize a lista ou entre de novo nos ajustes de relay do SCode no computador.",
   "opening.connecting": "Conectando a {name}…",
-  "opening.downloading": "Baixando a interface…"
+  "opening.downloading": "Baixando a interface…",
+  "list.diag.title": "Connection",
+  "list.diag.check": "Check again",
+  "list.diag.viaDirect": "Direct",
+  "list.diag.viaRelay": "Relay",
+  "list.diag.latency": "{ms} ms",
+  "list.diag.address": "Address: {address}",
+  "list.diag.reason": "Reason: {reason}",
+  "list.diag.unknown": "Not checked"
 }

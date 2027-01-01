@@ -94,6 +94,10 @@ interface RowState {
   status: "checking" | "online" | "offline" | null
   opening: boolean
   error: CommandError | null
+  via: "direct" | "relay" | null
+  latencyMs: number | null
+  address: string | null
+  code: string | null
 }
 
 interface ErrorCopy {
@@ -618,7 +622,15 @@ export class Launcher {
   private row(id: string): RowState {
     let row = this.rows.get(id)
     if (!row) {
-      row = { status: null, opening: false, error: null }
+      row = {
+        status: null,
+        opening: false,
+        error: null,
+        via: null,
+        latencyMs: null,
+        address: null,
+        code: null,
+      }
       this.rows.set(id, row)
     }
     return row
@@ -651,13 +663,25 @@ export class Launcher {
   private checkStatus(id: string): void {
     const row = this.row(id)
     row.status = "checking"
+    row.via = null
+    row.latencyMs = null
+    row.address = null
+    row.code = null
     void this.native.status(id).then(
       (status) => {
         row.status = status.online ? "online" : "offline"
+        row.via = status.via ?? null
+        row.latencyMs = status.latencyMs ?? null
+        row.address = status.address ?? null
+        row.code = status.code ?? null
         this.redrawList()
       },
       () => {
         row.status = null
+        row.via = null
+        row.latencyMs = null
+        row.address = null
+        row.code = null
         this.redrawList()
       }
     )
@@ -690,6 +714,10 @@ export class Launcher {
       const error = asCommandError(err)
       row.error = error
       row.status = "offline"
+      row.via = null
+      row.latencyMs = null
+      row.address = null
+      row.code = error.code
       this.backToList()
     }
   }
@@ -1356,6 +1384,7 @@ export class Launcher {
       row.append(this.renderRouteMenu(host))
     }
     if (menuOpen && !state.opening) {
+      row.append(this.renderDiagnostics(host))
       row.append(
         h(
           "div",
@@ -1371,6 +1400,63 @@ export class Launcher {
       )
     }
     return row
+  }
+
+  /** How the last check reached the computer: route, address, latency and
+   *  why not when offline. Shown inside the row's menu, with a recheck. */
+  private renderDiagnostics(host: HostView): HTMLElement {
+    const t = this.t
+    const state = this.row(host.id)
+    const status =
+      state.status === null
+        ? t("list.diag.unknown")
+        : t(`list.status.${state.status}`)
+    const parts: string[] = [status]
+    if (state.status === "online") {
+      if (state.via) {
+        parts.push(
+          t(
+            state.via === "direct"
+              ? "list.diag.viaDirect"
+              : "list.diag.viaRelay"
+          )
+        )
+      }
+      if (state.latencyMs !== null) {
+        parts.push(t("list.diag.latency", { ms: String(state.latencyMs) }))
+      }
+    }
+    const lines: HTMLElement[] = [
+      h(
+        "div",
+        { class: "host-diag-head" },
+        h("span", { class: "host-diag-title", text: t("list.diag.title") }),
+        this.button(t("list.diag.check"), "ghost", () =>
+          this.checkStatus(host.id)
+        )
+      ),
+      h("div", { class: "host-diag-line", text: parts.join(" · ") }),
+    ]
+    if (state.address) {
+      lines.push(
+        h("div", {
+          class: "host-diag-line",
+          text: t("list.diag.address", { address: state.address }),
+        })
+      )
+    }
+    if (state.code && state.status !== "online") {
+      const copy = errorCopy(state.code)
+      lines.push(
+        h("div", {
+          class: "host-diag-line",
+          text: t("list.diag.reason", {
+            reason: t(copy.title, { name: host.name }),
+          }),
+        })
+      )
+    }
+    return h("div", { class: "host-diag" }, ...lines)
   }
 
   /** The previous app's computers, under the list until they are added. */

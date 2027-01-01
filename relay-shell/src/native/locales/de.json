@@ -169,5 +169,13 @@
   "error.srnHostNotFound.title": "{name} ist nicht in deinem SpaceRing-Konto",
   "error.srnHostNotFound.body": "Er hat sich vielleicht von SpaceRing abgemeldet. Aktualisiere die Liste oder melde ihn in den Relay-Einstellungen von SCode auf dem Computer erneut an.",
   "opening.connecting": "Verbinde mit {name}…",
-  "opening.downloading": "Oberfläche wird geladen…"
+  "opening.downloading": "Oberfläche wird geladen…",
+  "list.diag.title": "Connection",
+  "list.diag.check": "Check again",
+  "list.diag.viaDirect": "Direct",
+  "list.diag.viaRelay": "Relay",
+  "list.diag.latency": "{ms} ms",
+  "list.diag.address": "Address: {address}",
+  "list.diag.reason": "Reason: {reason}",
+  "list.diag.unknown": "Not checked"
 }

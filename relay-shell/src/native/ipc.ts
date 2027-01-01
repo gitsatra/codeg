@@ -66,6 +66,10 @@ export interface HostStatus {
   /** The route that answered. */
   via?: "direct" | "relay" | null
   code: string | null
+  /** How long the check took, when it answered. */
+  latencyMs?: number | null
+  /** The direct address that answered (never carries a token). */
+  address?: string | null
 }
 
 /** How far the download of a computer's page is (`Native.open`). */

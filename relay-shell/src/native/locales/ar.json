@@ -169,5 +169,13 @@
   "error.srnHostNotFound.title": "{name} ليس في حساب SpaceRing الخاص بك",
   "error.srnHostNotFound.body": "ربما سجّل الخروج من SpaceRing. حدّث القائمة، أو سجّل دخوله مرة أخرى من إعدادات المُرحِّل في SCode على الحاسوب.",
   "opening.connecting": "جارٍ الاتصال بـ {name}…",
-  "opening.downloading": "جارٍ تنزيل الواجهة…"
+  "opening.downloading": "جارٍ تنزيل الواجهة…",
+  "list.diag.title": "Connection",
+  "list.diag.check": "Check again",
+  "list.diag.viaDirect": "Direct",
+  "list.diag.viaRelay": "Relay",
+  "list.diag.latency": "{ms} ms",
+  "list.diag.address": "Address: {address}",
+  "list.diag.reason": "Reason: {reason}",
+  "list.diag.unknown": "Not checked"
 }
