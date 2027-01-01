@@ -597,6 +597,64 @@ describe("Launcher", () => {
     )
   })
 
+  it("keeps a bounded check history and copies diagnostics without secrets", async () => {
+    const native = fakeNative(state([host("a")]))
+    vi.mocked(native.status)
+      .mockResolvedValueOnce({
+        online: true,
+        via: "direct",
+        code: null,
+        latencyMs: 18,
+        address: "http://10.0.0.1:3080",
+      })
+      .mockResolvedValueOnce({
+        online: false,
+        via: null,
+        code: "unreachable",
+        latencyMs: null,
+        address: null,
+      })
+      .mockResolvedValue({
+        online: false,
+        via: null,
+        code: "unreachable",
+        latencyMs: null,
+        address: null,
+      })
+    const writeText = vi.fn(async (_text: string) => {})
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    })
+    const { launcher, root } = setup(native, "?from=a")
+    await launcher.start()
+    await flush()
+    root.querySelector<HTMLButtonElement>(".host-more")!.click()
+    button(root, t("list.diag.check")).click()
+    await flush()
+    button(root, t("list.diag.copy")).click()
+    await flush()
+    expect(writeText).toHaveBeenCalledTimes(1)
+    const first = String(writeText.mock.calls[0][0])
+    expect(first).toContain("SCode connection diagnostics")
+    expect(first).toContain("host: Mac a")
+    expect(first).toContain("via=direct")
+    expect(first).toContain("18ms")
+    expect(first).toContain("code=unreachable")
+    expect(first).not.toContain("token")
+    expect(root.textContent).toContain(t("list.diag.copied"))
+    for (let i = 0; i < 10; i += 1) {
+      button(root, t("list.diag.check")).click()
+      await flush()
+    }
+    button(root, t("list.diag.copy")).click()
+    await flush()
+    expect(writeText).toHaveBeenCalledTimes(2)
+    const report = String(writeText.mock.calls[1][0])
+    const history = report.split("recent checks:\n")[1].split("\n")
+    expect(history.length).toBe(8)
+  })
+
   it("removes a computer after confirming", async () => {
     const native = fakeNative(state([host("a"), host("b")]))
     vi.mocked(native.remove).mockImplementationOnce(async () => {

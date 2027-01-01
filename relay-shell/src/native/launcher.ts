@@ -89,6 +89,19 @@ type Screen =
   | { kind: "srn-approve"; hostName: string }
   | { kind: "srn-error"; error: CommandError; name: string | null }
 
+/** One completed connection check, kept in a short bounded history. */
+interface DiagEntry {
+  at: number
+  status: "online" | "offline" | null
+  via: "direct" | "relay" | null
+  latencyMs: number | null
+  address: string | null
+  code: string | null
+}
+
+/** How many checks per computer the diagnostics keep. */
+const DIAG_HISTORY_LIMIT = 8
+
 /** What the list shows on a computer's row besides its name. */
 interface RowState {
   status: "checking" | "online" | "offline" | null
@@ -98,6 +111,50 @@ interface RowState {
   latencyMs: number | null
   address: string | null
   code: string | null
+  /** Recent completed checks, newest last (bounded). */
+  history: DiagEntry[]
+  /** The last diagnostics report was copied. */
+  copied: boolean
+}
+
+/** Copies text with the WebView clipboard, falling back to a hidden textarea. */
+async function copyText(text: string): Promise<boolean> {
+  try {
+    if (
+      typeof navigator !== "undefined" &&
+      navigator.clipboard &&
+      typeof navigator.clipboard.writeText === "function"
+    ) {
+      await navigator.clipboard.writeText(text)
+      return true
+    }
+  } catch {
+    // The clipboard API can be unavailable in an insecure WebView.
+  }
+  try {
+    const area = document.createElement("textarea")
+    area.value = text
+    area.setAttribute("readonly", "")
+    area.style.position = "fixed"
+    area.style.opacity = "0"
+    document.body.append(area)
+    area.select()
+    const ok = document.execCommand?.("copy") ?? false
+    area.remove()
+    return ok
+  } catch {
+    return false
+  }
+}
+
+function diagLine(entry: DiagEntry): string {
+  const time = new Date(entry.at).toISOString().slice(11, 19)
+  const parts = [time, entry.status ?? "unknown"]
+  if (entry.via) parts.push(`via=${entry.via}`)
+  if (entry.latencyMs !== null) parts.push(`${entry.latencyMs}ms`)
+  if (entry.address) parts.push(entry.address)
+  if (entry.code) parts.push(`code=${entry.code}`)
+  return parts.join(" ")
 }
 
 interface ErrorCopy {
@@ -630,6 +687,8 @@ export class Launcher {
         latencyMs: null,
         address: null,
         code: null,
+        history: [],
+        copied: false,
       }
       this.rows.set(id, row)
     }
@@ -660,6 +719,20 @@ export class Launcher {
     this.redrawList()
   }
 
+  private pushHistory(row: RowState): void {
+    row.history.push({
+      at: Date.now(),
+      status: row.status === "checking" ? null : row.status,
+      via: row.via,
+      latencyMs: row.latencyMs,
+      address: row.address,
+      code: row.code,
+    })
+    if (row.history.length > DIAG_HISTORY_LIMIT) {
+      row.history.splice(0, row.history.length - DIAG_HISTORY_LIMIT)
+    }
+  }
+
   private checkStatus(id: string): void {
     const row = this.row(id)
     row.status = "checking"
@@ -667,6 +740,7 @@ export class Launcher {
     row.latencyMs = null
     row.address = null
     row.code = null
+    row.copied = false
     void this.native.status(id).then(
       (status) => {
         row.status = status.online ? "online" : "offline"
@@ -674,6 +748,7 @@ export class Launcher {
         row.latencyMs = status.latencyMs ?? null
         row.address = status.address ?? null
         row.code = status.code ?? null
+        this.pushHistory(row)
         this.redrawList()
       },
       () => {
@@ -682,9 +757,39 @@ export class Launcher {
         row.latencyMs = null
         row.address = null
         row.code = null
+        this.pushHistory(row)
         this.redrawList()
       }
     )
+  }
+
+  /** A plain-text report of the last checks for support (never a token). */
+  private diagnosticsText(host: HostView, row: RowState): string {
+    const current = [
+      `host: ${host.name} (${host.id})`,
+      `route: ${host.route}`,
+      `status: ${row.status ?? "unknown"}`,
+      `via: ${row.via ?? "-"}`,
+      `latency_ms: ${row.latencyMs ?? "-"}`,
+      `address: ${row.address ?? host.address ?? "-"}`,
+      `code: ${row.code ?? "-"}`,
+    ]
+    const history = row.history.map((entry) => diagLine(entry))
+    return [
+      "SCode connection diagnostics",
+      ...current,
+      "recent checks:",
+      ...(history.length ? history : ["(none)"]),
+    ].join("\n")
+  }
+
+  private async copyDiagnostics(host: HostView): Promise<void> {
+    const row = this.row(host.id)
+    const ok = await copyText(this.diagnosticsText(host, row))
+    if (ok) {
+      row.copied = true
+      this.redrawList()
+    }
   }
 
   // ---- Opening -----------------------------------------------------------
@@ -718,6 +823,7 @@ export class Launcher {
       row.latencyMs = null
       row.address = null
       row.code = error.code
+      this.pushHistory(row)
       this.backToList()
     }
   }
@@ -1431,6 +1537,11 @@ export class Launcher {
         "div",
         { class: "host-diag-head" },
         h("span", { class: "host-diag-title", text: t("list.diag.title") }),
+        this.button(
+          t(state.copied ? "list.diag.copied" : "list.diag.copy"),
+          "ghost",
+          () => void this.copyDiagnostics(host)
+        ),
         this.button(t("list.diag.check"), "ghost", () =>
           this.checkStatus(host.id)
         )
@@ -1453,6 +1564,14 @@ export class Launcher {
           text: t("list.diag.reason", {
             reason: t(copy.title, { name: host.name }),
           }),
+        })
+      )
+    }
+    for (const entry of state.history.slice(-3)) {
+      lines.push(
+        h("div", {
+          class: "host-diag-line host-diag-history",
+          text: diagLine(entry),
         })
       )
     }

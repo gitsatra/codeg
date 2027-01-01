@@ -177,5 +177,7 @@
   "list.diag.latency": "{ms} ms",
   "list.diag.address": "Address: {address}",
   "list.diag.reason": "Reason: {reason}",
-  "list.diag.unknown": "Not checked"
+  "list.diag.unknown": "Not checked",
+  "list.diag.copy": "Copy diagnostics",
+  "list.diag.copied": "Copied"
 }
