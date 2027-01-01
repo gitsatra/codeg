@@ -64,7 +64,7 @@ export const TRUST_TEXTS = {
   // Pi.
   piTitle: "Trust project folder?",
   piDetail:
-    "This allows pi to load .pi settings and resources, install missing project packages, and execute project extensions.",
+    "This allows SCode to load project settings and resources, install missing project packages, and execute project extensions.",
   piTrust: "Trust",
   piTrustParent: "Trust parent folder ({path})",
   piTrustSession: "Trust (this session only)",

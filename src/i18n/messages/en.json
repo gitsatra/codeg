@@ -1507,7 +1507,7 @@
       "manage": "Manage plugins"
     },
     "pi": {
-      "configDescription": "Sign in with pi auth login in a terminal, or save your model provider's API key here. Both are kept in ~/.pi/agent/auth.json.",
+      "configDescription": "Sign in with the SCode login command in a terminal, or save your model provider's API key here. Both are kept in SCode's private auth file.",
       "modelLabel": "Model",
       "thinkingLabel": "Thinking",
       "thinking": {
@@ -1519,13 +1519,13 @@
         "xhigh": "Extra high",
         "max": "Max"
       },
-      "apiKeyHint": "Stored in ~/.pi/agent/auth.json for the selected provider.",
+      "apiKeyHint": "Stored in SCode's private auth file for the selected provider.",
       "apiKeySetPlaceholder": "•••••• (saved — leave blank to keep)",
       "providerModelRequired": "Provider and model are required",
-      "runtimeDescription": "Where pi keeps its config and sessions. Leave blank for pi's own folders.",
+      "runtimeDescription": "Where SCode keeps its config and sessions. Leave blank for SCode's own folders.",
       "relativeAgentDir": "Use an absolute SCode agent directory or ~/...; relative directories differ between workspaces.",
-      "configDirLabel": "Config directory (PI_CODING_AGENT_DIR)",
-      "sessionDirLabel": "Sessions directory (PI_CODING_AGENT_SESSION_DIR)",
+      "configDirLabel": "Config directory",
+      "sessionDirLabel": "Sessions directory",
       "providerPlaceholder": "Select a provider",
       "customProvider": "Custom provider…",
       "providerIdLabel": "Provider ID",
@@ -1533,15 +1533,15 @@
       "customProviderHint": "Adds your endpoint as a provider in models.json. Most self-hosted or proxy servers use openai-completions.",
       "baseUrlRequired": "API endpoint (Base URL) is required",
       "configDirSkillsNote": "Harness Engineering Skills, Experts, and Office tools don't apply with a custom config directory — manage skills there.",
-      "dirHistoryNote": "Only pi uses these directories; sessions saved to a custom one won't appear in codeg's history.",
+      "dirHistoryNote": "Only SCode uses these directories; sessions saved to a custom one won't appear in SCode's history.",
       "reasoningTitle": "Reasoning",
-      "reasoningDescription": "pi only sends reasoning effort for models that declare it; otherwise every level is clamped to Off.",
+      "reasoningDescription": "SCode only sends reasoning effort for models that declare it; otherwise every level is clamped to Off.",
       "levelsLabel": "Available levels",
-      "levelsHint": "Rows of the composer's reasoning picker. Pick levels your endpoint accepts; pi rejects unlisted ones.",
-      "levelsEmptyError": "Pick at least one level — with none, pi falls back to Off.",
+      "levelsHint": "Rows of the composer's reasoning picker. Pick levels your endpoint accepts; SCode rejects unlisted ones.",
+      "levelsEmptyError": "Pick at least one level — with none, SCode falls back to Off.",
       "wireValuesTitle": "Advanced: values sent to the provider",
       "wireValuesHint": "Blank sends the level name as-is. Set only if your endpoint differs — Google-style wants LOW / HIGH.",
-      "defaultLevelUnlisted": "This level isn't in the available list above — pi would clamp it.",
+      "defaultLevelUnlisted": "This level isn't in the available list above — SCode would clamp it.",
       "modelLevels": "{model} offers: {levels}.",
       "modelNoThinking": "{model} has no thinking levels — SCode always runs it with thinking off.",
       "levelClamped": "{model} doesn't offer {level}, so SCode runs it at {effective}. Models that offer {level} still get it.",
@@ -7542,7 +7542,7 @@
     },
     "piList": {
       "title": "Models of this provider",
-      "hint": "pi offers these for the provider (models.json); the model above is always among them."
+      "hint": "SCode offers these for the provider (models.json); the model above is always among them."
     },
     "grokList": {
       "title": "Other models from this endpoint",
@@ -7592,7 +7592,7 @@
   },
   "DeepSeekProviderEditor": {
     "title": "Model providers",
-    "description": "Other providers a DeepSeek session can switch models from. Each route adds that provider's pi-ai model catalog to the composer's model picker. Sessions started after saving pick it up.",
+    "description": "Other providers a DeepSeek session can switch models from. Each route adds that provider's model catalog to the composer's model picker. Sessions started after saving pick it up.",
     "configuredBadge": "Routes: {count}",
     "loading": "Reading the provider settings document…",
     "loadFailed": "Could not read the provider settings document.",
@@ -15504,7 +15504,7 @@
         "claudeImportsYes": "Yes, allow external imports",
         "claudeImportsNo": "No, disable external imports",
         "piTitle": "Trust project folder?",
-        "piDetail": "This allows pi to load .pi settings and resources, install missing project packages, and execute project extensions.",
+        "piDetail": "This allows SCode to load project settings and resources, install missing project packages, and execute project extensions.",
         "piTrust": "Trust",
         "piTrustParent": "Trust parent folder ({path})",
         "piTrustSession": "Trust (this session only)",

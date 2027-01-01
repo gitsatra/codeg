@@ -204,7 +204,7 @@ describe("a provider of the user's own", () => {
     save()
     expect(
       screen.getByText(
-        "This level isn't in the available list above — pi would clamp it."
+        "This level isn't in the available list above — SCode would clamp it."
       )
     ).toBeInTheDocument()
     expect(acpUpdatePiConfig).not.toHaveBeenCalled()

@@ -255,10 +255,10 @@ afterEach(() => {
 describe("OnboardingPage steps", () => {
   it("shows one step at a time, and where it is", async () => {
     renderPage()
-    await step("Welcome to Codeg")
+    await step("Welcome to SCode")
     expect(screen.getAllByRole("heading")).toHaveLength(1)
     expect(
-      screen.getByRole("main", { name: "Welcome to Codeg" })
+      screen.getByRole("main", { name: "Welcome to SCode" })
     ).toBeInTheDocument()
     expect(screen.getByRole("contentinfo")).toBeInTheDocument()
 
@@ -272,7 +272,7 @@ describe("OnboardingPage steps", () => {
 
   it("goes on and back, the heading taking the focus", async () => {
     renderPage()
-    const welcome = await step("Welcome to Codeg")
+    const welcome = await step("Welcome to SCode")
     // Opening the page moves nothing.
     expect(welcome).not.toHaveFocus()
 
@@ -282,7 +282,7 @@ describe("OnboardingPage steps", () => {
     expect(indicator("Agents")).toHaveAttribute("aria-current", "step")
 
     await userEvent.click(button("Back"))
-    expect(await step("Welcome to Codeg")).toHaveFocus()
+    expect(await step("Welcome to SCode")).toHaveFocus()
     // Reached before: gone to again without going through what is between.
     await userEvent.click(indicator("Agents"))
     expect(await step("Set up your agents")).toHaveFocus()
@@ -306,7 +306,7 @@ describe("OnboardingPage steps", () => {
   it("starts from the top when the saved progress can't be read", async () => {
     api.getOnboardingState.mockRejectedValue(new Error("offline"))
     renderPage()
-    await step("Welcome to Codeg")
+    await step("Welcome to SCode")
     expect(button("Get started")).toBeEnabled()
     expect(screen.getByRole("alert")).toHaveTextContent(
       "Couldn't read your setup progress: offline"
@@ -795,7 +795,7 @@ describe("Opened again once onboarding is done", () => {
 
   it("at the start: the whole tour again", async () => {
     renderPage({ initialSection: "welcome" })
-    await step("Welcome to Codeg")
+    await step("Welcome to SCode")
     await userEvent.click(button("Get started"))
     await step("Set up your agents")
     expect(button("Back")).toBeInTheDocument()

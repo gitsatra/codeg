@@ -107,7 +107,7 @@ describe("ChooseBinaryDialog", () => {
       within(dialog).getByRole("button", { name: "Use this binary" })
     ).toBeDisabled()
     expect(dialog).toHaveTextContent(
-      "Point Codeg at a copy of Codex that's already installed."
+      "Point SCode at a copy of Codex that's already installed."
     )
   })
 
@@ -121,7 +121,7 @@ describe("ChooseBinaryDialog", () => {
     expect(api.chooseAgentBinary).toHaveBeenCalledWith("codex", PATH)
     const status = await within(dialog).findByRole("status")
     expect(status).toHaveTextContent(
-      "Codeg will use Codex 1.0.0 from this path."
+      "SCode will use Codex 1.0.0 from this path."
     )
     expect(onSnapshot).toHaveBeenCalledWith(ready("codex"))
 
@@ -136,7 +136,7 @@ describe("ChooseBinaryDialog", () => {
     renderDialog()
     const dialog = await choose(PATH)
     expect(await within(dialog).findByRole("status")).toHaveTextContent(
-      "Codeg will use Codex 0.171.0 from this path."
+      "SCode will use Codex 0.171.0 from this path."
     )
   })
 
@@ -147,7 +147,7 @@ describe("ChooseBinaryDialog", () => {
     renderDialog()
     const dialog = await choose(PATH)
     expect(await within(dialog).findByRole("alert")).toHaveTextContent(
-      "This is version 0.100.0, which is too old: Codeg needs 0.166.0 or later."
+      "This is version 0.100.0, which is too old: SCode needs 0.166.0 or later."
     )
     // Not done yet: the user picks another one.
     expect(within(dialog).queryByRole("button", { name: "Done" })).toBeNull()
@@ -158,7 +158,7 @@ describe("ChooseBinaryDialog", () => {
     renderDialog()
     const dialog = await choose(PATH)
     expect(await within(dialog).findByRole("alert")).toHaveTextContent(
-      "This version is known not to work with Codeg."
+      "This version is known not to work with SCode."
     )
   })
 
@@ -167,7 +167,7 @@ describe("ChooseBinaryDialog", () => {
     renderDialog()
     const dialog = await choose("/usr/bin/true")
     expect(await within(dialog).findByRole("alert")).toHaveTextContent(
-      "Codeg couldn't run Codex from this path."
+      "SCode couldn't run Codex from this path."
     )
   })
 
@@ -179,7 +179,7 @@ describe("ChooseBinaryDialog", () => {
     renderDialog({ onSnapshot })
     const dialog = await choose("/opt/codex/bin")
     const alert = await within(dialog).findByRole("alert")
-    expect(alert).toHaveTextContent("Codeg didn't accept this path.")
+    expect(alert).toHaveTextContent("SCode didn't accept this path.")
     expect(alert).toHaveTextContent("not a file: /opt/codex/bin")
     expect(onSnapshot).not.toHaveBeenCalled()
   })
@@ -207,7 +207,7 @@ describe("ChooseBinaryDialog on the phone UI", () => {
     renderDialog({}, true)
     const dialog = await choose(PATH)
     expect(await within(dialog).findByRole("status")).toHaveTextContent(
-      "Codeg will use Codex 1.0.0 from this path."
+      "SCode will use Codex 1.0.0 from this path."
     )
   })
 })

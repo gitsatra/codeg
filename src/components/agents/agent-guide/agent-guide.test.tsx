@@ -319,7 +319,7 @@ describe("AgentGuide actions", () => {
     // Codex is ready now, so the guide steps aside; the dialog stays to say so.
     expect(
       await within(dialog).findByText(
-        "Codeg will use Codex 1.0.0 from this path."
+        "SCode will use Codex 1.0.0 from this path."
       )
     ).toBeInTheDocument()
     expect(screen.queryByRole("region", { hidden: true })).toBeNull()
