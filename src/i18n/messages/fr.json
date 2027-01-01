@@ -4802,6 +4802,8 @@
       "bindHostLocal": "Cet ordinateur uniquement (127.0.0.1)",
       "bindHostAllHint": "Les appareils de votre réseau local peuvent accéder au service avec le jeton d’accès.",
       "bindHostLocalHint": "Seul cet ordinateur peut accéder au service — par exemple derrière un proxy inverse ou Tailscale Serve.",
+      "publicUrl": "Public URL",
+      "publicUrlHint": "Optional public HTTPS address (tunnel or reverse proxy) shown to phones after the LAN addresses.",
       "tokenOnComputer": "Consultez le jeton d’accès sur cet ordinateur",
       "onLine": "Activé",
       "offLine": "Désactivé · Ouvrez-le dans un navigateur sur le même réseau ou sous votre propre domaine, et entrez avec le jeton d’accès",

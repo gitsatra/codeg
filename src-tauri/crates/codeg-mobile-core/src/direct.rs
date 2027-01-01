@@ -251,6 +251,21 @@ pub(crate) fn classify(err: reqwest::Error) -> DirectError {
     }
 }
 
+/// Whether `base` is on the local network (loopback, private/link-local IP,
+/// `localhost` or `.local`): tried before a public address for speed.
+pub fn is_lan_url(base: &Url) -> bool {
+    let Some(host) = base.host() else {
+        return false;
+    };
+    match host {
+        url::Host::Ipv4(ip) => ip.is_loopback() || is_local_host(&url::Host::Ipv4(ip)),
+        url::Host::Ipv6(ip) => ip.is_loopback() || is_local_host(&url::Host::Ipv6(ip)),
+        url::Host::Domain(name) => {
+            name.eq_ignore_ascii_case("localhost") || is_local_host(&url::Host::Domain(name))
+        }
+    }
+}
+
 /// Asks the computer who it is, with `token` (shared or a device's). Also
 /// tells a computer too old for this app.
 pub async fn probe(

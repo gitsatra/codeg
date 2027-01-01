@@ -251,13 +251,24 @@ async fn group_of_relay_device(
 
 /// The addresses a phone can reach direct access at: the listener's, but
 /// never this machine's own loopback.
-fn direct_urls(state: &AppState) -> Option<Vec<String>> {
+async fn direct_urls(state: &AppState) -> Option<Vec<String>> {
     let info = crate::web::direct_access_info(state)?;
-    let urls: Vec<String> = info
+    let mut urls: Vec<String> = info
         .addresses
         .into_iter()
         .filter(|url| !is_loopback_url(url))
         .collect();
+    // The saved public address (tunnel or reverse proxy) comes after the LAN
+    // ones: the phone tries local first and falls back to it away from home.
+    let public_url = crate::web::load_web_service_config(&state.db.conn)
+        .await
+        .ok()
+        .and_then(|config| config.public_url);
+    if let Some(public_url) = public_url {
+        if !urls.contains(&public_url) {
+            urls.push(public_url);
+        }
+    }
     (!urls.is_empty()).then_some(urls)
 }
 
@@ -289,7 +300,7 @@ async fn direct_route_core(
     let (AuthKind::RelayInternal, Some(id)) = (caller_kind, device) else {
         return Err(RouteError::NotAllowed);
     };
-    if direct_urls(state).is_none() {
+    if direct_urls(state).await.is_none() {
         return Err(RouteError::DirectOff);
     }
     let _asking = Asking::claim(asking_key(state, "relay", id))?;
@@ -341,7 +352,7 @@ async fn add_direct(
     id: i32,
 ) -> Result<serde_json::Value, RouteError> {
     // Direct access may have stopped while the person was asked.
-    let urls = direct_urls(state).ok_or(RouteError::DirectOff)?;
+    let urls = direct_urls(state).await.ok_or(RouteError::DirectOff)?;
     let group = group_of_relay_device(state, caller, id).await?;
     let device = direct_commands::add_device(
         &state.db.conn,

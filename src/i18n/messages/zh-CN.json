@@ -4802,6 +4802,8 @@
       "bindHostLocal": "仅本机（127.0.0.1）",
       "bindHostAllHint": "局域网中的设备可凭访问令牌连接此服务。",
       "bindHostLocalHint": "只有本机能连接此服务，例如放在反向代理或 Tailscale Serve 之后使用。",
+      "publicUrl": "Public URL",
+      "publicUrlHint": "Optional public HTTPS address (tunnel or reverse proxy) shown to phones after the LAN addresses.",
       "tokenOnComputer": "访问令牌请在这台电脑上查看",
       "onLine": "已开启",
       "offLine": "已关闭 · 同一网络或你自己的域名下用浏览器打开，凭访问令牌进入",

@@ -1495,6 +1495,7 @@ fn the_phones_sync_registers_subscribes_follows_a_new_token_and_turns_off() {
                     device_id: Some(phone.device_id),
                     relay_host_id: None,
                     consent_pending: false,
+                    urls: Vec::new(),
                 }),
                 None,
                 None,

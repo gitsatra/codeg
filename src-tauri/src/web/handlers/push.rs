@@ -620,6 +620,7 @@ mod tests {
                 port: Some(3080),
                 auto_start: false,
                 host: None,
+                public_url: None,
             },
         )
         .await

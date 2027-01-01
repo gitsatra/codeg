@@ -512,6 +512,16 @@ export function DirectAccessRow({
             </SelectContent>
           </Select>
         </SubRow>
+        <SubRow label={t("publicUrl")} hint={t("publicUrlHint")}>
+          <Input
+            aria-label={t("publicUrl")}
+            value={direct.publicUrl}
+            onChange={(e) => direct.setPublicUrl(e.target.value)}
+            disabled={direct.busy}
+            placeholder="https://scode.example.com"
+            className="h-[30px] w-60 font-mono text-[12.5px] max-sm:flex-1"
+          />
+        </SubRow>
       </SubRows>
     )
   }

@@ -516,6 +516,7 @@ mod tests {
                     device_id: Some(7),
                     relay_host_id: None,
                     consent_pending: false,
+                    urls: Vec::new(),
                 }),
                 None,
                 None,

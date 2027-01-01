@@ -196,14 +196,21 @@ pub(crate) async fn keep_direct(
     state: &MobileState,
     paired: direct::Paired,
     name: String,
+    urls: Vec<String>,
 ) -> Result<HostRecord, CommandError> {
     let base = direct::base_string(&paired.base);
     let relay_host_id = paired.relay_host_id().map(str::to_string);
+    let stored_urls: Vec<String> = urls
+        .iter()
+        .filter_map(|u| direct::normalize_base_url(u).ok())
+        .map(|u| direct::base_string(&u))
+        .collect();
     let route = DirectRoute {
         base_url: base.clone(),
         device_id: paired.device_id,
         relay_host_id: relay_host_id.clone(),
         consent_pending: false,
+        urls: stored_urls,
     };
     let version = Some(paired.health.version.clone());
     let (by_address, by_computer) = state.with_hosts(|hosts| {
@@ -379,7 +386,7 @@ pub async fn host_add_direct(
     let name = name
         .filter(|n| !n.trim().is_empty())
         .unwrap_or_else(|| default_name(&direct::base_string(&paired.base)));
-    let record = keep_direct(&state, paired, name).await?;
+    let record = keep_direct(&state, paired, name, Vec::new()).await?;
     Ok(HostView::from(&record))
 }
 
@@ -486,7 +493,7 @@ pub async fn host_pair(
                     .map_err(CommandError::from)
                 })
                 .await?;
-            let record = keep_direct(&state, paired, invite.name.clone()).await?;
+            let record = keep_direct(&state, paired, invite.name.clone(), invite.urls.clone()).await?;
             Ok(HostView::from(&record))
         }
     }

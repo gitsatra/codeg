@@ -4802,6 +4802,8 @@
       "bindHostLocal": "Apenas este computador (127.0.0.1)",
       "bindHostAllHint": "Dispositivos da sua rede local podem acessar o serviço com o token de acesso.",
       "bindHostLocalHint": "Apenas este computador pode acessar o serviço — por exemplo, atrás de um proxy reverso ou do Tailscale Serve.",
+      "publicUrl": "Public URL",
+      "publicUrlHint": "Optional public HTTPS address (tunnel or reverse proxy) shown to phones after the LAN addresses.",
       "tokenOnComputer": "Veja o token de acesso neste computador",
       "onLine": "Ativado",
       "offLine": "Desativado · Abra no navegador na mesma rede ou no seu próprio domínio e entre com o token de acesso",

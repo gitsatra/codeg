@@ -221,6 +221,11 @@ pub struct DirectRoute {
     /// it over the relay): not used until the user agrees to it.
     #[serde(default)]
     pub consent_pending: bool,
+    /// Every other address the computer advertised (a public HTTPS tunnel or
+    /// reverse proxy, another LAN interface). Kept so the phone can fall
+    /// back when `base_url` does not answer; LAN addresses are tried first.
+    #[serde(default)]
+    pub urls: Vec<String>,
 }
 
 /// Reaching the computer through a relay (end-to-end encrypted tunnel).
@@ -237,6 +242,30 @@ impl DirectRoute {
     /// Kept only after the user chose to.
     pub fn is_plaintext(&self) -> bool {
         self.base_url.starts_with("http://")
+    }
+
+    /// All direct addresses, normalized and deduplicated, LAN/local ones
+    /// first in their advertised order, then public ones. `base_url` is
+    /// always included.
+    pub fn all_urls(&self) -> Vec<String> {
+        let mut local: Vec<String> = Vec::new();
+        let mut remote: Vec<String> = Vec::new();
+        for raw in std::iter::once(&self.base_url).chain(self.urls.iter()) {
+            let Ok(base) = crate::direct::normalize_base_url(raw) else {
+                continue;
+            };
+            let value = crate::direct::base_string(&base);
+            if local.contains(&value) || remote.contains(&value) {
+                continue;
+            }
+            if crate::direct::is_lan_url(&base) {
+                local.push(value);
+            } else {
+                remote.push(value);
+            }
+        }
+        local.extend(remote);
+        local
     }
 }
 
@@ -832,6 +861,7 @@ mod tests {
             device_id: Some(1),
             relay_host_id: None,
             consent_pending: false,
+            urls: Vec::new(),
         })
     }
 
@@ -856,6 +886,31 @@ mod tests {
             routes_grouped: false,
             push: HostPush::default(),
         }
+    }
+
+    #[test]
+    fn direct_addresses_put_the_lan_first_and_keep_the_public_fallback() {
+        let route = DirectRoute {
+            base_url: "https://scode.satra.best".into(),
+            urls: vec![
+                "http://192.168.0.41:3080/".into(),
+                "https://scode.satra.best".into(),
+                "http://10.0.0.5:3080".into(),
+                "http://localhost:3080".into(),
+                "https://other.example".into(),
+            ],
+            ..direct("https://scode.satra.best").unwrap()
+        };
+        assert_eq!(
+            route.all_urls(),
+            vec![
+                "http://192.168.0.41:3080".to_string(),
+                "http://10.0.0.5:3080".to_string(),
+                "http://localhost:3080".to_string(),
+                "https://scode.satra.best".to_string(),
+                "https://other.example".to_string(),
+            ]
+        );
     }
 
     #[test]

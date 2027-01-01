@@ -4802,6 +4802,8 @@
       "bindHostLocal": "僅本機（127.0.0.1）",
       "bindHostAllHint": "區域網路中的裝置可憑存取權杖連線此服務。",
       "bindHostLocalHint": "只有本機能連線此服務，例如放在反向代理或 Tailscale Serve 之後使用。",
+      "publicUrl": "Public URL",
+      "publicUrlHint": "Optional public HTTPS address (tunnel or reverse proxy) shown to phones after the LAN addresses.",
       "tokenOnComputer": "存取權杖請在這台電腦上檢視",
       "onLine": "已開啟",
       "offLine": "已關閉 · 在同一網路或你自己的網域下用瀏覽器開啟，憑存取權杖進入",

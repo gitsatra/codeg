@@ -38,6 +38,7 @@ const WEB_SERVICE_TOKEN_KEY: &str = "web_service_token";
 const WEB_SERVICE_PORT_KEY: &str = "web_service_port";
 const WEB_SERVICE_AUTO_START_KEY: &str = "web_service_auto_start";
 const WEB_SERVICE_HOST_KEY: &str = "web_service_host";
+const WEB_SERVICE_PUBLIC_URL_KEY: &str = "web_service_public_url";
 pub const DEFAULT_WEB_SERVICE_PORT: u16 = 3080;
 /// Wildcard bind: every interface, so the service is reachable from the LAN.
 pub const DEFAULT_WEB_SERVICE_HOST: &str = "0.0.0.0";
@@ -55,6 +56,31 @@ fn normalize_web_service_host(raw: &str) -> Option<&'static str> {
         .iter()
         .copied()
         .find(|candidate| *candidate == raw)
+}
+
+/// The public HTTPS base URL this direct-access listener is reachable at
+/// through a tunnel or reverse proxy (`https://scode.satra.best`), without a
+/// trailing slash. Plain http(s), no credentials, query or fragment.
+fn normalize_web_service_public_url(raw: &str) -> Option<String> {
+    let raw = raw.trim();
+    if raw.is_empty() {
+        return None;
+    }
+    let mut url = url::Url::parse(raw).ok()?;
+    if !matches!(url.scheme(), "http" | "https") {
+        return None;
+    }
+    if url.host_str().is_none_or(str::is_empty) {
+        return None;
+    }
+    if !url.username().is_empty() || url.password().is_some() {
+        return None;
+    }
+    url.set_query(None);
+    url.set_fragment(None);
+    let path = url.path().trim_end_matches('/').to_string();
+    url.set_path(&path);
+    Some(url.as_str().trim_end_matches('/').to_string())
 }
 
 pub struct WebServerState {
@@ -312,6 +338,12 @@ pub struct WebServiceConfig {
     /// cannot reset it.
     #[serde(default)]
     pub host: Option<String>,
+    /// Public base URL (for example a Cloudflare Tunnel or reverse proxy)
+    /// advertised in the phone's QR code after the LAN addresses. `None` on
+    /// load means none; `None` on update leaves the saved value alone, an
+    /// empty string clears it.
+    #[serde(default)]
+    pub public_url: Option<String>,
 }
 
 pub async fn load_web_service_config(
@@ -336,11 +368,17 @@ pub async fn load_web_service_config(
         .as_deref()
         .and_then(normalize_web_service_host)
         .map(str::to_string);
+    let public_url = app_metadata_service::get_value(conn, WEB_SERVICE_PUBLIC_URL_KEY)
+        .await
+        .map_err(AppCommandError::from)?
+        .as_deref()
+        .and_then(normalize_web_service_public_url);
     Ok(WebServiceConfig {
         token: token.filter(|value| !value.trim().is_empty()),
         port,
         auto_start,
         host,
+        public_url,
     })
 }
 
@@ -357,6 +395,19 @@ pub async fn update_web_service_config_core(
         }
         None => None,
     };
+    let public_url = match config.public_url {
+        Some(raw) => {
+            let trimmed = raw.trim();
+            if trimmed.is_empty() {
+                Some(String::new())
+            } else {
+                Some(normalize_web_service_public_url(trimmed).ok_or_else(|| {
+                    AppCommandError::invalid_input("Invalid public URL (expected http:// or https://)")
+                })?)
+            }
+        }
+        None => None,
+    };
 
     conn.transaction::<_, (), AppCommandError>(move |txn| {
         Box::pin(async move {
@@ -368,6 +419,11 @@ pub async fn update_web_service_config_core(
                 .map_err(AppCommandError::from)?;
             if let Some(host) = host {
                 app_metadata_service::upsert_value(txn, WEB_SERVICE_HOST_KEY, host)
+                    .await
+                    .map_err(AppCommandError::from)?;
+            }
+            if let Some(public_url) = public_url {
+                app_metadata_service::upsert_value(txn, WEB_SERVICE_PUBLIC_URL_KEY, &public_url)
                     .await
                     .map_err(AppCommandError::from)?;
             }
@@ -1197,6 +1253,7 @@ mod web_service_host_tests {
             port: Some(3080),
             auto_start: false,
             host: host.map(str::to_string),
+            public_url: None,
         }
     }
 
@@ -1272,6 +1329,48 @@ mod web_service_host_tests {
         on.auto_start = true;
         let saved = update_web_service_config_core(&db.conn, on).await.unwrap();
         assert!(!saved.auto_start, "an update leaves the record alone");
+    }
+
+    #[tokio::test]
+    async fn public_url_is_saved_kept_when_omitted_and_cleared_when_empty() {
+        let db = fresh_in_memory_db().await;
+        let mut set = config(None);
+        set.public_url = Some(" https://scode.satra.best/ ".into());
+        let saved = update_web_service_config_core(&db.conn, set)
+            .await
+            .unwrap();
+        assert_eq!(saved.public_url.as_deref(), Some("https://scode.satra.best"));
+
+        // A client that predates the field sends no publicUrl: leave it alone.
+        let wire: WebServiceConfig = serde_json::from_value(serde_json::json!({
+            "token": "tok",
+            "port": 3080,
+        }))
+        .unwrap();
+        let saved = update_web_service_config_core(&db.conn, wire)
+            .await
+            .unwrap();
+        assert_eq!(saved.public_url.as_deref(), Some("https://scode.satra.best"));
+
+        for bad in ["ftp://scode.example", "https://user:pw@scode.example", "not a url"] {
+            let mut c = config(None);
+            c.public_url = Some(bad.into());
+            assert!(
+                update_web_service_config_core(&db.conn, c).await.is_err(),
+                "{bad:?} must be rejected"
+            );
+        }
+        assert_eq!(
+            load_web_service_config(&db.conn).await.unwrap().public_url.as_deref(),
+            Some("https://scode.satra.best")
+        );
+
+        let mut clear = config(None);
+        clear.public_url = Some("  ".into());
+        let saved = update_web_service_config_core(&db.conn, clear)
+            .await
+            .unwrap();
+        assert_eq!(saved.public_url, None);
     }
 
     #[tokio::test]

@@ -803,6 +803,33 @@ function useDirectInfo(server: boolean, desktopStatus: MaybeInfo): MaybeInfo {
   return server ? serverInfo : desktopStatus
 }
 
+/** The saved public address (tunnel or reverse proxy) of this computer's
+ *  direct access, appended to the QR code's addresses after the LAN ones. */
+function usePublicDirectUrl(
+  enabled: boolean,
+  port: number | undefined
+): string | null {
+  const [publicUrl, setPublicUrl] = useState<string | null>(null)
+  useEffect(() => {
+    if (!enabled) {
+      setPublicUrl(null)
+      return
+    }
+    let alive = true
+    getWebServiceConfig()
+      .then((config) => {
+        if (alive) setPublicUrl(config.publicUrl ?? null)
+      })
+      .catch(() => {
+        if (alive) setPublicUrl(null)
+      })
+    return () => {
+      alive = false
+    }
+  }, [enabled, port])
+  return publicUrl
+}
+
 type LocalWebServer = ReturnType<typeof useLocalWebServerStatus>
 
 interface StartTarget {
@@ -1128,6 +1155,7 @@ function DirectTabBody({
 }) {
   const t = useTranslations("RemoteAccess.connect")
   const info = useDirectInfo(server, web.status)
+  const publicUrl = usePublicDirectUrl(!server, info?.port)
   const [picked, setPicked] = useState("")
   const [manual, setManual] = useState(false)
   const on = server || Boolean(info)
@@ -1148,6 +1176,7 @@ function DirectTabBody({
   for (const address of info?.addresses ?? []) {
     if (!addresses.includes(address)) addresses.push(address)
   }
+  if (publicUrl && !addresses.includes(publicUrl)) addresses.push(publicUrl)
   const reachable = addresses.filter((a) => !isLoopbackAddress(a))
   const choices = reachable.length > 0 ? reachable : addresses
   const address = choices.includes(picked) ? picked : (choices[0] ?? "")

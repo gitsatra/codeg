@@ -130,7 +130,9 @@ fn planned_urls(state: &MobileState, record: &HostRecord) -> Vec<String> {
         plan,
         RoutePlan::Only(RouteKind::Direct) | RoutePlan::DirectThenRelay
     ) {
-        urls.extend(record.direct.as_ref().map(|d| d.base_url.clone()));
+        if let Some(direct) = record.direct.as_ref() {
+            urls.extend(direct.all_urls());
+        }
     }
     if matches!(
         plan,
@@ -149,20 +151,75 @@ async fn reach_direct(
     record: &HostRecord,
     quick: bool,
 ) -> Result<Reached, CommandError> {
-    let target = state.target_via(record, RouteKind::Direct)?;
-    let Upstream::Direct { base, token } = &target.upstream else {
-        return Err(CommandError::internal(
-            "a direct target without its address",
-        ));
-    };
-    let client = if quick { state.quick() } else { state.api() };
-    let health = direct::probe(client, base, token).await?;
-    Ok(Reached {
-        kind: RouteKind::Direct,
-        version: Some(health.version),
-        relay_host_id: health.relay_host_id,
-        target,
-    })
+    let route = record
+        .direct
+        .as_ref()
+        .ok_or_else(|| CommandError::new("no_route", "the computer has no direct route"))?;
+    let token = state
+        .secrets()
+        .get(&direct_token_key(&record.id))
+        .map_err(CommandError::storage)?
+        .ok_or_else(|| {
+            CommandError::new("unauthorized", "this phone has no token for the computer")
+        })?;
+    // LAN addresses first, then public ones: local is fastest, and a public
+    // tunnel still works away from home.
+    let urls = route.all_urls();
+    let mut preferred: Option<CommandError> = None;
+    for raw in urls {
+        let Ok(base) = direct::normalize_base_url(&raw) else {
+            continue;
+        };
+        // A quick answer is wanted only from the LAN, where it is near at
+        // hand; a public address gets the patient client.
+        let local = direct::is_lan_url(&base);
+        let client = if quick && local {
+            state.quick()
+        } else {
+            state.api()
+        };
+        match direct::probe(client, &base, &token).await {
+            Ok(health) => {
+                let reached_base = direct::base_string(&base);
+                if reached_base != route.base_url {
+                    let updated = DirectRoute {
+                        base_url: reached_base,
+                        ..route.clone()
+                    };
+                    if let Err(err) = state
+                        .with_hosts(|hosts| hosts.set_direct(&record.id, Some(updated)))
+                    {
+                        log::warn!("could not remember the working place for {}: {err}", record.id);
+                    }
+                }
+                let target = Target {
+                    host_id: record.id.clone(),
+                    host_name: record.name.clone(),
+                    upstream: Upstream::Direct {
+                        base,
+                        token: token.clone(),
+                    },
+                };
+                return Ok(Reached {
+                    kind: RouteKind::Direct,
+                    version: Some(health.version),
+                    relay_host_id: health.relay_host_id,
+                    target,
+                });
+            }
+            Err(err) => {
+                let err: CommandError = err.into();
+                // "unreachable" just means this address is not the way;
+                // anything else (denied, unauthorized, old host) is news.
+                if preferred.as_ref().is_none_or(|p| p.code == "unreachable") {
+                    preferred = Some(err);
+                }
+            }
+        }
+    }
+    Err(preferred.unwrap_or_else(|| {
+        CommandError::new("no_route", "the computer has no direct address to try")
+    }))
 }
 
 async fn reach_relay(
@@ -389,6 +446,12 @@ async fn fill_direct(state: &MobileState, id: &str) -> Result<(), CommandError> 
         }
     };
     let base_url = direct::base_string(&base);
+    let urls: Vec<String> = grant
+        .urls
+        .iter()
+        .filter_map(|u| direct::normalize_base_url(u).ok())
+        .map(|u| direct::base_string(&u))
+        .collect();
     let route = DirectRoute {
         base_url: base_url.clone(),
         device_id: Some(grant.id),
@@ -398,6 +461,7 @@ async fn fill_direct(state: &MobileState, id: &str) -> Result<(), CommandError> 
             .or_else(|| record.relay.as_ref().map(|r| r.host_id.clone())),
         // The user agreed to no plain http here: asked before it is used.
         consent_pending: base.scheme() == "http",
+        urls,
     };
     // The token first: a route without it is of no use.
     let kept = state

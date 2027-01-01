@@ -6955,6 +6955,9 @@ export interface WebServiceConfig {
   readonly autoStart: boolean
   /** Saved bind host; `null`/absent means never chosen (the default). */
   host?: WebServiceHost | null
+  /** Public base URL advertised to phones after the LAN addresses (e.g. a
+   *  Cloudflare Tunnel or reverse proxy); `null` when none is saved. */
+  publicUrl?: string | null
 }
 
 export async function getWebServiceConfig(): Promise<WebServiceConfig> {

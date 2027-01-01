@@ -287,7 +287,7 @@ describe("ConnectDeviceDialog", () => {
     expect(screen.getByText("New code in 5:00")).toBeInTheDocument()
     // The first step is the one under way.
     expect(
-      screen.getByText("Scan with the Codeg app").closest("li")
+      screen.getByText("Scan with the SCode app").closest("li")
     ).toHaveAttribute("aria-current", "step")
     // One relay: nothing to choose.
     expect(screen.queryByRole("combobox")).toBeNull()
@@ -657,6 +657,30 @@ describe("ConnectDeviceDialog", () => {
       within(list).getByRole("option", { name: "10.0.0.7:3080" })
     )
     expect(qrValue()).toBe("http://10.0.0.7:3080")
+  })
+
+  it("puts the saved public address after the LAN ones in the code", async () => {
+    relayApi.getRelayStatus.mockResolvedValue(relayStatus({ enabled: false }))
+    api.getWebServerStatus.mockResolvedValue({
+      port: 3080,
+      token: "secret",
+      addresses: ["http://127.0.0.1:3080", "http://192.168.1.5:3080"],
+      bindHost: "0.0.0.0",
+    })
+    api.getWebServiceConfig.mockResolvedValue({
+      token: "secret",
+      port: 3080,
+      autoStart: true,
+      host: "0.0.0.0",
+      publicUrl: "https://scode.satra.best",
+    })
+    mount()
+    await waitFor(() =>
+      expect(decodeDirectLink(qrValue()).urls).toEqual([
+        "http://192.168.1.5:3080",
+        "https://scode.satra.best",
+      ])
+    )
   })
 
   /** A browser still trading the shared token for its own asks only after:

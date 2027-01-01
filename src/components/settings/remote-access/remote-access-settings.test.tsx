@@ -747,7 +747,7 @@ describe("RemoteAccessSettings — direct access", () => {
     fireEvent.click(screen.getByRole("switch", { name: "Direct access" }))
     const dialog = await screen.findByRole("alertdialog")
     expect(
-      within(dialog).getByText("Open Codeg to the local network?")
+      within(dialog).getByText("Open SCode to the local network?")
     ).toBeInTheDocument()
     expect(api.startWebServer).not.toHaveBeenCalled()
 

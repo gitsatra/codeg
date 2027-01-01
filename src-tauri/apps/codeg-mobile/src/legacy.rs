@@ -143,7 +143,7 @@ async fn import_one(state: &MobileState, server: PendingServer, token: String) -
     } else {
         server.name.clone()
     };
-    match keep_direct(state, paired, name).await {
+    match keep_direct(state, paired, name, Vec::new()).await {
         Ok(_) => Attempt::Added,
         Err(err) => {
             log::warn!("could not keep {}: {}", server.address, err.detail);

@@ -62,6 +62,7 @@ interface DirectAccessForm {
   port: string
   host: WebServiceHost
   token: string
+  publicUrl: string
 }
 
 export interface DirectAccessController {
@@ -74,6 +75,8 @@ export interface DirectAccessController {
   setHost: (value: WebServiceHost) => void
   token: string
   setToken: (value: string) => void
+  publicUrl: string
+  setPublicUrl: (value: string) => void
   /** A listener found on the configured port while stopped. */
   portProbe: WebServicePortProbe | null
   /** Served to a browser signed in with its own device token: the backend
@@ -105,6 +108,7 @@ export function useDirectAccess(
     DEFAULT_WEB_SERVICE_HOST
   )
   const [token, setTokenState] = useState("")
+  const [publicUrl, setPublicUrlState] = useState("")
   const [configLoaded, setConfigLoaded] = useState(false)
   const [portProbe, setPortProbe] = useState<WebServicePortProbe | null>(null)
   const [tokenHidden, setTokenHidden] = useState(false)
@@ -165,6 +169,7 @@ export function useDirectAccess(
         token: null,
         port: null,
         host: null,
+        publicUrl: null,
       }
       const [info, configResult] = await Promise.all([
         getWebServerStatus(),
@@ -179,10 +184,12 @@ export function useDirectAccess(
           port: String(savedConfig.port ?? DEFAULT_DIRECT_ACCESS_PORT),
           host: asWebServiceHost(savedConfig.host),
           token: savedConfig.token ?? "",
+          publicUrl: savedConfig.publicUrl ?? "",
         }
       }
       const edited = editSeqRef.current !== editsAtStart
       setStatus(info)
+      if (!edited) setPublicUrlState(savedConfig.publicUrl ?? "")
       if (info) {
         setPortState(String(info.port))
         setHostState(asWebServiceHost(info.bindHost))
@@ -233,6 +240,8 @@ export function useDirectAccess(
     async (next: DirectAccessForm) => {
       const portNum = parsePort(next.port)
       if (portNum === null) return
+      const previousPublicUrl = savedRef.current?.publicUrl.trim() ?? ""
+      const publicUrl = next.publicUrl.trim()
       saveSeqRef.current += 1
       savedRef.current = next
       try {
@@ -240,6 +249,9 @@ export function useDirectAccess(
           port: portNum,
           token: next.token.trim() || null,
           host: next.host,
+          // Omitted while unchanged: a client that predates the field leaves
+          // the saved value alone (an empty string clears it).
+          ...(publicUrl !== previousPublicUrl ? { publicUrl } : {}),
         })
       } catch {
         if (aliveRef.current) setError(t("direct.saveConfigFailed"))
@@ -258,14 +270,14 @@ export function useDirectAccess(
       unsavedRef.current = null
       return
     }
-    const values = { port, host, token }
+    const values = { port, host, token, publicUrl }
     unsavedRef.current = values
     const timeout = window.setTimeout(() => {
       unsavedRef.current = null
       void persist(values)
     }, 500)
     return () => window.clearTimeout(timeout)
-  }, [mode, configLoaded, persist, port, host, token])
+  }, [mode, configLoaded, persist, port, host, token, publicUrl])
 
   // Leaving the page before the save was due: save now.
   useEffect(
@@ -283,7 +295,7 @@ export function useDirectAccess(
   const saveNow = (changes: Partial<DirectAccessForm>) => {
     const saved = savedRef.current
     if (mode !== "desktop" || !configLoaded || !saved) return
-    const next = { port, host, token, ...changes }
+    const next = { port, host, token, publicUrl, ...changes }
     if (parsePort(next.port) === null) next.port = saved.port
     void persist(next)
   }
@@ -304,6 +316,10 @@ export function useDirectAccess(
   const setToken = useCallback((value: string) => {
     editSeqRef.current += 1
     setTokenState(value)
+  }, [])
+  const setPublicUrl = useCallback((value: string) => {
+    editSeqRef.current += 1
+    setPublicUrlState(value)
   }, [])
 
   const start = async () => {
@@ -384,6 +400,7 @@ export function useDirectAccess(
         port: String(info.port),
         host: target.host,
         token: info.token,
+        publicUrl,
       })
       void fetchStatus()
     } catch (e: unknown) {
@@ -404,6 +421,8 @@ export function useDirectAccess(
     setHost,
     token,
     setToken,
+    publicUrl,
+    setPublicUrl,
     portProbe,
     tokenHidden,
     busy,

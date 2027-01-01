@@ -4802,6 +4802,8 @@
       "bindHostLocal": "이 컴퓨터만 (127.0.0.1)",
       "bindHostAllHint": "로컬 네트워크의 기기가 액세스 토큰으로 서비스에 접근할 수 있습니다.",
       "bindHostLocalHint": "이 컴퓨터에서만 서비스에 접근할 수 있습니다. 예: 리버스 프록시나 Tailscale Serve 뒤에서 사용할 때.",
+      "publicUrl": "Public URL",
+      "publicUrlHint": "Optional public HTTPS address (tunnel or reverse proxy) shown to phones after the LAN addresses.",
       "tokenOnComputer": "액세스 토큰은 이 컴퓨터에서 확인하세요",
       "onLine": "켜짐",
       "offLine": "꺼짐 · 같은 네트워크나 내 도메인에서 브라우저로 열고 액세스 토큰으로 들어갑니다",

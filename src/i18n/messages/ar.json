@@ -4802,6 +4802,8 @@
       "bindHostLocal": "هذا الحاسوب فقط (⁦127.0.0.1⁩)",
       "bindHostAllHint": "يمكن للأجهزة على شبكتك المحلية الوصول إلى الخدمة باستخدام رمز الوصول.",
       "bindHostLocalHint": "هذا الحاسوب فقط يمكنه الوصول إلى الخدمة — مثلًا خلف وكيل عكسي أو Tailscale Serve.",
+      "publicUrl": "Public URL",
+      "publicUrlHint": "Optional public HTTPS address (tunnel or reverse proxy) shown to phones after the LAN addresses.",
       "tokenOnComputer": "اعرض رمز الوصول على هذا الحاسوب",
       "onLine": "مفعّل",
       "offLine": "معطّل · افتحه في متصفح على الشبكة نفسها أو عبر نطاقك الخاص، وادخل باستخدام رمز الوصول",
