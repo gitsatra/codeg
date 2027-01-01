@@ -1619,3 +1619,117 @@ async fn the_apps_own_port_moves_when_something_else_took_it() {
     assert!(PAGE_SCRIPT.contains(&format!("getItem(\"{}\")", app_port::STORAGE_KEY)));
     assert_eq!(switch(&s, &moved, s.port, session).await, 204);
 }
+
+#[tokio::test]
+async fn a_stale_pooled_connection_is_retried_once_for_a_safe_request() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let addr = listener.local_addr().unwrap();
+    let echoed = Arc::new(AtomicUsize::new(0));
+    let uploaded = Arc::new(AtomicUsize::new(0));
+    let echoed_srv = echoed.clone();
+    let uploaded_srv = uploaded.clone();
+    let server = tokio::spawn(async move {
+        loop {
+            let Ok((mut sock, _)) = listener.accept().await else {
+                break;
+            };
+            let mut buf = [0u8; 4096];
+            let n = sock.read(&mut buf).await.unwrap_or(0);
+            let head = String::from_utf8_lossy(&buf[..n]).to_string();
+            let first = head.lines().next().unwrap_or_default();
+            // A network switch leaves the pooled connection stale: the
+            // computer closes it without an answer.
+            if first.starts_with("GET /api/echo")
+                && echoed_srv.fetch_add(1, Ordering::SeqCst) == 0
+            {
+                drop(sock);
+                continue;
+            }
+            if first.starts_with("POST /upload")
+                && uploaded_srv.fetch_add(1, Ordering::SeqCst) == 0
+            {
+                drop(sock);
+                continue;
+            }
+            let _ = sock
+                .write_all(
+                    b"HTTP/1.1 200 OK\r\ncontent-length: 2\r\nconnection: close\r\n\r\nok",
+                )
+                .await;
+        }
+    });
+    let hooks = Arc::new(Hooks::new(ALL_FEATURES));
+    let proxy = Proxy::new(
+        AppInfo {
+            version: "2.0.0".into(),
+            platform: "ios".into(),
+            launcher_url: LAUNCHER.into(),
+        },
+        hooks,
+    );
+    let port = free_port();
+    proxy
+        .serve(
+            port,
+            Target {
+                host_id: HOST_ID.into(),
+                host_name: "Mac".into(),
+                upstream: Upstream::Direct {
+                    base: Url::parse(&format!("http://{addr}")).unwrap(),
+                    token: TOKEN.into(),
+                },
+            },
+        )
+        .await
+        .unwrap();
+    let client = reqwest::Client::builder()
+        .no_proxy()
+        .no_gzip()
+        .no_brotli()
+        .no_deflate()
+        .no_zstd()
+        .redirect(reqwest::redirect::Policy::none())
+        .build()
+        .unwrap();
+    let url = proxy.enter_url(HOST_ID, "/mobile").unwrap();
+    let page = client
+        .get(url)
+        .header("sec-fetch-site", "none")
+        .header("sec-fetch-mode", "navigate")
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(page.status(), 200);
+    let cookie = page.headers()["set-cookie"]
+        .to_str()
+        .unwrap()
+        .split(';')
+        .next()
+        .unwrap()
+        .to_string();
+    let own = |builder: reqwest::RequestBuilder| {
+        builder
+            .header("cookie", &cookie)
+            .header("sec-fetch-site", "same-origin")
+            .header("origin", guard::own_origin(port))
+    };
+    // A safe bodyless request goes out again on a fresh connection.
+    let res = own(client.get(format!("http://127.0.0.1:{port}/api/echo")))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(res.status(), 200);
+    assert_eq!(res.text().await.unwrap(), "ok");
+    assert_eq!(echoed.load(Ordering::SeqCst), 2, "the request was retried once");
+
+    // A request with a body is never replayed: it may have reached the computer.
+    let res = own(client.post(format!("http://127.0.0.1:{port}/upload")))
+        .body("payload")
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(res.status(), 502);
+    assert_eq!(uploaded.load(Ordering::SeqCst), 1);
+    server.abort();
+}

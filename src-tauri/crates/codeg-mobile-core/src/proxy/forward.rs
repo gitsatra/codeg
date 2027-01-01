@@ -267,6 +267,21 @@ pub(super) fn has_body(headers: &HeaderMap) -> bool {
             || headers.contains_key(header::TRANSFER_ENCODING))
 }
 
+/// Whether a request that failed before an answer came can safely be sent
+/// once more. After a network switch the pooled connection can be stale: a
+/// bodyless safe request may not have reached the computer (or doing it
+/// again changes nothing), and one that never connected reached nothing at
+/// all. A request with a body streams it once and is not replayed.
+fn may_retry(method: &http::Method, has_body: bool, err: &reqwest::Error) -> bool {
+    if has_body {
+        return false;
+    }
+    matches!(
+        *method,
+        http::Method::GET | http::Method::HEAD | http::Method::OPTIONS
+    ) || err.is_connect()
+}
+
 async fn direct(
     app: &AppInfo,
     clients: &Clients,
@@ -285,9 +300,15 @@ async fn direct(
         headers.insert(header::CONNECTION, HeaderValue::from_static("upgrade"));
         headers.insert(header::UPGRADE, HeaderValue::from_static("websocket"));
         let on_upgrade = hyper::upgrade::on(&mut req);
-        let res = match clients.upgrade.get(&url).headers(headers).send().await {
+        let res = match clients.upgrade.get(&url).headers(headers.clone()).send().await {
             Ok(res) => res,
-            Err(err) => return bad_gateway(app, target, req.headers(), &err),
+            Err(first) => {
+                tracing::debug!(target: "codeg_mobile::proxy", "computer's WebSocket handshake failed, retrying on a new connection: {first}");
+                match clients.upgrade.get(&url).headers(headers).send().await {
+                    Ok(res) => res,
+                    Err(err) => return bad_gateway(app, target, req.headers(), &err),
+                }
+            }
         };
         if res.status() != StatusCode::SWITCHING_PROTOCOLS {
             return respond(res, host_id, base, port);
@@ -322,18 +343,31 @@ async fn direct(
         return builder.body(full("")).expect("static response");
     }
 
-    let mut request = clients
-        .http
-        .request(req.method().clone(), &url)
-        .headers(headers);
+    let method = req.method().clone();
     let request_headers = req.headers().clone();
-    if has_body(req.headers()) {
+    let body = has_body(&request_headers);
+    let retry_headers = if body { HeaderMap::new() } else { headers.clone() };
+    let mut request = clients.http.request(method.clone(), &url).headers(headers);
+    if body {
         let stream = BodyDataStream::new(req.into_body());
         request = request.body(reqwest::Body::wrap_stream(stream));
     }
     match request.send().await {
         Ok(res) => respond(res, host_id, base, port),
-        Err(err) => bad_gateway(app, target, &request_headers, &err),
+        Err(first) => {
+            if !may_retry(&method, body, &first) {
+                return bad_gateway(app, target, &request_headers, &first);
+            }
+            tracing::debug!(target: "codeg_mobile::proxy", "computer did not answer on the pooled connection, retrying once: {first}");
+            let retry = clients
+                .http
+                .request(method, &url)
+                .headers(retry_headers);
+            match retry.send().await {
+                Ok(res) => respond(res, host_id, base, port),
+                Err(err) => bad_gateway(app, target, &request_headers, &err),
+            }
+        }
     }
 }
 
