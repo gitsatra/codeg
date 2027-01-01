@@ -9782,7 +9782,7 @@
           "custom": "One of your custom skills, linked here from SCode's store. It is edited in SCode, and every agent that has it gets the change.",
           "agent": "The agent's own skill. It is edited where it is; moving it into SCode lets you turn it on for other agents too.",
           "linkedElsewhere": "A link to a folder outside SCode's store. Editing it changes the file it points to.",
-          "brokenSCode": "A link SCode made that leads nowhere. It can be repaired or removed.",
+          "brokenCodeg": "A link SCode made that leads nowhere. It can be repaired or removed.",
           "brokenOther": "A link that leads nowhere, made outside SCode. It can be removed.",
           "unknown": "This SCode did not say whose this skill is."
         },
@@ -13536,7 +13536,7 @@
     },
     "brief": {
       "title": "Morning brief",
-      "bySCode": "codeg wrote this from its records — the assistant couldn't write it.",
+      "byCodeg": "codeg wrote this from its records — the assistant couldn't write it.",
       "part": {
         "needs": "Needs you",
         "tonight": "Last night's work",
@@ -14258,7 +14258,7 @@
       },
       "panel": {
         "unavailable": "This panel is not available right now.",
-        "needsNewerSCode": "This panel needs a newer version of SCode."
+        "needsNewerCodeg": "This panel needs a newer version of SCode."
       }
     },
     "FR": {
@@ -14363,7 +14363,7 @@
         "switching": "Switching…",
         "switchingTo": "Updating to {version}…",
         "stopping": "Stopping…",
-        "needsNewerSCode": "Needs SCode {required}",
+        "needsNewerCodeg": "Needs SCode {required}",
         "unsupportedPlatform": "Not available for this platform",
         "pausedForDevLink": "Paused · a development link runs instead",
         "disabled": "Off",
@@ -14640,7 +14640,7 @@
         "keepPagesHint": "When you go to another page, this extension's pages stay as you left them. They keep running and using memory. Off: a page closes as soon as you leave it and loads again when you come back.",
         "keepPagesFailed": "Couldn't change whether pages stay open",
         "noOtherSettings": "It has no other settings.",
-        "fromSCode": "Provided by SCode"
+        "fromCodeg": "Provided by SCode"
       },
       "logs": {
         "runtimeWithPid": "{runtime} · pid {pid}",
@@ -14772,7 +14772,7 @@
         "unknown": "Unknown",
         "disabled": "Off",
         "needsSettings": "Set up",
-        "needsNewerSCode": "Update SCode",
+        "needsNewerCodeg": "Update SCode",
         "unsupported": "Unsupported",
         "paused": "Paused",
         "cleaning": "Cleaning up",

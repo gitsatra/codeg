@@ -9782,7 +9782,7 @@
           "custom": "Einer deiner eigenen Skills, hierher verlinkt aus dem Speicher von SCode. Er wird in SCode bearbeitet, und jeder Agent, der ihn hat, bekommt die Änderung.",
           "agent": "Der eigene Skill des Agenten. Er wird dort bearbeitet, wo er liegt; übergibst du ihn an SCode, kannst du ihn auch für andere Agenten einschalten.",
           "linkedElsewhere": "Ein Link zu einem Ordner außerhalb des Speichers von SCode. Ihn zu bearbeiten ändert die Datei, auf die er verweist.",
-          "brokenSCode": "Ein Link von SCode, der nirgendwohin führt. Er lässt sich reparieren oder entfernen.",
+          "brokenCodeg": "Ein Link von SCode, der nirgendwohin führt. Er lässt sich reparieren oder entfernen.",
           "brokenOther": "Ein Link, der nirgendwohin führt und nicht von SCode stammt. Er lässt sich entfernen.",
           "unknown": "Dieses SCode hat nicht gesagt, wem dieser Skill gehört."
         },
@@ -13536,7 +13536,7 @@
     },
     "brief": {
       "title": "Morgen-Briefing",
-      "bySCode": "codeg hat es aus seinen Aufzeichnungen geschrieben – der Assistent konnte es nicht.",
+      "byCodeg": "codeg hat es aus seinen Aufzeichnungen geschrieben – der Assistent konnte es nicht.",
       "part": {
         "needs": "Braucht dich",
         "tonight": "Die Arbeit von letzter Nacht",
@@ -14258,7 +14258,7 @@
       },
       "panel": {
         "unavailable": "Dieses Panel ist gerade nicht verfügbar.",
-        "needsNewerSCode": "Dieses Panel benötigt eine neuere Version von SCode."
+        "needsNewerCodeg": "Dieses Panel benötigt eine neuere Version von SCode."
       }
     },
     "FR": {
@@ -14363,7 +14363,7 @@
         "switching": "Wird umgestellt…",
         "switchingTo": "Wird auf {version} aktualisiert…",
         "stopping": "Wird beendet…",
-        "needsNewerSCode": "Benötigt SCode {required}",
+        "needsNewerCodeg": "Benötigt SCode {required}",
         "unsupportedPlatform": "Für diese Plattform nicht verfügbar",
         "pausedForDevLink": "Pausiert · ein Entwicklungslink läuft stattdessen",
         "disabled": "Aus",
@@ -14640,7 +14640,7 @@
         "keepPagesHint": "Wenn du zu einer anderen Seite wechselst, bleiben die Seiten dieser Erweiterung so, wie du sie verlassen hast. Sie laufen weiter und belegen Speicher. Aus: Eine Seite wird beim Verlassen sofort geschlossen und bei der Rückkehr neu geladen.",
         "keepPagesFailed": "Konnte nicht ändern, ob Seiten geöffnet bleiben",
         "noOtherSettings": "Weitere Einstellungen gibt es nicht.",
-        "fromSCode": "Von SCode bereitgestellt"
+        "fromCodeg": "Von SCode bereitgestellt"
       },
       "logs": {
         "runtimeWithPid": "{runtime} · PID {pid}",
@@ -14772,7 +14772,7 @@
         "unknown": "Unbekannt",
         "disabled": "Aus",
         "needsSettings": "Einrichten",
-        "needsNewerSCode": "SCode aktualisieren",
+        "needsNewerCodeg": "SCode aktualisieren",
         "unsupported": "Nicht unterstützt",
         "paused": "Pausiert",
         "cleaning": "Wird bereinigt",

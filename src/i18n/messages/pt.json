@@ -9782,7 +9782,7 @@
           "custom": "Uma das suas habilidades personalizadas, vinculada aqui a partir do repositório do SCode. Ela é editada no SCode, e todo agente que a tem recebe a alteração.",
           "agent": "A habilidade própria do agente. Ela é editada onde está; passando-a para o SCode, você também pode ativá-la para outros agentes.",
           "linkedElsewhere": "Um link para uma pasta fora do repositório do SCode. Editá-la altera o arquivo para o qual aponta.",
-          "brokenSCode": "Um link criado pelo SCode que não leva a lugar nenhum. Pode ser consertado ou removido.",
+          "brokenCodeg": "Um link criado pelo SCode que não leva a lugar nenhum. Pode ser consertado ou removido.",
           "brokenOther": "Um link que não leva a lugar nenhum, criado fora do SCode. Pode ser removido.",
           "unknown": "Este SCode não disse de quem é esta habilidade."
         },
@@ -13536,7 +13536,7 @@
     },
     "brief": {
       "title": "Resumo da manhã",
-      "bySCode": "O codeg escreveu a partir dos registros — o assistente não conseguiu.",
+      "byCodeg": "O codeg escreveu a partir dos registros — o assistente não conseguiu.",
       "part": {
         "needs": "Precisa de você",
         "tonight": "O trabalho da noite",
@@ -14258,7 +14258,7 @@
       },
       "panel": {
         "unavailable": "Este painel não está disponível agora.",
-        "needsNewerSCode": "Este painel precisa de uma versão mais recente do SCode."
+        "needsNewerCodeg": "Este painel precisa de uma versão mais recente do SCode."
       }
     },
     "FR": {
@@ -14363,7 +14363,7 @@
         "switching": "Trocando…",
         "switchingTo": "Atualizando para {version}…",
         "stopping": "Parando…",
-        "needsNewerSCode": "Requer SCode {required}",
+        "needsNewerCodeg": "Requer SCode {required}",
         "unsupportedPlatform": "Indisponível para esta plataforma",
         "pausedForDevLink": "Pausada · um link de desenvolvimento está rodando no lugar",
         "disabled": "Desativada",
@@ -14640,7 +14640,7 @@
         "keepPagesHint": "Quando você vai para outra página, as páginas desta extensão ficam como você as deixou. Elas continuam em execução e usando memória. Desativado: uma página é fechada assim que você sai dela e recarrega quando você volta.",
         "keepPagesFailed": "Não foi possível mudar se as páginas ficam abertas",
         "noOtherSettings": "Não há outras configurações.",
-        "fromSCode": "Fornecido pelo SCode"
+        "fromCodeg": "Fornecido pelo SCode"
       },
       "logs": {
         "runtimeWithPid": "{runtime} · pid {pid}",
@@ -14772,7 +14772,7 @@
         "unknown": "Desconhecido",
         "disabled": "Desativada",
         "needsSettings": "Configurar",
-        "needsNewerSCode": "Atualize o SCode",
+        "needsNewerCodeg": "Atualize o SCode",
         "unsupported": "Não suportada",
         "paused": "Pausada",
         "cleaning": "Limpando",

@@ -9782,7 +9782,7 @@
           "custom": "Una de tus habilidades personalizadas, enlazada aquí desde el almacén de SCode. Se edita en SCode, y todos los agentes que la tienen reciben el cambio.",
           "agent": "La habilidad propia del agente. Se edita donde está; si la pasas a SCode, también podrás activarla para otros agentes.",
           "linkedElsewhere": "Un enlace a una carpeta fuera del almacén de SCode. Editarla cambia el archivo al que apunta.",
-          "brokenSCode": "Un enlace creado por SCode que no lleva a ningún sitio. Se puede reparar o eliminar.",
+          "brokenCodeg": "Un enlace creado por SCode que no lleva a ningún sitio. Se puede reparar o eliminar.",
           "brokenOther": "Un enlace que no lleva a ningún sitio, creado fuera de SCode. Se puede eliminar.",
           "unknown": "Este SCode no indicó de quién es esta habilidad."
         },
@@ -13536,7 +13536,7 @@
     },
     "brief": {
       "title": "Resumen de la mañana",
-      "bySCode": "codeg lo escribió con sus registros: el asistente no pudo.",
+      "byCodeg": "codeg lo escribió con sus registros: el asistente no pudo.",
       "part": {
         "needs": "Te necesita",
         "tonight": "El trabajo de anoche",
@@ -14258,7 +14258,7 @@
       },
       "panel": {
         "unavailable": "Este panel no está disponible ahora.",
-        "needsNewerSCode": "Este panel necesita una versión más reciente de SCode."
+        "needsNewerCodeg": "Este panel necesita una versión más reciente de SCode."
       }
     },
     "FR": {
@@ -14363,7 +14363,7 @@
         "switching": "Cambiando…",
         "switchingTo": "Actualizando a {version}…",
         "stopping": "Deteniendo…",
-        "needsNewerSCode": "Requiere SCode {required}",
+        "needsNewerCodeg": "Requiere SCode {required}",
         "unsupportedPlatform": "No disponible para esta plataforma",
         "pausedForDevLink": "En pausa · se ejecuta un enlace de desarrollo",
         "disabled": "Desactivada",
@@ -14640,7 +14640,7 @@
         "keepPagesHint": "Cuando vas a otra página, las páginas de esta extensión se quedan como las dejaste. Siguen ejecutándose y usando memoria. Desactivado: una página se cierra en cuanto sales de ella y se vuelve a cargar cuando regresas.",
         "keepPagesFailed": "No se pudo cambiar si las páginas se mantienen abiertas",
         "noOtherSettings": "No tiene más ajustes.",
-        "fromSCode": "Proporcionado por SCode"
+        "fromCodeg": "Proporcionado por SCode"
       },
       "logs": {
         "runtimeWithPid": "{runtime} · pid {pid}",
@@ -14772,7 +14772,7 @@
         "unknown": "Desconocido",
         "disabled": "Desactivada",
         "needsSettings": "Configurar",
-        "needsNewerSCode": "Actualiza SCode",
+        "needsNewerCodeg": "Actualiza SCode",
         "unsupported": "No compatible",
         "paused": "En pausa",
         "cleaning": "Limpiando",

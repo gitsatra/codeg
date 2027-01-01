@@ -9782,7 +9782,7 @@
           "custom": "你的一项自定义技能，从 SCode 的仓库链接到这里。在 SCode 中编辑，所有用到它的智能体都会得到改动。",
           "agent": "智能体自己的技能，在原处编辑；移入 SCode 后，也可以为其他智能体启用。",
           "linkedElsewhere": "指向 SCode 仓库之外某个文件夹的链接。编辑它会改动它指向的文件。",
-          "brokenSCode": "SCode 建的链接，哪儿也不指向。可以修复或删除。",
+          "brokenCodeg": "SCode 建的链接，哪儿也不指向。可以修复或删除。",
           "brokenOther": "不是 SCode 建的链接，哪儿也不指向。可以删除。",
           "unknown": "这个 SCode 没有说明这项技能是谁的。"
         },
@@ -13536,7 +13536,7 @@
     },
     "brief": {
       "title": "晨报",
-      "bySCode": "这份由 codeg 按记录写成——助手没能写。",
+      "byCodeg": "这份由 codeg 按记录写成——助手没能写。",
       "part": {
         "needs": "需要你",
         "tonight": "昨晚做的",
@@ -14258,7 +14258,7 @@
       },
       "panel": {
         "unavailable": "这个面板现在不可用。",
-        "needsNewerSCode": "这个面板需要更新版本的 SCode。"
+        "needsNewerCodeg": "这个面板需要更新版本的 SCode。"
       }
     },
     "FR": {
@@ -14363,7 +14363,7 @@
         "switching": "正在切换…",
         "switchingTo": "正在更新到 {version}…",
         "stopping": "正在停止…",
-        "needsNewerSCode": "需要 SCode {required}",
+        "needsNewerCodeg": "需要 SCode {required}",
         "unsupportedPlatform": "不支持这个平台",
         "pausedForDevLink": "已暂停 · 本地开发链接中",
         "disabled": "已停用",
@@ -14640,7 +14640,7 @@
         "keepPagesHint": "切换到其他页面后，这个扩展的页面仍保持打开，回来时和离开时一样；它们会继续运行并占用内存。关掉后，离开页面就立即关闭，回来时重新加载。",
         "keepPagesFailed": "更改页面后台挂起失败",
         "noOtherSettings": "没有其他设置项。",
-        "fromSCode": "由 SCode 提供"
+        "fromCodeg": "由 SCode 提供"
       },
       "logs": {
         "runtimeWithPid": "{runtime} · pid {pid}",
@@ -14772,7 +14772,7 @@
         "unknown": "未知",
         "disabled": "已停用",
         "needsSettings": "待设置",
-        "needsNewerSCode": "需更新 SCode",
+        "needsNewerCodeg": "需更新 SCode",
         "unsupported": "不支持",
         "paused": "已暂停",
         "cleaning": "清理中",

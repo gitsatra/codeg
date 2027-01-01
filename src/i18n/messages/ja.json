@@ -9782,7 +9782,7 @@
           "custom": "あなたのカスタムスキルで、SCode のストアからここにリンクされています。SCode で編集すると、使っているすべてのエージェントに変更が届きます。",
           "agent": "エージェント自身のスキルです。その場で編集します。SCode に移すと、ほかのエージェントでも有効にできます。",
           "linkedElsewhere": "SCode のストア外のフォルダーへのリンクです。編集するとリンク先のファイルが変わります。",
-          "brokenSCode": "SCode が作ったリンクで、どこも指していません。修復または削除できます。",
+          "brokenCodeg": "SCode が作ったリンクで、どこも指していません。修復または削除できます。",
           "brokenOther": "SCode 以外が作ったリンクで、どこも指していません。削除できます。",
           "unknown": "この SCode はこのスキルが誰のものかを示しませんでした。"
         },
@@ -13536,7 +13536,7 @@
     },
     "brief": {
       "title": "朝のまとめ",
-      "bySCode": "アシスタントが書けなかったため、codeg が記録から作成しました。",
+      "byCodeg": "アシスタントが書けなかったため、codeg が記録から作成しました。",
       "part": {
         "needs": "あなたが必要なこと",
         "tonight": "昨夜の作業",
@@ -14258,7 +14258,7 @@
       },
       "panel": {
         "unavailable": "このパネルは現在利用できません。",
-        "needsNewerSCode": "このパネルには新しいバージョンの SCode が必要です。"
+        "needsNewerCodeg": "このパネルには新しいバージョンの SCode が必要です。"
       }
     },
     "FR": {
@@ -14363,7 +14363,7 @@
         "switching": "切り替え中…",
         "switchingTo": "{version} に更新中…",
         "stopping": "停止中…",
-        "needsNewerSCode": "SCode {required} が必要です",
+        "needsNewerCodeg": "SCode {required} が必要です",
         "unsupportedPlatform": "このプラットフォームには対応していません",
         "pausedForDevLink": "一時停止中 · 開発用リンクが代わりに動作中",
         "disabled": "オフ",
@@ -14640,7 +14640,7 @@
         "keepPagesHint": "別のページに移動しても、この拡張機能のページは離れたときの状態のまま残ります。その間も動作し、メモリを使用します。オフにすると、ページは離れた時点で閉じ、戻ったときに読み込み直します。",
         "keepPagesFailed": "ページを開いたままにする設定を変更できませんでした",
         "noOtherSettings": "ほかの設定はありません。",
-        "fromSCode": "SCode が提供"
+        "fromCodeg": "SCode が提供"
       },
       "logs": {
         "runtimeWithPid": "{runtime} · pid {pid}",
@@ -14772,7 +14772,7 @@
         "unknown": "不明",
         "disabled": "オフ",
         "needsSettings": "設定待ち",
-        "needsNewerSCode": "SCode の更新が必要",
+        "needsNewerCodeg": "SCode の更新が必要",
         "unsupported": "非対応",
         "paused": "一時停止",
         "cleaning": "整理中",
