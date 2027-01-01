@@ -57,7 +57,8 @@ impl Default for VoiceSettings {
             engine: None,
             local: LocalSettings::default(),
             cloud: CloudSettings::default(),
-            language: None,
+            // SCode: Persian is the default dictation language.
+            language: Some("fa".to_string()),
             remove_fillers: true,
             terms: settings_default_terms(),
             polish: PolishSettings::default(),
@@ -76,7 +77,7 @@ impl VoiceSettings {
 /// recognizers get wrong.
 fn settings_default_terms() -> Vec<VoiceTerm> {
     [
-        ("Codeg", &[][..]),
+        ("SCode", &["S code", "ess code"][..]),
         ("worktree", &["work tree", "word tree"][..]),
         ("pnpm", &["p n p m"][..]),
         ("TypeScript", &[][..]),

@@ -18,9 +18,13 @@ import type {
 import { useSaveVoiceChange } from "./use-voice-settings"
 
 /** The model to start with where none was chosen: one that is here already. */
-function readyModel(status: VoiceStatus, locale: string): string | null {
+function readyModel(
+  status: VoiceStatus,
+  locale: string,
+  language: string | null
+): string | null {
   const ready = status.models.filter((m) => m.state === "ready")
-  const recommended = recommendModel(status, locale)
+  const recommended = recommendModel(status, locale, language)
   return (ready.find((m) => m.id === recommended) ?? ready[0])?.id ?? null
 }
 
@@ -54,7 +58,14 @@ export function EngineSection({
       engine: kind,
       local:
         kind === "local" && s.local.modelId === null
-          ? { ...s.local, modelId: readyModel(status, locale) }
+          ? {
+              ...s.local,
+              modelId: readyModel(
+                status,
+                locale,
+                s.language ?? settings.language
+              ),
+            }
           : s.local,
     }))
 

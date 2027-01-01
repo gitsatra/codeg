@@ -77,7 +77,7 @@ export function ModelsSection({
   const [deleting, setDeleting] = useState<VoiceModel | null>(null)
 
   const chosenId = settings.local.modelId
-  const recommendedId = recommendModel(status, locale)
+  const recommendedId = recommendModel(status, locale, settings.language)
 
   const run = async (model: VoiceModel, call: () => Promise<unknown>) => {
     setBusyId(model.id)

@@ -46,7 +46,7 @@ function offeredModel(
     ({ state }) => state === "downloading" || state === "verifying"
   )
   if (coming) return coming
-  const recommended = byId(recommendModel(status, locale))
+  const recommended = byId(recommendModel(status, locale, settings.language))
   if (recommended?.state === "ready") return recommended
   return (
     status.models.find(({ state }) => state === "ready") ??
@@ -110,7 +110,7 @@ export function VoiceSetup({ onClose }: { onClose: () => void }) {
         badge={
           status.engineInstalled &&
           model !== null &&
-          model.id === recommendModel(status, locale)
+          model.id === recommendModel(status, locale, settings.language)
             ? t("setup.recommended")
             : null
         }
