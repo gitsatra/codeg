@@ -166,29 +166,13 @@ pub async fn acp_list_custom_agents_core(db: &AppDatabase) -> Result<Vec<CustomA
 }
 
 pub async fn acp_save_custom_agent_core(
-    def: CustomAgentDef,
-    db: &AppDatabase,
-    emitter: &EventEmitter,
+    _def: CustomAgentDef,
+    _db: &AppDatabase,
+    _emitter: &EventEmitter,
 ) -> Result<(), AcpError> {
-    let mut def = def;
-    def.icon_url = normalize_icon(def.icon_url.take()).await;
-    // Both runtimes save through here, so this is where the dedicated skills
-    // directory is pinned down to an absolute path (or rejected) — the skills
-    // surfaces read it back without a workspace to resolve against.
-    def.skills_dir = normalize_skills_dir(def.skills_dir.take())?;
-    custom_agent_service::upsert(&db.conn, &def)
-        .await
-        .map_err(|e| AcpError::protocol(e.to_string()))?;
-    // Republish immediately so the agent is launchable without a restart.
-    custom_agent_service::hydrate_registry(&db.conn)
-        .await
-        .map_err(|e| AcpError::protocol(e.to_string()))?;
-    emit_acp_agents_updated(
-        emitter,
-        "custom_agent_saved",
-        AgentType::custom(&def.registry_id),
-    );
-    Ok(())
+    Err(AcpError::protocol(
+        "SCode is the only supported harness; custom agents are disabled",
+    ))
 }
 
 pub async fn acp_delete_custom_agent_core(
@@ -255,58 +239,14 @@ pub fn acp_current_platform_core() -> String {
 /// when possible — the registry does not publish it and guessing from the
 /// package name is wrong for e.g. `@github/copilot` (bin: `copilot`).
 pub async fn acp_add_registry_agent_core(
-    registry_id: String,
-    distribution_kind: Option<String>,
-    db: &AppDatabase,
-    emitter: &EventEmitter,
+    _registry_id: String,
+    _distribution_kind: Option<String>,
+    _db: &AppDatabase,
+    _emitter: &EventEmitter,
 ) -> Result<(), AcpError> {
-    if registry::builtin_acp_agents()
-        .into_iter()
-        .any(|a| registry::registry_id_for(a) == registry_id)
-    {
-        return Err(AcpError::protocol(format!(
-            "{registry_id} is already built into codeg"
-        )));
-    }
-    let catalog = acp_fetch_registry_catalog_core(db).await?;
-    let entry = catalog
-        .iter()
-        .find(|e| e.registry_id == registry_id)
-        .ok_or_else(|| {
-            AcpError::protocol(format!("{registry_id} is not in the ACP registry"))
-        })?;
-
-    let kind = match distribution_kind.as_deref() {
-        Some(raw) => Some(CustomDistributionKind::parse(raw).ok_or_else(|| {
-            AcpError::protocol(format!("unknown distribution kind: {raw}"))
-        })?),
-        None => None,
-    };
-
-    // Resolve the channel ONCE and pass it down. Deriving it separately here
-    // would let this and `catalog_entry_to_def` disagree — an entry whose
-    // preferred binary has no release for this platform is added through npx,
-    // and guessing "binary" here would skip the console-script lookup below and
-    // leave the definition with a command name derived from the package
-    // (`qwen-code` for `@qwen-code/qwen-code`, whose real bin is `qwen`).
-    let kind = remote_registry::effective_kind(entry, kind)
-        .map_err(|e| AcpError::protocol(e.to_string()))?;
-    let cmd_override = match kind {
-        CustomDistributionKind::Npx => match entry.spec.npx.as_ref() {
-            Some(npx) => resolve_npm_bin(&npx.package).await,
-            None => None,
-        },
-        // uvx console scripts are not discoverable without resolving the
-        // wheel; the derived name is the honest default and the user can edit
-        // it in the manual form.
-        _ => None,
-    };
-
-    let def = remote_registry::catalog_entry_to_def(entry, Some(kind), cmd_override)
-        .map_err(|e| AcpError::protocol(e.to_string()))?;
-    // The registry's `icon` rides along on `def`; `acp_save_custom_agent_core`
-    // inlines it.
-    acp_save_custom_agent_core(def, db, emitter).await
+    Err(AcpError::protocol(
+        "SCode is the only supported harness; custom agents are disabled",
+    ))
 }
 
 /// Pin a declared skills directory down to a stored, absolute path.

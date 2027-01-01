@@ -438,7 +438,7 @@ impl fmt::Display for AgentType {
             AgentType::Hermes => write!(f, "Hermes Agent"),
             AgentType::CodeBuddy => write!(f, "CodeBuddy"),
             AgentType::KimiCode => write!(f, "Kimi Code"),
-            AgentType::Pi => write!(f, "Pi"),
+            AgentType::Pi => write!(f, "SCode"),
             AgentType::Grok => write!(f, "Grok"),
             AgentType::Cursor => write!(f, "Cursor"),
             AgentType::DeepSeek => write!(f, "DeepSeek Harness"),

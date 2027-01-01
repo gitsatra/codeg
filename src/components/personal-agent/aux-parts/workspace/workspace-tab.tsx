@@ -34,7 +34,7 @@ import {
   workTargetOf,
 } from "../../shared"
 import { BotAvatar } from "../../bot-avatar"
-import { LadderChip } from "../../task-strip"
+import { LadderChip, WorkStopButton } from "../../task-strip"
 import { ROW_AVATAR_SIZE } from "../activity/work-cards"
 import { useWork, useNow } from "../use-work"
 
@@ -147,17 +147,20 @@ export function WorkspaceTab({
                     </span>
                   </div>
                 </div>
-                {canOpen ? (
-                  <Button
-                    size="xs"
-                    variant="outline"
-                    className="shrink-0"
-                    data-pa-workspace-open={d.id}
-                    onClick={() => openWork(target)}
-                  >
-                    {t("viewSession")}
-                  </Button>
-                ) : null}
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <WorkStopButton d={d} from="page" />
+                  {canOpen ? (
+                    <Button
+                      size="xs"
+                      variant="outline"
+                      className="shrink-0"
+                      data-pa-workspace-open={d.id}
+                      onClick={() => openWork(target)}
+                    >
+                      {t("viewSession")}
+                    </Button>
+                  ) : null}
+                </div>
               </div>
             </Card>
           )

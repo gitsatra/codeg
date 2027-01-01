@@ -2039,6 +2039,9 @@ export interface PersonalAgentSettings {
   /** 0 = no limit. */
   dispatch_concurrency: number
   skill_enabled: boolean
+  /** Projects this assistant may watch and target; absent follows the
+   *  account's project scope. */
+  projects?: "all" | number[] | null
   /** The UI language the owner last saved from — kept by the backend (the
    *  dialog sends its `locale` beside the settings), for the template files
    *  of a working directory made anew. */

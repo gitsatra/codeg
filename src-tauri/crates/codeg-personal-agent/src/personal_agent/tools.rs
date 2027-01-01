@@ -151,10 +151,10 @@ async fn answer(engine: &Arc<PersonalAgentEngine>, tool: &str, args: Value) -> T
             let folders = crate::db::service::folder_service::list_all_folder_details(&db.conn)
                 .await
                 .unwrap_or_default();
-            // Open in the workspace, and kept an eye on (`prefs.projects`).
+            // Open in the workspace, and kept an eye on by this assistant.
             let open: std::collections::HashSet<i32> =
                 super::projects::eligible_projects(db).await.iter().map(|f| f.id).collect();
-            let scope = engine.prefs().await.projects;
+            let scope = engine.project_scope().await;
             let rows: Vec<Value> = folders
                 .iter()
                 .filter(|f| f.kind == FolderKind::Regular && f.parent_id.is_none())

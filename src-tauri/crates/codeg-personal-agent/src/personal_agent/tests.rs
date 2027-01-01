@@ -597,6 +597,44 @@ async fn dispatch_runs_on_its_own_work_agent_and_takes_real_projects() {
 }
 
 #[tokio::test]
+async fn assistant_project_assignment_limits_dispatch_targets() {
+    let (engine, tmp) = configured().await;
+    let p1_path = tmp.path().join("one");
+    let p2_path = tmp.path().join("two");
+    std::fs::create_dir_all(&p1_path).unwrap();
+    std::fs::create_dir_all(&p2_path).unwrap();
+    let p1 = crate::db::test_helpers::seed_folder(&engine.db, &p1_path.to_string_lossy()).await;
+    let p2 = crate::db::test_helpers::seed_folder(&engine.db, &p2_path.to_string_lossy()).await;
+
+    engine
+        .apply_settings(&[change("own.projects", serde_json::json!([p2]))])
+        .await
+        .unwrap();
+    assert_eq!(
+        engine.project_scope().await,
+        crate::models::personal_agent_prefs::ProjectScope::Only(vec![p2])
+    );
+    let err = engine
+        .validate_dispatch(&request(DispatchMode::Session, Some(p1)))
+        .await
+        .unwrap_err();
+    assert!(err.contains("not assigned"), "{err}");
+    assert!(engine
+        .validate_dispatch(&request(DispatchMode::Session, Some(p2)))
+        .await
+        .is_ok());
+
+    engine
+        .apply_settings(&[change("own.projects", serde_json::json!("all"))])
+        .await
+        .unwrap();
+    assert!(engine
+        .validate_dispatch(&request(DispatchMode::Session, Some(p1)))
+        .await
+        .is_ok());
+}
+
+#[tokio::test]
 async fn a_dispatch_is_recorded_with_its_card_and_ledger_entry() {
     let (engine, _tmp) = configured().await;
     role_assistant(&engine, "Coder", true).await;

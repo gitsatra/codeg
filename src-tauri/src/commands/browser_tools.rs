@@ -7,12 +7,10 @@
 //! server mode too — where it is simply always answered "no" at the point of
 //! use, there being no native tabs there.
 //!
-//! **Off by default**, unlike the other two read-only tool groups. Those hand
-//! an agent codeg's own state; this one hands it a listing of the sites the
-//! user has open right now, which is the sort of thing that should be a
-//! decision rather than a default. Sharing an individual page is a second,
-//! per-tab decision on top of it (`crate::browser::agent`) — this switch only
-//! decides whether the tools exist.
+//! **On by default** so every SCode assistant can use the built-in browser
+//! out of the box. Sharing an individual page is still a separate, per-tab
+//! decision (`crate::browser::agent`), and `browser_eval` stays off by
+//! default: this switch only decides whether the browser tools exist.
 
 use sea_orm::DatabaseConnection;
 use serde::{Deserialize, Serialize};
@@ -31,13 +29,22 @@ pub const KEY_BROWSER_TOOLS_ENABLED: &str = "browser_tools.enabled";
 /// not said anything about the second.
 pub const KEY_BROWSER_TOOLS_EVAL_ENABLED: &str = "browser_tools.eval_enabled";
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct BrowserToolsSettings {
     pub enabled: bool,
     /// Off by default, and meaningless while `enabled` is off — the tool is
     /// part of the browser group, so the group switch covers it too.
     #[serde(default)]
     pub eval: bool,
+}
+
+impl Default for BrowserToolsSettings {
+    fn default() -> Self {
+        Self {
+            enabled: true,
+            eval: false,
+        }
+    }
 }
 
 impl BrowserToolsSettings {
@@ -53,7 +60,7 @@ impl BrowserToolsSettings {
 }
 
 /// Read the persisted keys from `app_metadata`, falling back to the defaults
-/// (both off) for a missing or malformed value. Never errors hard.
+/// (browser on, eval off) for a missing or malformed value. Never errors hard.
 pub async fn load_browser_tools_settings(conn: &DatabaseConnection) -> BrowserToolsSettings {
     let mut settings = BrowserToolsSettings::default();
     if let Ok(Some(raw)) = app_metadata_service::get_value(conn, KEY_BROWSER_TOOLS_ENABLED).await {
@@ -208,13 +215,11 @@ pub async fn set_browser_tools_settings(
 mod tests {
     use super::*;
 
-    /// The default is the one thing about this setting worth pinning: a user
-    /// who never opens the switch has not handed anyone a list of the sites
-    /// they have open, and certainly has not said an agent may run code in
-    /// them.
+    /// The browser group is on by default for assistants; running code in a
+    /// page (`browser_eval`) remains an explicit opt-in.
     #[test]
-    fn agents_cannot_see_the_browser_until_someone_says_so() {
-        assert!(!BrowserToolsSettings::default().enabled);
+    fn browser_tools_are_on_but_eval_stays_off_by_default() {
+        assert!(BrowserToolsSettings::default().enabled);
         assert!(!BrowserToolsSettings::default().eval);
     }
 

@@ -465,8 +465,10 @@ impl PersonalAgentEngine {
         {
             return Err("this card was answered already".into());
         }
+        let mut prefs = self.prefs().await;
+        prefs.projects = self.project_scope().await;
         let projects: Vec<Project> =
-            super::projects::watched_projects(&self.db, &self.prefs().await)
+            super::projects::watched_projects(&self.db, &prefs)
                 .await
                 .iter()
                 .map(|f| Project {
@@ -490,8 +492,10 @@ impl PersonalAgentEngine {
 
     /// Of the projects a first-thing card looks in, the ones still watched.
     async fn still_watched(&self, projects: Vec<Project>) -> Vec<Project> {
+        let mut prefs = self.prefs().await;
+        prefs.projects = self.project_scope().await;
         let watched: HashSet<i32> =
-            super::projects::watched_projects(&self.db, &self.prefs().await)
+            super::projects::watched_projects(&self.db, &prefs)
                 .await
                 .iter()
                 .map(|f| f.id)

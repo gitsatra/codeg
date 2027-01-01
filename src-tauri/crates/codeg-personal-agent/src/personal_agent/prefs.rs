@@ -58,6 +58,7 @@ const OWN_ITEMS: &[&str] = &[
     "handoff_budget_chars",
     "dispatch_concurrency",
     "skill_enabled",
+    "projects",
 ];
 
 /// One item to change: `prefs.<item>` (or `prefs.automation_level`, which
@@ -134,6 +135,19 @@ fn check_own(item: &str, value: &Value) -> Result<Value, String> {
             .as_bool()
             .map(Value::from)
             .ok_or_else(|| "`skill_enabled` takes true or false".to_string()),
+        "projects" => {
+            if value.is_null() {
+                Ok(Value::Null)
+            } else {
+                ProjectScope::from_json(value)
+                    .ok_or_else(|| {
+                        "`projects` takes \"all\" or a list of project ids from `project_list`"
+                            .to_string()
+                    })?
+                    .checked()
+                    .map(|scope| scope.to_json())
+            }
+        }
         "compact_command" => match value {
             Value::Null => Ok(Value::Null),
             Value::String(s) if s.trim().is_empty() => Ok(Value::Null),
@@ -281,6 +295,20 @@ impl PersonalAgentEngine {
 
     pub async fn prefs(&self) -> Prefs {
         self.account().await.prefs
+    }
+
+    /// The projects this assistant may watch and target: its own assignment
+    /// when set, otherwise the account's `prefs.projects`.
+    pub(super) async fn project_scope(&self) -> ProjectScope {
+        if let Some(scope) = self
+            .agent_row()
+            .await
+            .map(|row| settings_of(&row))
+            .and_then(|s| s.projects)
+        {
+            return scope;
+        }
+        self.prefs().await.projects
     }
 
     /// Check `changes` against what is stored: each item, what it is and

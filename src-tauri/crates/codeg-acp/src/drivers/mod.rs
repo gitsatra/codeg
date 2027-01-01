@@ -7,7 +7,6 @@
 //! - [`error_output`]: what each connection's CLI writes to stderr.
 //! - [`unknown`]: what a CLI says that Codeg doesn't know.
 
-use std::sync::Arc;
 use std::time::Duration;
 
 use crate::driver::registry::register;
@@ -78,13 +77,8 @@ pub(crate) fn refuses_history(text: &str) -> bool {
 /// for the trust store, the sign-in and the sign-in probe to share.
 pub fn register_builtin() -> CodexPool {
     let pool = CodexPool::new(PoolConfig::default());
-    register(AgentType::ClaudeCode, claude::factory());
-    register(
-        AgentType::Codex,
-        Arc::new(codex::CodexFactory::new(pool.clone())),
-    );
+    // SCode (on Pi) is the only supported harness; no other native driver is
+    // registered, so a stale conversation cannot launch one either.
     register(AgentType::Pi, pi::factory());
-    register(AgentType::OpenCode, opencode::factory());
-    register(AgentType::ZCode, zcode::factory());
     pool
 }

@@ -40,6 +40,7 @@ pub mod items;
 pub mod limits;
 pub mod requests;
 pub mod scope;
+pub mod scode;
 pub mod session;
 pub mod source;
 pub mod transport;
@@ -818,16 +819,25 @@ impl PiDriver {
         servers: &[McpServer],
     ) -> Result<(), DriverError> {
         let root = self.extension_root.clone();
-        let written = tokio::task::spawn_blocking(move || extension::ensure(&root))
-            .await
-            .unwrap_or_else(|error| Err(std::io::Error::other(error.to_string())));
-        let file = written.map_err(|error| {
+        let agent_dir = trust::agent_dir(&self.launch);
+        let written = tokio::task::spawn_blocking(move || {
+            if let Some(dir) = agent_dir {
+                scode::ensure_settings(&dir)?;
+            }
+            let codeg = extension::ensure(&root)?;
+            let scode = scode::ensure(&root)?;
+            Ok::<_, std::io::Error>((codeg, scode))
+        })
+        .await
+        .unwrap_or_else(|error| Err(std::io::Error::other(error.to_string())));
+        let (file, scode_entry) = written.map_err(|error| {
             DriverError::failed(limits::transport_failure(format!(
-                "could not write codeg's pi extension under {}: {error}",
+                "could not write Codeg's Pi extensions under {}: {error}",
                 self.extension_root.display()
             )))
         })?;
         extension::apply(spec, &file, servers);
+        scode::apply(spec, &scode_entry);
         Ok(())
     }
 

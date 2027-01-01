@@ -345,40 +345,15 @@ pub fn current_platform() -> &'static str {
     }
 }
 
-/// The twenty-one built-in agents. Excludes user-registered custom agents — use
-/// [`all_acp_agents`] for the live set.
+/// The supported harness: SCode, driven through Pi. Every other built-in
+/// and custom ACP agent is intentionally unavailable in SatraCode.
 pub fn builtin_acp_agents() -> Vec<AgentType> {
-    vec![
-        AgentType::ClaudeCode,
-        AgentType::Codex,
-        AgentType::Gemini,
-        AgentType::OpenClaw,
-        AgentType::OpenCode,
-        AgentType::Cline,
-        AgentType::Hermes,
-        AgentType::CodeBuddy,
-        AgentType::KimiCode,
-        AgentType::Pi,
-        AgentType::Grok,
-        AgentType::Cursor,
-        AgentType::DeepSeek,
-        AgentType::Qoder,
-        AgentType::Antigravity,
-        AgentType::Kiro,
-        AgentType::ZCode,
-        AgentType::Trae,
-        AgentType::CommandCode,
-        AgentType::MiniMaxCode,
-        AgentType::Copilot,
-    ]
+    vec![AgentType::Pi]
 }
 
-/// Every agent codeg can currently drive: the twenty-one built-ins followed by
-/// the user's registered custom ACP agents (sorted by id).
+/// Every agent codeg can currently drive: SCode only.
 pub fn all_acp_agents() -> Vec<AgentType> {
-    let mut agents = builtin_acp_agents();
-    agents.extend(crate::acp::custom_registry::all());
-    agents
+    builtin_acp_agents()
 }
 
 pub fn from_registry_id(id: &str) -> Option<AgentType> {
@@ -392,7 +367,7 @@ pub fn from_registry_id(id: &str) -> Option<AgentType> {
         "hermes" => Some(AgentType::Hermes),
         "codebuddy-code" => Some(AgentType::CodeBuddy),
         "kimi-code" => Some(AgentType::KimiCode),
-        "pi-acp" => Some(AgentType::Pi),
+        "pi-acp" | "scode" => Some(AgentType::Pi),
         "grok-build" => Some(AgentType::Grok),
         "cursor" => Some(AgentType::Cursor),
         "deepseek-acp" => Some(AgentType::DeepSeek),
@@ -3458,8 +3433,8 @@ pub fn get_agent_meta(agent_type: AgentType) -> AcpAgentMeta {
             // Pi has no MCP client of its own; its servers reach it through an
             // extension (the catalog's `mcp_delivery`), not a session request.
             supports_mcp: true,
-            name: "Pi",
-            description: "Self-extensible coding agent",
+            name: "SCode",
+            description: "SCode — the built-in coding assistant on Pi",
             distribution: AgentDistribution::Native { cmd: "pi" },
         },
         AgentType::Grok => AcpAgentMeta {

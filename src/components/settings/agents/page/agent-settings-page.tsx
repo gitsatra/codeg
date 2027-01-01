@@ -10,7 +10,7 @@ import {
 } from "react"
 import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
-import { CircleArrowUp, Loader2, Plus, RefreshCw, Sparkles } from "lucide-react"
+import { CircleArrowUp, Loader2, RefreshCw, Sparkles } from "lucide-react"
 import { toast } from "sonner"
 
 import { SettingsError } from "@/components/shared/settings-section"
@@ -398,7 +398,6 @@ export function AcpAgentSettings({
             rechecking={rechecking}
             upgradeAll={actions.upgradeAll}
             onRecheckAll={recheckAll}
-            onAddCustomAgent={actions.addCustomAgent}
           />
         ),
         recheckAll,
@@ -466,12 +465,10 @@ function Toolbar({
   rechecking,
   upgradeAll,
   onRecheckAll,
-  onAddCustomAgent,
 }: {
   rechecking: boolean
   upgradeAll: UpgradeAll | null
   onRecheckAll: () => void
-  onAddCustomAgent: () => void
 }) {
   const t = useTranslations("AcpAgentSettings")
   const label = (text: string) => (
@@ -537,16 +534,6 @@ function Toolbar({
         >
           <Sparkles aria-hidden />
           {label(t("setUpAgents"))}
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          title={t("addCustomAgent")}
-          onClick={onAddCustomAgent}
-        >
-          <Plus aria-hidden />
-          {label(t("addCustomAgent"))}
         </Button>
       </div>
     </div>

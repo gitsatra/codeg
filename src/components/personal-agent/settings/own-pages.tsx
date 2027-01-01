@@ -13,6 +13,7 @@ import { useLocale, useTranslations } from "next-intl"
 import {
   FileText,
   FolderCog,
+  FolderGit2,
   Gauge,
   Loader2,
   PenLine,
@@ -28,6 +29,7 @@ import {
   SettingRow,
 } from "@/components/shared/setting-card"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { personalAgentSetWorkdir } from "@/lib/api"
@@ -36,6 +38,7 @@ import type { PersonalAgentInfo } from "@/lib/types"
 
 import { PersonaFiles } from "../persona-files"
 import { useSettingsPatch } from "./use-settings"
+import { useWatchableProjects } from "./use-projects"
 
 interface OwnPageProps {
   agent: PersonalAgentInfo
@@ -124,9 +127,25 @@ function NumberField({
 export function AdvancedPage({ agent, bot, disabled }: OwnPageProps) {
   const t = useTranslations("PersonalAgent.settings")
   const tw = useTranslations("PersonalAgent.settings.workdir")
+  const tp = useTranslations("PersonalAgent.settings.projects")
   const locale = useLocale()
   const { patch } = useSettingsPatch(bot)
+  const projects = useWatchableProjects(true)
   const s = agent.settings
+  const scope = s.projects ?? "all"
+  const allProjects = scope === "all"
+  const picked = new Set(
+    Array.isArray(scope) ? scope : (projects ?? []).map((p) => p.id)
+  )
+  const setProjects = (value: "all" | number[]) => own("projects", value)
+  const toggleProject = (id: number, checked: boolean) => {
+    if (allProjects) {
+      if (!checked)
+        setProjects((projects ?? []).map((p) => p.id).filter((x) => x !== id))
+      return
+    }
+    setProjects(checked ? [...picked, id] : [...picked].filter((x) => x !== id))
+  }
   const [command, setCommand] = useState<string | null>(null)
   const [path, setPath] = useState<string | null>(null)
   const [moving, setMoving] = useState(false)
@@ -192,6 +211,57 @@ export function AdvancedPage({ agent, bot, disabled }: OwnPageProps) {
         </SettingRow>
       </SettingCard>
       <SettingNote icon={Shrink}>{t("compactionNote")}</SettingNote>
+      <SettingCard data-pa-own-projects>
+        <SettingRow
+          icon={FolderGit2}
+          title={tp("scope")}
+          description={tp("about")}
+          htmlFor="pa-own-projects-all"
+          control={
+            <Button
+              id="pa-own-projects-all"
+              size="xs"
+              variant="secondary"
+              disabled={disabled || allProjects}
+              onClick={() => setProjects("all")}
+            >
+              {tp("all")}
+            </Button>
+          }
+        />
+        {projects == null ? (
+          <div className="flex items-center gap-2 p-3 text-xs text-muted-foreground">
+            <Loader2 className="size-3.5 animate-spin" aria-hidden />
+            {tp("loading")}
+          </div>
+        ) : projects.length === 0 ? (
+          <div className="p-3 text-sm text-muted-foreground">{tp("empty")}</div>
+        ) : (
+          projects.map((p) => {
+            const id = `pa-own-project-${p.id}`
+            return (
+              <div
+                key={p.id}
+                className="flex items-center gap-2.5 px-3 py-2"
+                data-pa-own-project={p.id}
+              >
+                <Checkbox
+                  id={id}
+                  checked={allProjects || picked.has(p.id)}
+                  disabled={disabled}
+                  onCheckedChange={(c) => toggleProject(p.id, c === true)}
+                />
+                <label htmlFor={id} className="min-w-0 flex-1 cursor-pointer">
+                  <span className="block truncate text-sm">{p.name}</span>
+                  <span className="block truncate text-xs text-muted-foreground">
+                    {p.path}
+                  </span>
+                </label>
+              </div>
+            )
+          })
+        )}
+      </SettingCard>
       <SettingCard>
         <SettingRow
           icon={Gauge}

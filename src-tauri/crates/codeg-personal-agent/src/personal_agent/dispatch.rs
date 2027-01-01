@@ -758,6 +758,11 @@ impl PersonalAgentEngine {
                         "#{id} is not a project folder that can be targeted; use project_list"
                     ));
                 }
+                if !self.project_scope().await.covers(folder.id) {
+                    return Err(format!(
+                        "project #{id} is not assigned to this assistant; pick one from project_list"
+                    ));
+                }
                 #[cfg(test)]
                 let checked = !self
                     .folders_trusted_for_test

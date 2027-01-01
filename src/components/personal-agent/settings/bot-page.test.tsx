@@ -24,6 +24,7 @@ const api = vi.hoisted(() => ({
   personalAgentRosterAct: vi.fn(async () => {}),
   personalAgentSetWorkdir: vi.fn(),
   personalAgentSave: vi.fn(),
+  personalAgentMeetProjects: vi.fn(async () => []),
 }))
 vi.mock("@/lib/api", () => api)
 vi.mock("@/lib/platform", () => ({
@@ -253,6 +254,27 @@ describe("an assistant's own page", () => {
       expect(api.personalAgentSettingsPatch).toHaveBeenCalledWith(
         [{ key: "own.dispatch_concurrency", value: 5 }],
         7
+      )
+    )
+  })
+
+  it("assigns the assistant its own projects from Advanced", async () => {
+    api.personalAgentMeetProjects.mockResolvedValue([
+      { id: 1, name: "One", path: "/tmp/one" },
+      { id: 2, name: "Two", path: "/tmp/two" },
+    ])
+    ctx.snapshot = snapshot({ id: 1, name: "Nova", kind: "primary" })
+    usePersonalAgentUi.getState().openBotPage("advanced")
+    draw()
+    const first = await screen.findByRole("checkbox", { name: /One/ })
+    const second = screen.getByRole("checkbox", { name: /Two/ })
+    expect(first).toBeChecked()
+    expect(second).toBeChecked()
+    fireEvent.click(first)
+    await waitFor(() =>
+      expect(api.personalAgentSettingsPatch).toHaveBeenCalledWith(
+        [{ key: "own.projects", value: [2] }],
+        null
       )
     )
   })

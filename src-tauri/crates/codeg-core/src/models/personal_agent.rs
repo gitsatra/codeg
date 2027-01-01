@@ -12,6 +12,7 @@ use serde::{Deserialize, Serialize};
 use super::agent::AgentType;
 use super::assistant::{AssistantAgentConfig, AssistantLabelSnapshot};
 use super::personal_agent_bots::BotAvatar;
+use super::personal_agent_prefs::ProjectScope;
 use super::system::AppLocale;
 use codeg_protocol::acp::delegation::types::AgentDelegationDefaults;
 use codeg_protocol::agent::AgentInstanceId;
@@ -79,6 +80,10 @@ pub struct PersonalAgentSettings {
     /// installed into the working directory.
     #[serde(default = "default_true")]
     pub skill_enabled: bool,
+    /// The projects this assistant may watch and target. `None` follows the
+    /// account's `prefs.projects`; `Some` assigns this assistant its own list.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub projects: Option<ProjectScope>,
     /// The language of the UI the owner last saved these settings from — no
     /// field of the dialog: codeg keeps it so that what it writes for the
     /// owner without a request from the UI (the template files of a working
@@ -96,6 +101,7 @@ impl Default for PersonalAgentSettings {
             handoff_budget_chars: DEFAULT_HANDOFF_BUDGET_CHARS,
             dispatch_concurrency: DEFAULT_DISPATCH_CONCURRENCY,
             skill_enabled: true,
+            projects: None,
             locale: None,
         }
     }
@@ -129,6 +135,7 @@ pub const OWN_KEYS: &[&str] = &[
     "handoff_budget_chars",
     "dispatch_concurrency",
     "skill_enabled",
+    "projects",
     "locale",
 ];
 

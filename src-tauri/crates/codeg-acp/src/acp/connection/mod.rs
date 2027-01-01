@@ -572,6 +572,14 @@ pub async fn spawn_agent_connection(
     history: Option<Arc<dyn crate::driver::shell::HistorySource>>,
 ) -> Result<tokio::sync::oneshot::Receiver<()>, AcpError> {
     let agent_type = resolved.instance.kind();
+    // SCode (on Pi) is the only supported harness. Refuse any stale
+    // conversation or configuration that asks for another one.
+    if agent_type != codeg_protocol::models::agent::AgentType::Pi {
+        return Err(AcpError::protocol(format!(
+            "SCode is the only supported harness; cannot launch {}",
+            agent_type.as_wire()
+        )));
+    }
     // The account the connection is marked with: the one its launch was
     // resolved for, which is the one the manager was asked to spawn.
     let instance = seed

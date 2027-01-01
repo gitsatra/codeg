@@ -87,15 +87,15 @@ interface AgentToolValues {
 
 /**
  * What the switches show until the load lands — and what a group that failed to
- * load keeps showing. Mirrors the Rust-side defaults (feedback and the two
- * read-only lookups ship on; the two writers ship off), so the panel doesn't flip
- * under the user a beat after it opens.
+ * load keeps showing. Mirrors the Rust-side defaults (feedback, the lookups and
+ * the built-in browser group ship on; eval and the writers ship off), so the
+ * panel doesn't flip under the user a beat after it opens.
  */
 const DEFAULTS: AgentToolValues = {
   feedback: true,
   question: true,
   sessionInfo: true,
-  browserTools: false,
+  browserTools: true,
   browserEval: false,
   computer: false,
   automations: false,
