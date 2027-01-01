@@ -1600,7 +1600,7 @@ export const AGENT_LABELS: Record<BuiltinAgentType, string> = {
   code_buddy: "CodeBuddy",
   kimi_code: "Kimi Code",
   minimax_code: "MiniMax Code",
-  pi: "Pi",
+  pi: "SCode",
   grok: "Grok",
   cursor: "Cursor",
   deepseek: "DeepSeek Harness",

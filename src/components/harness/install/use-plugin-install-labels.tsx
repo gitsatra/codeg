@@ -96,7 +96,7 @@ const HOST_NAMES: Record<string, string> = {
   cursor: "Cursor",
   gemini: "Gemini CLI",
   copilot: "GitHub Copilot",
-  pi: "Pi",
+  pi: "SCode",
   kimi: "Kimi Code",
   antigravity: "Antigravity",
   devin: "Devin",

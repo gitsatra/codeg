@@ -172,7 +172,7 @@ describe("AgentGuide visibility", () => {
     expect(rows[0]).toHaveTextContent("Claude Code")
     expect(rows[0]).toHaveTextContent("Needs sign-in")
     expect(rows[1]).toHaveTextContent("Codex")
-    expect(rows[2]).toHaveTextContent("Pi")
+    expect(rows[2]).toHaveTextContent("SCode")
   })
 
   it("stays hidden when an agent is already ready", async () => {

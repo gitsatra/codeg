@@ -225,7 +225,7 @@ describe("AgentInstallDialog plan", () => {
       })
     api.applyReadinessFix.mockResolvedValue(notInstalled("pi"))
     renderDialog({ instance: "pi" })
-    const dialog = await openedDialog("Install Pi")
+    const dialog = await openedDialog("Install SCode")
 
     expect(dialog).toHaveTextContent("npm package")
     expect(dialog).toHaveTextContent("Node.js: missing")

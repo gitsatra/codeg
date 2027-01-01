@@ -354,7 +354,7 @@ describe("Agents step", () => {
     expect(names).toHaveLength(6)
     expect(names[0]).toContain("Claude Code")
     expect(names[1]).toContain("Codex")
-    expect(names[2]).toContain("Pi")
+    expect(names[2]).toContain("SCode")
     expect(names[3]).toContain("OpenCode")
     expect(names[4]).toContain("Gemini CLI")
     expect(names[5]).toContain("Grok")

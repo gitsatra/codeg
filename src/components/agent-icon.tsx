@@ -334,7 +334,7 @@ const PiColorIcon = memo(function PiColorIcon({ size = "1em" }: IconProps) {
       width={size}
       xmlns="http://www.w3.org/2000/svg"
     >
-      <title>Pi</title>
+      <title>SCode</title>
       <rect width="24" height="24" rx="5.3" fill="#000000" />
       <g fill="#FFFFFF" transform="translate(0.922 0.922) scale(0.027693)">
         <path

@@ -100,7 +100,7 @@ describe("one of Pi's own providers", () => {
     const { onClose } = await open(builtIn("gpt-4", "high"))
     expect(
       await screen.findByText(
-        "gpt-4 doesn't offer High, so Pi runs it at Off. Models that offer High still get it."
+        "gpt-4 doesn't offer High, so SCode runs it at Off. Models that offer High still get it."
       )
     ).toBeInTheDocument()
     fireEvent.change(screen.getByLabelText("API key"), {
@@ -120,14 +120,14 @@ describe("one of Pi's own providers", () => {
     [
       "always-thinks",
       "off",
-      "always-thinks doesn't offer Off, so Pi runs it at Minimal. Models that offer Off still get it.",
+      "always-thinks doesn't offer Off, so SCode runs it at Minimal. Models that offer Off still get it.",
     ],
     [
       "gpt-5.6-sol",
       "max",
       "gpt-5.6-sol offers: Off · Low · Medium · High · Extra high · Max.",
     ],
-    ["gpt-9-unknown", "high", /^Pi doesn't list this model for this provider/],
+    ["gpt-9-unknown", "high", /^SCode doesn't list this model for this provider/],
   ])("says what Pi offers for %s", async (model, level, text) => {
     await open(builtIn(model, level))
     expect(await screen.findByText(text)).toBeInTheDocument()
@@ -141,10 +141,10 @@ describe("one of Pi's own providers", () => {
     await open(builtIn())
     expect(
       await screen.findByText(
-        "Couldn't ask Pi which thinking levels this model offers."
+        "Couldn't ask SCode which thinking levels this model offers."
       )
     ).toBeInTheDocument()
-    expect(screen.queryByText(/^Pi doesn't list/)).toBeNull()
+    expect(screen.queryByText(/^SCode doesn't list/)).toBeNull()
   })
 
   it("follows the model being typed, whenever Pi's answer arrives", async () => {
@@ -236,7 +236,7 @@ describe("Pi's files", () => {
     })
     showSection(agentPage(agent), <PiWay onClose={() => {}} />)
     expect(
-      screen.getByText(/^Use an absolute Pi agent directory/)
+      screen.getByText(/^Use an absolute SCode agent directory/)
     ).toBeInTheDocument()
     expect(loadPiConfig).not.toHaveBeenCalled()
     expect(screen.queryByRole("button", { name: "Save" })).toBeNull()
@@ -247,7 +247,7 @@ describe("Pi's files", () => {
     const agent = agentInfo({ agent_type: "pi", name: "Pi" })
     showSection(agentPage(agent), <PiWay onClose={() => {}} />)
     expect(
-      await screen.findByText("Couldn't read Pi's settings: no permission")
+      await screen.findByText("Couldn't read SCode's settings: no permission")
     ).toBeInTheDocument()
   })
 })

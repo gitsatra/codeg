@@ -73,7 +73,7 @@ const SOURCE_NAME: Record<UsageSource, string> = {
   cursor: "Cursor",
   gemini: "Gemini",
   opencode: "OpenCode Go",
-  pi: "Pi",
+  pi: "SCode",
   // Only when nothing names the source: the backend always sends its
   // English title as `provider_name`, and `useReportTitle` names it first.
   extension: "Extension",
