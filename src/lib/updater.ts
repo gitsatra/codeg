@@ -131,6 +131,13 @@ export function subscribeAppUpdateState(
  * current snapshot; progress arrives via {@link subscribeAppUpdateState}. The
  * download runs detached in the backend, so it is not bound to this call's
  * lifetime. */
+/**
+ * SatraCode fork: upstream Codeg auto-updates are disabled. The owner reviews
+ * upstream GitHub changes manually and applies them to this codebase; the app
+ * never polls, downloads, or installs upstream releases.
+ */
+export const UPSTREAM_UPDATES_DISABLED = true
+
 export function startAppUpdate(): Promise<AppUpdateState> {
   return getTransport().call<AppUpdateState>("perform_app_update")
 }

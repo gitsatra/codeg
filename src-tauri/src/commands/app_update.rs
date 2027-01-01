@@ -41,6 +41,12 @@ pub async fn perform_app_update(
     app: tauri::AppHandle,
     state: tauri::State<'_, AppUpdateStateHandle>,
 ) -> Result<AppUpdateState, AppCommandError> {
+    // SatraCode fork: never download or install upstream releases.
+    let _ = (&app, &state);
+    return Err(AppCommandError::invalid_input(
+        "Upstream updates are disabled in this fork",
+    ));
+    #[allow(unreachable_code)]
     let handle = state.inner().clone();
     let emitter = EventEmitter::from_app(&app);
 

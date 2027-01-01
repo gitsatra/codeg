@@ -263,6 +263,11 @@ fn server_self_update_blocker() -> Option<AppCommandError> {
 pub async fn check_app_update(
     Extension(state): Extension<Arc<AppState>>,
 ) -> Result<Json<AppUpdateCheckResult>, AppCommandError> {
+    // SatraCode fork: never contact the upstream release manifest.
+    let _ = &state;
+    return Err(AppCommandError::invalid_input(
+        "Upstream updates are disabled in this fork",
+    ));
     use crate::update::{runtime, version};
 
     let current_version = env!("CARGO_PKG_VERSION").to_string();
@@ -336,17 +341,17 @@ pub async fn app_update_status(
     Extension(state): Extension<Arc<AppState>>,
 ) -> Json<ServerUpdateStatus> {
     use crate::update::runtime;
-    let rollback = server_rollback(&state).await;
+    let _ = &state;
     Json(ServerUpdateStatus {
         current_version: env!("CARGO_PKG_VERSION").to_string(),
-        self_update_supported: server_self_update_supported(),
+        self_update_supported: false,
         capability: runtime::capability(),
         runtime: runtime::runtime_label().to_string(),
         restart_delay_ms: runtime::restart_delay_ms(),
-        rollback_available: rollback.available,
-        rollback_blocked: rollback.blocked,
+        rollback_available: false,
+        rollback_blocked: false,
         live_progress: true,
-        self_update_blocker: server_self_update_blocker(),
+        self_update_blocker: None,
     })
 }
 

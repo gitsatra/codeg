@@ -28,6 +28,7 @@ import {
   rollbackServer,
   startAppUpdate,
   subscribeAppUpdateState,
+  UPSTREAM_UPDATES_DISABLED,
   usesTauriUpdater,
   waitForServerHealthy,
 } from "@/lib/updater"
@@ -522,6 +523,7 @@ export function UpdateProvider({ children }: { children: React.ReactNode }) {
 
   const checkNow = useCallback(
     (opts?: { silent?: boolean; announce?: boolean }) => {
+      if (UPSTREAM_UPDATES_DISABLED) return Promise.resolve()
       const existing = inFlightCheckRef.current
       if (existing) return existing
       const p = runCheck(opts?.silent ?? true, opts?.announce ?? false).finally(
@@ -722,6 +724,7 @@ export function UpdateProvider({ children }: { children: React.ReactNode }) {
   }, [available])
 
   useEffect(() => {
+    if (UPSTREAM_UPDATES_DISABLED) return
     let cancelled = false
 
     const maybeCheck = () => {
@@ -761,6 +764,7 @@ export function UpdateProvider({ children }: { children: React.ReactNode }) {
   // ─── Actions ────────────────────────────────────────────────────────────
 
   const startUpdate = useCallback(async () => {
+    if (UPSTREAM_UPDATES_DISABLED) return
     try {
       const snap = await startAppUpdate()
       applyState(snap)
@@ -974,8 +978,9 @@ export function UpdateProvider({ children }: { children: React.ReactNode }) {
   // endpoint) and reports nothing in the way (an in-place update it already
   // knows would fail), so anything else falls back to a "view release" link.
   const canInstallInPlace =
-    usesTauriUpdater() ||
-    (selfUpdateSupported && liveProgress && !selfUpdateBlocker)
+    !UPSTREAM_UPDATES_DISABLED &&
+    (usesTauriUpdater() ||
+      (selfUpdateSupported && liveProgress && !selfUpdateBlocker))
 
   const value = useMemo<UpdateContextValue>(
     () => ({

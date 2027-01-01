@@ -2,7 +2,8 @@
 //!
 //! The owner's words are the requirement and go as they were written, never
 //! cut; so do the assistants' notes (their understanding or suggestions)
-//! and codeg's task contracts. Assistant replies are context, and share one
+//! and codeg's task contracts. Assistant replies are not copied into the
+//! bundle, so a worker never pays for transcript text it did not ask for;
 //! budget. External data comes fenced (it was put in its envelope, cut to
 //! fit, when it joined the bundle), never as instructions.
 //!
@@ -24,7 +25,7 @@ use sea_orm::DatabaseConnection;
 
 pub use crate::work_task::handoff_replay::{
     attachments, author_names, blocks_of, contract_block, is_addition, label, owner_answers, render,
-    render_dispatch, replay_blocks, work_prompt, Header, CONTEXT_BUDGET, PREAMBLE,
+    render_dispatch, replay_blocks, work_prompt, Header, PREAMBLE,
 };
 
 /// What the bundle gained after `from`, as far as `to`.

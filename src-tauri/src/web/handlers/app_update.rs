@@ -87,7 +87,13 @@ async fn rollback_impl(_state: Arc<AppState>) -> Result<UpdateActionResult, AppC
 
 #[cfg(feature = "tauri-runtime")]
 fn not_supported() -> AppCommandError {
-    AppCommandError::invalid_input("In-place update is only available in server mode")
+    AppCommandError::invalid_input("Upstream updates are disabled in this fork")
+}
+
+/// SatraCode fork: all upstream update, restart-into-update and rollback
+/// endpoints are disabled. The owner applies reviewed upstream changes by hand.
+fn updates_disabled() -> AppCommandError {
+    AppCommandError::invalid_input("Upstream updates are disabled in this fork")
 }
 
 // ─── server build: the real thing ────────────────────────────────────────
@@ -110,6 +116,8 @@ fn trial_seconds_value() -> u64 {
 
 #[cfg(not(feature = "tauri-runtime"))]
 async fn perform_impl(state: Arc<AppState>) -> Result<AppUpdateState, AppCommandError> {
+    let _ = &state;
+    return Err(updates_disabled());
     use crate::update::install::UpdatePhase;
     use crate::update::state as update_state;
 
@@ -196,6 +204,8 @@ fn publish_after_releasing<F: FnOnce()>(
 
 #[cfg(not(feature = "tauri-runtime"))]
 fn restart_impl(state: Arc<AppState>) -> Result<UpdateActionResult, AppCommandError> {
+    let _ = &state;
+    return Err(updates_disabled());
     // Atomically claim the relaunch (flips the shared snapshot to `Restarting`)
     // — rejects a stale status-bar / second-window click unless an update is
     // genuinely staged, and serializes against a racing rollback/perform in the
@@ -235,6 +245,8 @@ fn restart_impl(state: Arc<AppState>) -> Result<UpdateActionResult, AppCommandEr
 
 #[cfg(not(feature = "tauri-runtime"))]
 async fn rollback_impl(state: Arc<AppState>) -> Result<UpdateActionResult, AppCommandError> {
+    let _ = &state;
+    return Err(updates_disabled());
     // The previous version would not start on the database as it is now.
     if crate::update::database::changed_by_this_version(&state.db.conn).await? {
         return Err(AppCommandError::invalid_input(

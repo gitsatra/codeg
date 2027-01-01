@@ -23,7 +23,7 @@ use super::turns::EndedTurn;
 use super::view::{CollabChanged, COLLAB_CHANGED_EVENT};
 use super::{log, options, worktree, Collab};
 use crate::acp::account_moves::{wait_until_open, MODE_OPTION};
-use crate::acp::agent_mentions::{render_assistant_brief, render_operation_frame};
+use crate::acp::agent_mentions::render_operation_frame;
 use crate::acp::connection::{hosted, session_host, SpawnSeed, SteerOutcome};
 use crate::acp::delegation::instances::conversation_instance;
 use crate::acp::emit::emit_with_state_built;
@@ -500,21 +500,10 @@ impl LiveSessions {
 
     /// What goes after a message: the frame that names it, and for the first
     /// one a session gets, who the assistant is that it works as.
-    async fn suffix(&self, connection_id: &str, message: &Outgoing) -> Vec<PromptInputBlock> {
-        let mut frames: Vec<String> =
-            render_operation_frame(&message.delivery_id).into_iter().collect();
-        let first = match self.manager.get_state(connection_id).await {
-            Some(state) => state.read().await.turns_completed == 0,
-            None => false,
-        };
-        if first {
-            let id = message.conversation_id;
-            let ran_as = conversation_service::get_assistant_run(&self.db.conn, id).await;
-            if let Ok(Some(Some(assistant))) = ran_as {
-                frames.extend(render_assistant_brief(&assistant.name, &assistant.instructions));
-            }
-        }
-        frames
+    async fn suffix(&self, _connection_id: &str, message: &Outgoing) -> Vec<PromptInputBlock> {
+        // Only the internal delivery id rides the prompt. Assistant profiles
+        // are not copied into the harness prompt on every first turn.
+        render_operation_frame(&message.delivery_id)
             .into_iter()
             .map(|text| PromptInputBlock::Text { text })
             .collect()

@@ -1049,13 +1049,8 @@ impl CliRunService {
         }
         self.check_stopped(run).await?;
 
-        let mut suffix: Vec<PromptInputBlock> = assistant
-            .as_ref()
-            .and_then(|a| {
-                crate::acp::agent_mentions::render_assistant_brief(&a.name, &a.instructions)
-            })
-            .map(|text| vec![PromptInputBlock::Text { text }])
-            .unwrap_or_default();
+        // The assistant's profile is not copied into the harness prompt.
+        let mut suffix: Vec<PromptInputBlock> = Vec::new();
         // How to hand the result in: with `submit_result` when the agent was
         // given it — known once its session is up, which the launch waited
         // for — or else in the reply.
@@ -5580,7 +5575,8 @@ mod tests {
         assert_eq!(err.body.subtype, Subtype::ErrorUsage);
         assert_eq!(err.body.error.next_steps, ["--assistant code-reviewer"]);
 
-        // As an assistant it runs on the assistant's agent, with its brief.
+        // As an assistant it runs on the assistant's agent; its standing
+        // instructions are not copied into the prompt.
         let run_id = h.svc.reserve().unwrap().run_id;
         let mut req = h.request(&run_id, PermissionPolicy::Deny);
         req.agent = None;
@@ -5588,8 +5584,10 @@ mod tests {
         let started = h.svc.start(req).await.expect("assistant run");
         assert_eq!(started.agent, "codex");
         let prompt = h.until_command(&started.connection_id, "prompt:").await;
-        assert!(prompt.starts_with("prompt:review it|"), "{prompt}");
-        assert!(prompt.contains("Review strictly."), "{prompt}");
+        assert!(prompt.starts_with("prompt:review it"), "{prompt}");
+        assert!(!prompt.contains('|'), "{prompt}");
+        assert!(!prompt.contains("Review strictly."), "{prompt}");
+        assert!(!prompt.contains("assistant profile"), "{prompt}");
     }
 
     /// A session that never comes up fails the launch before a conversation

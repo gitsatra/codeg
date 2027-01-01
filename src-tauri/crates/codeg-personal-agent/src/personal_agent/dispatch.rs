@@ -1417,15 +1417,10 @@ impl PersonalAgentEngine {
             Some(PromptInputBlock::Text { text }) => text.clone(),
             _ => d.prompt.clone(),
         };
-        let mut blocks: Vec<serde_json::Value> = first
+        let blocks: Vec<serde_json::Value> = first
             .iter()
             .filter_map(|b| serde_json::to_value(b).ok())
             .collect();
-        if let Some(brief) =
-            crate::acp::agent_mentions::render_assistant_brief(&work.name, &work.brief_text())
-        {
-            blocks.push(serde_json::json!({ "type": "text", "text": brief }));
-        }
         let pick = self.work_pick_of(d, work.agent_type).await?;
         let config =
             task_dispatch_config(&work, &pick, d.deliverable.as_deref(), blocks, display_text);
@@ -2028,12 +2023,9 @@ impl PersonalAgentEngine {
             let _ = self.manager.disconnect(&conn_id).await;
             return Ok(());
         }
-        let suffix = crate::acp::agent_mentions::render_assistant_brief(
-            &work.name,
-            &work.brief_text(),
-        )
-        .map(|text| vec![PromptInputBlock::Text { text }])
-        .unwrap_or_default();
+        // No assistant brief frame is appended to the prompt: the harness
+        // runs on its own system prompt and the dispatch carries the task.
+        let suffix: Vec<PromptInputBlock> = Vec::new();
         let message_id = format!("pa-d{}-{}", d.id, uuid::Uuid::new_v4().simple());
         self.open_round_with(&conn_id, d.id, Some(message_id.clone())).await;
         let blocks = self.first_blocks(&d).await;

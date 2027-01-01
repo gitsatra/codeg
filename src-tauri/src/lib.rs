@@ -743,7 +743,7 @@ mod tauri_app {
             .plugin(tauri_plugin_deep_link::init())
             .plugin(tauri_plugin_opener::init())
             .plugin(tauri_plugin_dialog::init())
-            .plugin(tauri_plugin_updater::Builder::new().build())
+            // SatraCode fork: upstream auto-updates are disabled completely.
             .plugin(tauri_plugin_process::init())
             .plugin(tauri_plugin_notification::init())
             // Computer use's stop shortcut. Registered from Rust alone; no

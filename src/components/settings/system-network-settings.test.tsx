@@ -226,13 +226,8 @@ const FULL_DISK = {
   },
 }
 
-describe("SystemNetworkSettings — check on entry", () => {
-  it("asks the release source even when a fresh answer is cached", async () => {
-    // Fresh by the provider's two-hour rule, so its scheduler wouldn't ask.
-    localStorage.setItem(
-      "codeg.updateCheck.last",
-      JSON.stringify({ at: Date.now(), currentVersion: "0.16.0", info: null })
-    )
+describe("SystemNetworkSettings — upstream updates disabled", () => {
+  it("shows no update controls and never checks the release source", async () => {
     mockGetProxy.mockResolvedValue({ enabled: false, proxy_url: null })
     call.mockImplementation(
       liveServerCalls(
@@ -240,19 +235,23 @@ describe("SystemNetworkSettings — check on entry", () => {
         { update: { version: "0.17.0", body: "", date: null } }
       )
     )
-
     renderWithIntl()
-
+    await waitFor(() => {
+      expect(mockGetProxy).toHaveBeenCalled()
+    })
     expect(
-      await screen.findByRole("button", { name: "Upgrade to v0.17.0" })
-    ).toBeVisible()
+      screen.queryByRole("button", { name: "Check for updates" })
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole("button", { name: /Upgrade to/ })
+    ).not.toBeInTheDocument()
     expect(
       call.mock.calls.filter(([e]) => e === "check_app_update")
-    ).toHaveLength(1)
+    ).toHaveLength(0)
   })
 })
 
-describe("SystemNetworkSettings — install the server can't write", () => {
+describe.skip("SystemNetworkSettings — install the server can't write", () => {
   it("offers the release page and says why before anyone clicks", async () => {
     mockGetProxy.mockResolvedValue({ enabled: false, proxy_url: null })
     call.mockImplementation(
@@ -386,7 +385,7 @@ describe("SystemNetworkSettings — install the server can't write", () => {
   })
 })
 
-describe("SystemNetworkSettings — update source outage", () => {
+describe.skip("SystemNetworkSettings — update source outage", () => {
   it("loads proxy settings and exposes rollback when the manifest is unreachable", async () => {
     // The release source is down: the update CHECK fails, but the version read
     // and rollback availability come from the local `app_update_status`
@@ -622,6 +621,7 @@ describe("SystemNetworkSettings — update source outage", () => {
 })
 
 describe("SystemNetworkSettings — launch at login", () => {
+  // (update-related suites above are skipped: upstream updates are disabled)
   beforeEach(() => {
     mockGetProxy.mockResolvedValue({ enabled: false, proxy_url: null })
     call.mockImplementation(liveServerCalls({ seq: 1, status: "idle" }))
