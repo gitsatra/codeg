@@ -37,6 +37,14 @@ fn dir(root: &Path) -> PathBuf {
     root.join("scode")
 }
 
+/// Whether the user's Pi agent directory already carries an SCode extension
+/// that Pi discovers on its own. Passing the embedded copy as well would make
+/// both register the same tools, and Pi refuses to start on the conflict.
+pub fn installed_in(agent_dir: &Path) -> bool {
+    let dir = agent_dir.join("extensions").join("scode");
+    dir.join("index.ts").is_file() || dir.join("index.js").is_file()
+}
+
 /// Write the embedded SCode extension and all its helper modules if any file
 /// differs; return the entry point for Pi's `-e` loader.
 pub fn ensure(root: &Path) -> std::io::Result<PathBuf> {
@@ -124,6 +132,17 @@ mod tests {
         assert_eq!(value["defaultThinkingLevel"], "high");
         assert_eq!(value["retry"]["maxRetries"], 5);
         assert_eq!(value["retry"]["other"], true);
+    }
+
+    #[test]
+    fn detects_user_installed_scode_extension() {
+        let dir = tempfile::tempdir().unwrap();
+        assert!(!installed_in(dir.path()));
+        let ext = dir.path().join("extensions").join("scode");
+        std::fs::create_dir_all(&ext).unwrap();
+        assert!(!installed_in(dir.path()));
+        std::fs::write(ext.join("index.ts"), "").unwrap();
+        assert!(installed_in(dir.path()));
     }
 
     #[test]

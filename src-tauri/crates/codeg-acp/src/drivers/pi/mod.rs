@@ -820,6 +820,7 @@ impl PiDriver {
     ) -> Result<(), DriverError> {
         let root = self.extension_root.clone();
         let agent_dir = trust::agent_dir(&self.launch);
+        let user_scode = agent_dir.as_deref().is_some_and(scode::installed_in);
         let written = tokio::task::spawn_blocking(move || {
             if let Some(dir) = agent_dir {
                 scode::ensure_settings(&dir)?;
@@ -837,7 +838,9 @@ impl PiDriver {
             )))
         })?;
         extension::apply(spec, &file, servers);
-        scode::apply(spec, &scode_entry);
+        if !user_scode {
+            scode::apply(spec, &scode_entry);
+        }
         Ok(())
     }
 
