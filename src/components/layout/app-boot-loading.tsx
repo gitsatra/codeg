@@ -23,7 +23,7 @@ export function AppBootLoading() {
       <div className="flex min-h-screen items-center justify-center bg-background text-foreground in-data-native-shell:hidden">
         <div className="flex items-center gap-3 px-2 py-1">
           <Loader2 className="h-4 w-4 animate-spin text-primary" />
-          <span className="text-sm font-medium tracking-tight">codeg</span>
+          <span className="text-sm font-medium tracking-tight">SCode</span>
         </div>
       </div>
       <div className="fixed inset-0 hidden bg-background in-data-native-shell:block">
@@ -32,7 +32,7 @@ export function AppBootLoading() {
           className="absolute inset-x-0 top-[calc(38%+90px)] text-center text-[20px] leading-[28px] font-semibold"
           style={{ fontFamily: BOOT_FONT }}
         >
-          Codeg
+          SCode
         </p>
       </div>
     </>

@@ -358,7 +358,7 @@ let activeLink: PortLink | null = null
 function handshake(timeoutMs: number): Promise<RelayShellLink> {
   return new Promise<RelayShellLink>((resolve, reject) => {
     if (!isRelayEmbedded()) {
-      reject(new Error("Not running inside a Codeg relay shell"))
+      reject(new Error("Not running inside an SCode relay shell"))
       return
     }
     const channel = new MessageChannel()

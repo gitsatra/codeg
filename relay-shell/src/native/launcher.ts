@@ -1193,7 +1193,7 @@ export class Launcher {
       "main",
       { class: "boot" },
       codegMark("boot-mark"),
-      h("p", { class: "boot-name", text: "Codeg" }),
+      h("p", { class: "boot-name", text: "SCode" }),
       h(
         "div",
         { class: "boot-status", attrs: { role: "status" } },

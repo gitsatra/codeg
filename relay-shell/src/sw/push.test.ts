@@ -188,7 +188,7 @@ describe("buildNotification", () => {
       agent: undefined,
     })
     const n = buildNotification(hidden, ["en"])
-    expect(n.title).toBe("Codeg")
+    expect(n.title).toBe("SCode")
     expect(n.options.body).toBe("An agent is waiting for your answer")
     expect(n.options.tag).toBe("question_request12")
     expect(JSON.stringify(n)).not.toContain("Claude")
@@ -264,7 +264,7 @@ describe("buildNotification", () => {
   it("shows the test push", () => {
     const test = parsed({ kind: "test", conversationId: undefined })
     expect(buildNotification(test, ["zh-CN"])).toMatchObject({
-      title: "Codeg",
+      title: "SCode",
       options: {
         body: "推送通知工作正常",
         tag: "test",
@@ -278,7 +278,7 @@ describe("buildNotification", () => {
 
   it("still shows something for an unreadable push", () => {
     const n = buildNotification(null, ["fr"])
-    expect(n.title).toBe("Codeg")
+    expect(n.title).toBe("SCode")
     expect(n.options.body).toBe(PUSH_TEXTS.fr.fallback)
     expect(n.options.tag).toBeUndefined()
     expect(n.options.renotify).toBeUndefined()

@@ -215,7 +215,7 @@ describe("Launcher", () => {
     const { root, launcher } = setup(fakeNative(state(hosts)))
     await launcher.start()
     const about = root.querySelector(".about")!
-    expect(about.textContent).toBe("Codeg 2.0.0 · Privacy policy")
+    expect(about.textContent).toBe("SCode 2.0.0 · Privacy policy")
     expect(about.querySelector("a")!.href).toBe(PRIVACY_URL)
   })
 

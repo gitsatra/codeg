@@ -368,7 +368,11 @@ impl Setup {
         let body = res.text().await.unwrap();
         assert!(body.contains("location.replace(\"/mobile\")"), "{body}");
         // It shows the page's loading state until the page paints.
-        assert!(body.contains("<p>Codeg</p>"), "{body}");
+        assert!(body.contains("<p>SCode</p>"), "{body}");
+        assert!(
+            body.contains("data:image/png;base64,"),
+            "the loading page shows SCode's logo"
+        );
         cookie.split(';').next().unwrap().to_string()
     }
 

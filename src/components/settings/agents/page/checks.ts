@@ -183,7 +183,7 @@ export function buildVersionCheck(
             )
           : acpText(
               "version.systemInstalled",
-              "Managed by its own installer; Codeg launches it as-is."
+              "Managed by its own installer; SCode launches it as-is."
             ),
         fixes: agent.supports_self_update
           ? [

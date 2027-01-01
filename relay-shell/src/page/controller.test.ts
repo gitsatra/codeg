@@ -227,7 +227,7 @@ beforeEach(async () => {
   manifest.href = MANIFEST_URL
   const title = document.createElement("meta")
   title.name = "apple-mobile-web-app-title"
-  title.content = "Codeg"
+  title.content = "SCode"
   document.head.replaceChildren(manifest, title)
 })
 

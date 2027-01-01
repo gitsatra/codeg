@@ -5,7 +5,7 @@
 
 /** Where codeg-relay serves the manifest; `?name=` puts the Host in it. */
 export const MANIFEST_URL = "/__relay/manifest.webmanifest"
-const DEFAULT_NAME = "Codeg"
+const DEFAULT_NAME = "SCode"
 
 /**
  * Whether `ua` is Safari on an iPhone, iPad or iPod. iPadOS asks for

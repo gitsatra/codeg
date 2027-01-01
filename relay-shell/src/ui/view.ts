@@ -389,7 +389,7 @@ export class ShellView {
           ? h("p", { class: "card-note", text: t("landing.safariStorage") })
           : null
         // The Home Screen app is named after the computer, if there is one.
-        const appName = stored ?? "Codeg"
+        const appName = stored ?? "SCode"
         return this.card(
           "scan",
           t("landing.title"),

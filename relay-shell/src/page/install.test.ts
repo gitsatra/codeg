@@ -91,7 +91,7 @@ describe("applyHostName", () => {
     manifest.href = MANIFEST_URL
     const title = document.createElement("meta")
     title.name = "apple-mobile-web-app-title"
-    title.content = "Codeg"
+    title.content = "SCode"
     document.head.append(manifest, title)
     return { manifest, title }
   }
@@ -105,13 +105,13 @@ describe("applyHostName", () => {
     expect(document.title).toBe("Studio & Co")
   })
 
-  it("goes back to Codeg without a computer", () => {
+  it("goes back to SCode without a computer", () => {
     const { manifest, title } = head()
     applyHostName("Studio")
     applyHostName(null)
     expect(manifest.getAttribute("href")).toBe(MANIFEST_URL)
-    expect(title.content).toBe("Codeg")
-    expect(document.title).toBe("Codeg")
+    expect(title.content).toBe("SCode")
+    expect(document.title).toBe("SCode")
   })
 })
 

@@ -36,7 +36,7 @@ export interface PushTexts {
 
 export const PUSH_TEXTS: Record<Locale, PushTexts> = {
   en: {
-    appName: "Codeg",
+    appName: "SCode",
     turnComplete: "{agent} has finished responding",
     turnCompleteGeneric: "An agent has finished responding",
     permissionRequest: "{agent} needs your permission",
@@ -54,7 +54,7 @@ export const PUSH_TEXTS: Record<Locale, PushTexts> = {
     fallback: "There is new activity on your computer",
   },
   "zh-CN": {
-    appName: "Codeg",
+    appName: "SCode",
     turnComplete: "{agent} 已完成响应",
     turnCompleteGeneric: "智能体已完成响应",
     permissionRequest: "{agent} 需要你授权",
@@ -72,7 +72,7 @@ export const PUSH_TEXTS: Record<Locale, PushTexts> = {
     fallback: "电脑上有新动态",
   },
   "zh-TW": {
-    appName: "Codeg",
+    appName: "SCode",
     turnComplete: "{agent} 已完成回應",
     turnCompleteGeneric: "代理已完成回應",
     permissionRequest: "{agent} 需要你授權",
@@ -90,7 +90,7 @@ export const PUSH_TEXTS: Record<Locale, PushTexts> = {
     fallback: "電腦上有新動態",
   },
   ja: {
-    appName: "Codeg",
+    appName: "SCode",
     turnComplete: "{agent} の応答が完了しました",
     turnCompleteGeneric: "エージェントの応答が完了しました",
     permissionRequest: "{agent} が権限の許可を求めています",
@@ -108,7 +108,7 @@ export const PUSH_TEXTS: Record<Locale, PushTexts> = {
     fallback: "コンピューターで新しい動きがあります",
   },
   ko: {
-    appName: "Codeg",
+    appName: "SCode",
     turnComplete: "{agent} 응답이 완료되었습니다",
     turnCompleteGeneric: "에이전트 응답이 완료되었습니다",
     permissionRequest: "{agent}이(가) 권한 승인을 기다리고 있습니다",
@@ -128,7 +128,7 @@ export const PUSH_TEXTS: Record<Locale, PushTexts> = {
     fallback: "컴퓨터에 새로운 활동이 있습니다",
   },
   es: {
-    appName: "Codeg",
+    appName: "SCode",
     turnComplete: "{agent} ha terminado de responder",
     turnCompleteGeneric: "Un agente ha terminado de responder",
     permissionRequest: "{agent} necesita tu permiso",
@@ -146,7 +146,7 @@ export const PUSH_TEXTS: Record<Locale, PushTexts> = {
     fallback: "Hay actividad nueva en tu ordenador",
   },
   de: {
-    appName: "Codeg",
+    appName: "SCode",
     turnComplete: "{agent} hat die Antwort abgeschlossen",
     turnCompleteGeneric: "Ein Agent hat die Antwort abgeschlossen",
     permissionRequest: "{agent} benötigt deine Erlaubnis",
@@ -165,7 +165,7 @@ export const PUSH_TEXTS: Record<Locale, PushTexts> = {
     fallback: "Neue Aktivität auf deinem Computer",
   },
   fr: {
-    appName: "Codeg",
+    appName: "SCode",
     turnComplete: "{agent} a terminé de répondre",
     turnCompleteGeneric: "Un agent a terminé de répondre",
     permissionRequest: "{agent} a besoin de votre autorisation",
@@ -185,7 +185,7 @@ export const PUSH_TEXTS: Record<Locale, PushTexts> = {
     fallback: "Il y a du nouveau sur votre ordinateur",
   },
   pt: {
-    appName: "Codeg",
+    appName: "SCode",
     turnComplete: "{agent} terminou de responder",
     turnCompleteGeneric: "Um agente terminou de responder",
     permissionRequest: "{agent} precisa da sua permissão",
@@ -203,7 +203,7 @@ export const PUSH_TEXTS: Record<Locale, PushTexts> = {
     fallback: "Há novidades no seu computador",
   },
   ar: {
-    appName: "Codeg",
+    appName: "SCode",
     turnComplete: "{agent} أنهى الاستجابة",
     turnCompleteGeneric: "أنهى أحد الوكلاء الاستجابة",
     permissionRequest: "{agent} يحتاج إلى إذنك",

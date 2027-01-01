@@ -148,6 +148,7 @@ const launcherOutputs = new Map([
   ],
   ["shell.css", copy("static/shell.css")],
   ["launcher.css", copy("static/native/launcher.css")],
+  ["logo.png", copy("static/native/logo.png")],
 ])
 
 const targets = [

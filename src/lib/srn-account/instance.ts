@@ -48,7 +48,7 @@ export function instanceSignInWay(): InstanceSignInWay {
  *  the backend's (`SrnAccount.errors.signInOnComputer`). */
 const SIGN_IN_ON_COMPUTER: AppCommandError = {
   code: "permission_denied",
-  message: "Sign in to SpaceRing on the computer this Codeg runs on",
+  message: "Sign in to SpaceRing on the computer this SCode runs on",
   i18n_key: "SrnAccount.errors.signInOnComputer",
   i18n_params: { code: "sign_in_on_computer" },
 }
