@@ -1078,7 +1078,16 @@ impl PersonalAgentEngine {
         note: Option<String>,
         cause: &str,
     ) {
-        let text = self.state.lock().await.check_texts.remove(&check.id);
+        // One settlement at a time: a second caller (a wake racing the turn's
+        // own record) must not see the round as still checking after the
+        // first moved it, nor read the check's old row.
+        let _one = self.accept_lock.lock().await;
+        let fresh = svc::get_dispatch(&self.db.conn, check.id).await.ok().flatten();
+        let check = fresh.as_ref().unwrap_or(check);
+        // Read the whole report without taking it: only a settled round
+        // consumes it, so a concurrent or healing caller still sees the
+        // verdict past the excerpt.
+        let text = self.state.lock().await.check_texts.get(&check.id).cloned();
         let report = match check.state {
             DispatchState::Completed => parse_verdict(
                 text.as_deref()
@@ -1089,6 +1098,7 @@ impl PersonalAgentEngine {
                 // A restart cut it off: it is checked again.
                 self.post_check_card(check, &round, None, cause).await;
                 self.go_stale(&round).await;
+                self.state.lock().await.check_texts.remove(&check.id);
                 return;
             }
             _ => CheckReport {
@@ -1100,23 +1110,13 @@ impl PersonalAgentEngine {
                 ),
             },
         };
-        let _one = self.accept_lock.lock().await;
-        // Not read, it is settled again at a later healing: its report is
-        // kept for then — the excerpt alone may have lost its verdict.
-        let keep = |text: Option<String>| async move {
-            if let Some(t) = text {
-                self.state.lock().await.check_texts.insert(check.id, t);
-            }
-        };
         let round = match vsvc::get(&self.db.conn, round.id).await {
             Ok(Some(round)) => round,
             Ok(None) => return,
-            Err(_) => {
-                keep(text).await;
-                return;
-            }
+            Err(_) => return,
         };
         if round.state != VerificationState::Checking {
+            self.state.lock().await.check_texts.remove(&check.id);
             self.post_check_card(check, &round, Some(&report), cause)
                 .await;
             return;
@@ -1127,17 +1127,14 @@ impl PersonalAgentEngine {
                 self.post_check_card(check, &round, Some(&report), cause)
                     .await;
                 self.go_stale(&round).await;
+                self.state.lock().await.check_texts.remove(&check.id);
                 return;
             }
             // Not read: the round still checks, its check ended — healing
-            // settles it at a later tick.
-            None => {
-                keep(text).await;
-                return;
-            }
+            // settles it at a later tick; its report stays for then.
+            None => return,
         }
         let Some((d, task)) = self.round_task(&round).await else {
-            keep(text).await;
             return;
         };
         let now = match self.worktree_of(&task).await {
@@ -1178,6 +1175,7 @@ impl PersonalAgentEngine {
             if let Some(r) = moved {
                 self.raise_acceptance_card(&r, &d, NoticeState::Open).await;
             }
+            self.state.lock().await.check_texts.remove(&check.id);
             return;
         }
         if now.as_deref() != Some(round.fingerprint.as_str()) {
@@ -1203,6 +1201,7 @@ impl PersonalAgentEngine {
                 self.raise_acceptance_card(&r, &d, NoticeState::Open).await;
                 self.tell_acceptance(&d, &r, AcceptNews::Voided).await;
             }
+            self.state.lock().await.check_texts.remove(&check.id);
             return;
         }
         let moved = vsvc::move_round(
@@ -1225,11 +1224,13 @@ impl PersonalAgentEngine {
             Ok(Some(r)) => {
                 let card = self.check_card(check, &r, Some(&report), cause).await;
                 self.put_to_assistant(&r, Some(card)).await;
+                self.state.lock().await.check_texts.remove(&check.id);
             }
             Ok(None) => {
                 self.post_check_card(check, &round, Some(&report), cause)
                     .await;
                 self.go_stale(&round).await;
+                self.state.lock().await.check_texts.remove(&check.id);
             }
             // Not read back: moved on after all, it is the assistant's
             // now; not written, still checking, its check ended — settled
@@ -1238,6 +1239,7 @@ impl PersonalAgentEngine {
                 Ok(Some(r)) if r.state == VerificationState::Deciding => {
                     let card = self.check_card(check, &r, Some(&report), cause).await;
                     self.put_to_assistant(&r, Some(card)).await;
+                    self.state.lock().await.check_texts.remove(&check.id);
                 }
                 // Not read at all: its card still goes up — the round may
                 // have moved on to the assistant, whose wake carries none —
@@ -1246,7 +1248,6 @@ impl PersonalAgentEngine {
                     tracing::warn!(target: "codeg_lib::personal_agent::acceptance", "[personal_agent] round {}: check not settled: {e}", round.id);
                     self.post_check_card(check, &round, Some(&report), cause)
                         .await;
-                    keep(text).await;
                 }
             },
         }

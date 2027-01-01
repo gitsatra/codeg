@@ -7122,7 +7122,7 @@ async fn a_work_assistants_change_of_the_account_is_recorded_for_the_primary() {
     }))
     .await;
     assert_eq!(worker.snapshot().await.agent.unwrap().settings.dispatch_concurrency, 9);
-    assert_eq!(primary.snapshot().await.agent.unwrap().settings.dispatch_concurrency, 3);
+    assert_eq!(primary.snapshot().await.agent.unwrap().settings.dispatch_concurrency, 4);
     assert_eq!(rows_of(&primary, primary.bot().await, TimelineKind::Notice).await.len(), 1, "no record of a worker's own");
 }
 
@@ -14160,7 +14160,8 @@ async fn work_in_review(engine: &Arc<PersonalAgentEngine>, tmp: &tempfile::TempD
     .await
     .unwrap();
     let d = svc::get_dispatch(&engine.db.conn, d.id).await.unwrap().unwrap();
-    for i in 0..3 {
+    let slots = crate::models::personal_agent::DEFAULT_DISPATCH_CONCURRENCY;
+    for i in 0..slots {
         let busy = svc::create_dispatch(
             &engine.db.conn,
             NewDispatch {
